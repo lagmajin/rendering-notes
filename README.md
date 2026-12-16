@@ -11,10 +11,12 @@
 | 光学 | [水滴が通った跡は、なぜ光るのに向こうがよく見える？](optics/wet-trails.md) |
 | シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
 | シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md) |
+| シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
 | 光輸送 | [ノイズを半分にするには何サンプル必要？](transport/sampling.md) |
 | 光輸送 | [煙のない区間を、輪郭を削らずに飛ばすには？](transport/ray-bounds.md) |
 | 物理計算 | [ばねが勝手に激しく揺れ始めるのはなぜ？](physics/integration.md) |
 | 物理計算 | [流体の圧力を解くとき、なぜ最初の近傍参照を省ける？](physics/pressure.md) |
+| 物理計算 | [砂山の表面だけが滑るのはなぜ？](physics/granular-friction.md) |
 
 ## ArtifactStudio の公開資料から
 
