@@ -72,6 +72,7 @@
 | 色と露出 | [白の基準を 4 にすると、明るさ 8 はどうなる？](color/reinhard.md) |
 | 画像処理 | [縦横を半分にして描くと、どの計算が 75% 減る？](image-processing/guided-upscale.md) |
 | 画像処理 | [同じ出力サイズで、輪郭の階段を減らすには？](image-processing/supersample.md) |
+| 画像処理 | [炎をアニメ調にするには？](image-processing/anime-look.md) |
 | 画像処理 | [発光している場所が小さいとき、どこまでぼかせばよい？](image-processing/blur-bounds.md) |
 | 画像処理 | [GPUから動画を渡すとき、何バイト減らせる？](image-processing/video-transfer.md) |
 | 画像処理 | [補間表を小さなニューラルネットにすると何が減る？](image-processing/curve-cost.md) |
