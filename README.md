@@ -25,6 +25,7 @@
 | シェーディング | [応力場を板の上に薄く重ねるには？](shading/stress-field-overlay.md) |
 | シェーディング | [イベントから粉塵や火花を出すとき、乱数は何に結びつける？](shading/event-particles.md) |
 | 光輸送 | [ノイズを半分にするには何サンプル必要？](transport/sampling.md) |
+| 光輸送 | [露光中の画像を毎回 CPU に戻す必要はあるか？](transport/linear-exposure.md) |
 | 光輸送 | [水面の交点探索で飛沫の厚みも測れる？](transport/surface-mist.md) |
 | 光輸送 | [煙の中で発光するとき、奥の光と同じ透過率を掛けてよいか？](transport/emitting-slab.md) |
 | 光輸送 | [煙のない区間を、輪郭を削らずに飛ばすには？](transport/ray-bounds.md) |
