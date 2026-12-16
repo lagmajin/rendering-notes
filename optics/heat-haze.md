@@ -59,4 +59,4 @@ $S_y$ は画面の高さ（画素）、$\Delta\alpha$ は左右・上下 5 テ�
 - [水滴が通った跡は、なぜ光るのに向こうがよく見える？](wet-trails.md) — 同じ「薄い膜の勾配が背景を曲げる」話。
 - [煙のない区間を、輪郭を削らずに飛ばすには？](../transport/ray-bounds.md) — ボリューム側の描画範囲の扱い。
 - [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/6c7b63f126aa2b82c0acf101965b8bcbf7cc7c0) — `volume/render.h` の `refract()`。
-- [ビューアの実装](https://github.com/lagmajin/PyroLab/commit/793dea5) — `tools/volume.html` の2パス描画と `tools/test_view_haze.py`。
+- [ビューアの実装](https://github.com/lagmajin/PyroLab/commit/793dea5) — `tools/volume.html` の2パス描画と `tools/test_view.py`。
