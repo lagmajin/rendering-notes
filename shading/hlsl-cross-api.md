@@ -1,0 +1,48 @@
+[目次](../README.md) / シェーディング
+
+# 同じ HLSL を D3D12 と Vulkan で動かすとき、何がずれる？
+
+**疑問**　ひとつの HLSL を DXC で DXIL（Direct3D 12）と SPIR-V（Vulkan）へ分けてコンパイルし、同じ絵になるか確かめたい。式が同じでも、バッファの並び・記述子・スワップチェーンの同期でずれる。
+
+**前提**　DXC は HLSL を両方のターゲットへ出力できる。D3D12 は DX レイアウト、Vulkan は SPIR-V の std430 を使う。C++ 側は同じ構造体を共有する。
+
+## 構造化バッファの並び
+
+`vec3`（HLSL の `float3`）を配列や構造体のメンバにすると、std430 では 16 バイト境界に置かれる。C++ 側で 12 バイトのつもりで書くと、要素ごとにずれる。
+
+| データ | 危ない形 | そろえた形 |
+|---|---|---|
+| BVH ノード | `float3 min; uint left; float3 max; uint count;`（32 B のつもり） | `float4 min; float4 max; uint4 meta;`（48 B） |
+| 三角形の添字 | `uint3`（12 B のつもり） | `uint` を平坦に並べ、`3 * t + k` で引く |
+| 頂点・法線 | `float3` の配列 | `float4` の配列（`w` は未使用） |
+
+`float4` と `uint4` だけにすると、DX レイアウトと std430 の両方で同じ 16 バイト間隔になる。BVH の葉は `meta.x = 先頭三角形`、`meta.y = 個数`、内部節点は `meta.x = 左の子`、右は `左 + 1` と決めておくと、探索側は配列 1 本で済む。
+
+## HLSL の記述子の違い
+
+- `RWTexture2D` と `cbuffer` は、Vulkan では `[[vk::binding(n, set)]]` を付けると位置が確定する。DXIL 側では属性ごと消す（`#ifdef VULKAN` で切り替える）。
+- `Texture2D` + `SamplerState` は、Vulkan では別々の記述子になる。1 つの combined image sampler にしたいときは、両方に `[[vk::combinedImageSampler]]` を付ける（Vulkan 用のシェーダーを分けるのが簡単）。
+
+## スワップチェーンのセマフォ
+
+Vulkan で「描画完了」を知らせるセマフォをフレーム番号ごとに使い回すと、Present がまだ待っているセマフォを次のフレームが再び signal してしまう。バリデーションは次のように言う。
+
+> pSignalSemaphores[0] is being signaled ... but it may still be in use by VkSwapchainKHR ... Swapchain image 0 was presented but was not re-acquired
+
+対策は、Present 用のセマフォを**スワップチェーン画像ごと**に持つこと（取得した `imageIndex` で引く）。画像取得用のセマフォはフレーム内で待たれるので、フレーム数分の使い回しでよい。
+
+## 確かめ方
+
+同じフレーム定数で両バックエンドを 3 フレーム描き、BMP を読み戻して比べた。
+
+- 明るい画素の外接矩形：D3D12 と Vulkan で `(446,168)-(842,558)` と一致
+- 平均輝度：22.87 と 22.88
+- チャンネルごとの平均絶対差：0.006 / 255
+
+グレインは画素ごとのハッシュなので、フレーム番号と解像度を同じにすれば両者で一致する。ずれが残るなら、まずバッファの並びと記述子の割り当てを疑う。
+
+## 参考
+
+- [cgltf](https://github.com/jkuhlmann/cgltf)（GLB の読み込み）
+- [Vulkan Guide: swapchain semaphore reuse](https://docs.vulkan.org/guide/latest/swapchain_semaphore_reuse.html)
+- [DXC](https://github.com/microsoft/DirectXShaderCompiler)（HLSL → DXIL / SPIR-V）
