@@ -12,6 +12,7 @@
 | 光学 | [熱いガスを通すと、なぜ背景がゆらぐ？](optics/heat-haze.md) |
 | 光学 | [爆発の衝撃波は、なぜ輪になって見える？](optics/blast-ring.md) |
 | 光学 | [蒸気は、なぜ白く見える？](optics/steam.md) |
+| 光学 | [花火の玉は、なぜ輪に見える？](optics/firework-shell.md) |
 | シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
 | シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md) |
 | シェーディング | [横から見た水面で、奥行き方向のさざ波だけがちらつくのはなぜ？](shading/water-footprint.md) |
