@@ -36,7 +36,7 @@
 | 物理計算 | [シャンプーの跳ね返りを描くとき、どの液量を数える？](physics/kaye.md)・[糸の切れ目](physics/kaye.md#細い糸のつながりはいつ消す)・[輪郭と転送量](physics/kaye.md#拡大しても糸の縁を保つには)・[露光](physics/kaye.md#動く糸の露光をどこで平均する) |
 | 物理計算 | [圧力補正で水のあるセルを毎回探す必要はある？](physics/pressure-list.md) |
 | 物理計算 | [水面を探す光線はどこまで空間を飛ばせる？](physics/empty-bricks.md) |
-| 物理計算 | [粒子が減っていないのに水が減って見えるのはなぜか](physics/particle-volume.md) |
+| 物理計算 | [粒子が減っていないのに水が減って見えるのはなぜか](physics/particle-volume.md)・[端のセルと密度の平滑化](physics/particle-volume.md#描画用に密度をならすとき端のセルはどうする) |
 | 物理計算 | [白波の跡を長く残すには、過去の海面を全部保存する必要がある？](physics/foam-history.md) |
 | 物理計算 | [流体の壁で、隣のセルをゼロにしても水が通るのはなぜ？](physics/wall-potential.md) |
 | 物理計算 | [格子に合わない障害物は、どう扱う？](physics/immersed-boundary.md) |
