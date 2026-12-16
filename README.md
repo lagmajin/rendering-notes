@@ -18,6 +18,8 @@
 | シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md) |
 | シェーディング | [横から見た水面で、奥行き方向のさざ波だけがちらつくのはなぜ？](shading/water-footprint.md) |
 | シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
+| シェーディング | [曲げた梁の曲がりを、色でどう読む？](shading/curvature-color.md) |
+| シェーディング | [亀裂の表示を、木から網へ広げるには？](shading/crack-network.md) |
 | 光輸送 | [ノイズを半分にするには何サンプル必要？](transport/sampling.md) |
 | 光輸送 | [煙のない区間を、輪郭を削らずに飛ばすには？](transport/ray-bounds.md) |
 | 光輸送 | [空の透過と逆光は、1回の走査にまとめられる？](transport/backlight-fusion.md) |
@@ -47,6 +49,8 @@
 | 物理計算 | [海底の近くで、水粒子の軌道が平たくなるのはなぜ？](physics/wave-orbits.md) |
 | 物理計算 | [砂山の表面だけが滑るのはなぜ？](physics/granular-friction.md) |
 | 物理計算 | [GPU に移植した計算が CPU と一致しないとき、何を疑う？](physics/gpu-parity.md) |
+| 物理計算 | [板の応力波は、どこまで損傷として残す？](physics/fracture-wave.md) |
+| 物理計算 | [破片の体数を減らすと、破砕はどれだけ速くなる？](physics/fragment-lod.md) |
 
 ## ArtifactStudio の公開資料から
 
@@ -90,5 +94,7 @@
 - RGB 各成分と輝度に曲線を適用したときの色の違い
 - 霧の中で光の筋が見える条件
 - 拘束条件の反復回数と時間刻みの関係
+- 応力波の自由端反射が分離を変える条件
+- 破片の接触数を減らす LOD の設計
 
 書き足すときは「疑問 → 前提 → 式や観察 → 参考資料」を目安に、短いメモから始める。
