@@ -36,6 +36,7 @@
 | 物理計算 | [風が最も強い瞬間に、物体も最も大きく曲がる？](physics/wind-response.md) |
 | 物理計算 | [水面が水平なのに、川底の段差から波が出るのはなぜ？](physics/lake-at-rest.md) |
 | 物理計算 | [水面の流れだけから、奥で逆向きに流れる様子を作れる？](physics/return-flow.md) |
+| 物理計算 | [着水するたびに波紋を解き直す必要はある？](physics/ripple-response.md) |
 | 物理計算 | [正方格子の波紋はなぜ四角くなる？](physics/wave-grid.md) |
 | 物理計算 | [シャンプーの跳ね返りを描くとき、どの液量を数える？](physics/kaye.md)・[糸の切れ目](physics/kaye.md#細い糸のつながりはいつ消す)・[輪郭と転送量](physics/kaye.md#拡大しても糸の縁を保つには)・[露光](physics/kaye.md#動く糸の露光をどこで平均する) |
 | 物理計算 | [圧力補正で水のあるセルを毎回探す必要はある？](physics/pressure-list.md) |
