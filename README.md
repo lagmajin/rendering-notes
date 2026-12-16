@@ -37,6 +37,13 @@
 | 画像処理 | [スクリーン合成で、白い部分だけ光量の誤差が消えるのはなぜ？](image-processing/screen-error.md) |
 | 物理計算 | [布の辺の長さを守っても、なぜ形が崩れる？](physics/cloth.md) |
 
+## 計算の節約量から探す
+
+| 題材 | 何がどれだけ減る？ | 根拠 |
+|---|---|---|
+| [色調補正の融合](image-processing/grade-fusion.md) | 中間画像の往復分 32 B/画素を削減。4K の全処理時間は 32.8% 減 | 転送量は試算、時間は GPU 実測の中央値比 |
+| [ぼかしの再利用](image-processing/reuse-cost.md) | 4 回利用で生成回数は 75% 減、保存費込みのコストは 18.8% 減 | 仮の費用による計算例 |
+
 ## 読み進め方
 
 - **光の量を追う**　[距離と照度](optics/radiometry.md) → [拡散反射](shading/lambert.md) → [サンプリング](transport/sampling.md)
