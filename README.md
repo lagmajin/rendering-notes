@@ -32,6 +32,7 @@
 | 物理計算 | [水面が水平なのに、川底の段差から波が出るのはなぜ？](physics/lake-at-rest.md) |
 | 物理計算 | [水面の流れだけから、奥で逆向きに流れる様子を作れる？](physics/return-flow.md) |
 | 物理計算 | [正方格子の波紋はなぜ四角くなる？](physics/wave-grid.md) |
+| 物理計算 | [白波の跡を長く残すには、過去の海面を全部保存する必要がある？](physics/foam-history.md) |
 | 物理計算 | [流体の壁で、隣のセルをゼロにしても水が通るのはなぜ？](physics/wall-potential.md) |
 | 物理計算 | [海底の近くで、水粒子の軌道が平たくなるのはなぜ？](physics/wave-orbits.md) |
 | 物理計算 | [砂山の表面だけが滑るのはなぜ？](physics/granular-friction.md) |
