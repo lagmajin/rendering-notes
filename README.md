@@ -21,6 +21,7 @@
 | シェーディング | [同じ HLSL を D3D12 と Vulkan で動かすとき、何がずれる？](shading/hlsl-cross-api.md) |
 | シェーディング | [曲げた梁の曲がりを、色でどう読む？](shading/curvature-color.md) |
 | シェーディング | [亀裂の表示を、木から網へ広げるには？](shading/crack-network.md) |
+| シェーディング | [応力場を板の上に薄く重ねるには？](shading/stress-field-overlay.md) |
 | 光輸送 | [ノイズを半分にするには何サンプル必要？](transport/sampling.md) |
 | 光輸送 | [煙のない区間を、輪郭を削らずに飛ばすには？](transport/ray-bounds.md) |
 | 光輸送 | [空の透過と逆光は、1回の走査にまとめられる？](transport/backlight-fusion.md) |
