@@ -18,6 +18,7 @@
 | シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
 | 光輸送 | [ノイズを半分にするには何サンプル必要？](transport/sampling.md) |
 | 光輸送 | [煙のない区間を、輪郭を削らずに飛ばすには？](transport/ray-bounds.md) |
+| 光輸送 | [空の透過と逆光は、1回の走査にまとめられる？](transport/backlight-fusion.md) |
 | 物理計算 | [噴水の水柱は、頂点に近づくと細くなる？](physics/jet-area.md) |
 | 物理計算 | [ばねが勝手に激しく揺れ始めるのはなぜ？](physics/integration.md) |
 | 物理計算 | [流体の圧力を解くとき、なぜ最初の近傍参照を省ける？](physics/pressure.md) |
