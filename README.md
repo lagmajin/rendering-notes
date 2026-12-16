@@ -17,6 +17,7 @@
 | 物理計算 | [噴水の水柱は、頂点に近づくと細くなる？](physics/jet-area.md) |
 | 物理計算 | [ばねが勝手に激しく揺れ始めるのはなぜ？](physics/integration.md) |
 | 物理計算 | [流体の圧力を解くとき、なぜ最初の近傍参照を省ける？](physics/pressure.md) |
+| 物理計算 | [粗い格子へ移す残差は全点で必要か？](physics/multigrid-transfer.md) |
 | 物理計算 | [渦の中心で発散せずに回転方向を反転するには？](physics/fire-whirl.md) |
 | 物理計算 | [竜巻のどこで凝結ノイズを省けるか？](physics/vortex-bounds.md) |
 | 物理計算 | [粒子の座標を半分の容量にすると、どれくらい位置がずれる？](physics/particle-storage.md) |
