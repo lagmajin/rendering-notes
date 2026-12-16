@@ -19,6 +19,7 @@
 | 物理計算 | [流体の圧力を解くとき、なぜ最初の近傍参照を省ける？](physics/pressure.md) |
 | 物理計算 | [渦の中心で発散せずに回転方向を反転するには？](physics/fire-whirl.md) |
 | 物理計算 | [竜巻のどこで凝結ノイズを省けるか？](physics/vortex-bounds.md) |
+| 物理計算 | [粒子の座標を半分の容量にすると、どれくらい位置がずれる？](physics/particle-storage.md) |
 | 物理計算 | [流体の計算と観測をどう分ける？](physics/shared-field.md) |
 | 物理計算 | [風が最も強い瞬間に、物体も最も大きく曲がる？](physics/wind-response.md) |
 | 物理計算 | [水面が水平なのに、川底の段差から波が出るのはなぜ？](physics/lake-at-rest.md) |
@@ -42,6 +43,7 @@
 
 | 題材 | 何がどれだけ減る？ | 根拠 |
 |---|---|---|
+| [粒子の座標の量子化](physics/particle-storage.md) | 100 万点の座標は 12 MB から 6 MB に半減。識別子と整列を含む例では 25% 減 | 記録形式と丸め誤差の試算 |
 | [観測する面だけ送る](physics/shared-field.md#観測する面だけ送ると何が減る) | 1 枚あたり 17 MiB から 1 MiB に減少（約 94.1% 減） | 仮の画像寸法と画素形式による試算 |
 | [色調補正の融合](image-processing/grade-fusion.md) | 中間画像の往復分 32 B/画素を削減。4K の全処理時間は 32.8% 減 | 転送量は試算、時間は GPU 実測の中央値比 |
 | [ぼかしの再利用](image-processing/reuse-cost.md) | 4 回利用で生成回数は 75% 減、保存費込みのコストは 18.8% 減 | 仮の費用による計算例 |
