@@ -39,6 +39,7 @@
 | シェーディング | [塗装の上に透明な膜を足すと、下地はどう見える？](shading/coat.md) |
 | 色と露出 | [白の基準を 4 にすると、明るさ 8 はどうなる？](color/reinhard.md) |
 | 画像処理 | [縦横を半分にして描くと、どの計算が 75% 減る？](image-processing/guided-upscale.md) |
+| 画像処理 | [GPUから動画を渡すとき、何バイト減らせる？](image-processing/video-transfer.md) |
 | 画像処理 | [補間表を小さなニューラルネットにすると何が減る？](image-processing/curve-cost.md) |
 | 画像処理 | [スクリーン合成で、白い部分だけ光量の誤差が消えるのはなぜ？](image-processing/screen-error.md) |
 | 物理計算 | [布の辺の長さを守っても、なぜ形が崩れる？](physics/cloth.md) |
