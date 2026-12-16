@@ -19,6 +19,7 @@
 | 物理計算 | [流体の圧力を解くとき、なぜ最初の近傍参照を省ける？](physics/pressure.md) |
 | 物理計算 | [粗い格子へ移す残差は全点で必要か？](physics/multigrid-transfer.md) |
 | 物理計算 | [渦の中心で発散せずに回転方向を反転するには？](physics/fire-whirl.md) |
+| 物理計算 | [渦度補強による誤差の増幅を抑えるには？](physics/curl-gradient.md) |
 | 物理計算 | [竜巻のどこで凝結ノイズを省けるか？](physics/vortex-bounds.md) |
 | 物理計算 | [粒子の座標を半分の容量にすると、どれくらい位置がずれる？](physics/particle-storage.md) |
 | 物理計算 | [流体の計算と観測をどう分ける？](physics/shared-field.md) |

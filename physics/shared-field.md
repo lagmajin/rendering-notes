@@ -67,6 +67,12 @@ PyroLab の横64、高さ128、奥行64、副渦2個の竜巻を180ステップ�
 
 アプリで必要な点だけを読み戻す設計と、実装の照合で全格子の差を集計する設計は両立する。長時間の照合では相対 L2 と最大差、その位置、しきい値を超えたセル数を併記すると、差が広範囲にあるか局所的かを区別しやすい。
 
+## 同じ格子を何度も処理するとき、毎回バインド情報を作り直す必要はあるか？
+
+Vulkan の同一レイアウトで、バッファ、範囲、オフセット、バインド順が変わらなければ、格子の内容を更新してもディスクリプタセットは再利用できる。読み書きの同期と資源の寿命管理は引き続き必要。二組の格子を交互に使う場合は両方の組をキャッシュする。実行中に値が変わるフレーム番号などは、別の領域に保存して上書きを避ける。
+
+PyroLab の照合用ホストでは不変の定数バッファをバイト列で共有し、各バッファの範囲を固定した上で、参照先の組ごとにセットを作った。横64、180ステップと最後の点観測でセットの確保は 11,881 回から 382 回へ減った。Dispatch 数は同じ。格子の演算コストとホストの記録コストは分けて測る。
+
 ## 参考資料
 
 [PyroLab の共通更新処理とテスト](https://github.com/lagmajin/PyroLab/commit/bcbd4768566dc5e51f623966b2da5c557acb643f)
@@ -74,3 +80,5 @@ PyroLab の横64、高さ128、奥行64、副渦2個の竜巻を180ステップ�
 [PyroLab の HLSL 点観測と照合手順](https://github.com/lagmajin/PyroLab/blob/d710e0f2ecc2bf7bb4213d7222ad2bcf5387b455/docs/pressure-compute.md)
 
 [PyroLab の竜巻の移流と HLSL Compute](https://github.com/lagmajin/PyroLab/blob/d3a3dee39383aa0507a6c076244f02ae8eb829bd/docs/tornado-compute.md)
+
+[PyroLab の Vulkan ディスクリプタ再利用](https://github.com/lagmajin/PyroLab/blob/bc80df17ba2597c287388a58e85642540ea713c4/tools/test_pressure_hlsl.py)
