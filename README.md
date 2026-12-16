@@ -35,7 +35,7 @@
 | 物理計算 | [正方格子の波紋はなぜ四角くなる？](physics/wave-grid.md) |
 | 物理計算 | [シャンプーの跳ね返りを描くとき、どの液量を数える？](physics/kaye.md)・[糸の切れ目](physics/kaye.md#細い糸のつながりはいつ消す)・[輪郭と転送量](physics/kaye.md#拡大しても糸の縁を保つには)・[露光](physics/kaye.md#動く糸の露光をどこで平均する) |
 | 物理計算 | [圧力補正で水のあるセルを毎回探す必要はある？](physics/pressure-list.md) |
-| 物理計算 | [水面を探す光線はどこまで空間を飛ばせる？](physics/empty-bricks.md) |
+| 物理計算 | [水面を探す光線はどこまで空間を飛ばせる？](physics/empty-bricks.md)・[座標を曲げる場合](physics/empty-bricks.md#座標を曲げる場合) |
 | 物理計算 | [粒子が減っていないのに水が減って見えるのはなぜか](physics/particle-volume.md)・[端のセルと密度の平滑化](physics/particle-volume.md#描画用に密度をならすとき端のセルはどうする) |
 | 物理計算 | [遠景の波を局所的な砕波に伝えるには、海全体の履歴が要る？](physics/ocean-strip.md) |
 | 物理計算 | [白波の跡を長く残すには、過去の海面を全部保存する必要がある？](physics/foam-history.md) |
