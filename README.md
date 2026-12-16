@@ -29,6 +29,7 @@
 | 光輸送 | [煙の中で発光するとき、奥の光と同じ透過率を掛けてよいか？](transport/emitting-slab.md) |
 | 光輸送 | [煙のない区間を、輪郭を削らずに飛ばすには？](transport/ray-bounds.md) |
 | 光輸送 | [空の透過と逆光は、1回の走査にまとめられる？](transport/backlight-fusion.md) |
+| 光輸送 | [CPU の発生源を HLSL に移すと、どこで誤差が出る？](transport/source-port.md) |
 | 物理計算 | [噴水の水柱は、頂点に近づくと細くなる？](physics/jet-area.md) |
 | 物理計算 | [ばねが勝手に激しく揺れ始めるのはなぜ？](physics/integration.md) |
 | 物理計算 | [流体の圧力を解くとき、なぜ最初の近傍参照を省ける？](physics/pressure.md) |
