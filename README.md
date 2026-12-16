@@ -11,6 +11,7 @@
 | 光学 | [水滴が通った跡は、なぜ光るのに向こうがよく見える？](optics/wet-trails.md) |
 | 光学 | [熱いガスを通すと、なぜ背景がゆらぐ？](optics/heat-haze.md) |
 | 光学 | [爆発の衝撃波は、なぜ輪になって見える？](optics/blast-ring.md) |
+| 光学 | [蒸気は、なぜ白く見える？](optics/steam.md) |
 | シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
 | シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md) |
 | シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
