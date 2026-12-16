@@ -46,6 +46,7 @@
 | 物理計算 | [格子に合わない障害物は、どう扱う？](physics/immersed-boundary.md)・[動く壁の反作用](physics/immersed-boundary.md#動く壁に圧力の反作用を返す)・[力積の集計と丸め](physics/immersed-boundary.md#力積を反復の最後にまとめてよい条件) |
 | 物理計算 | [海底の近くで、水粒子の軌道が平たくなるのはなぜ？](physics/wave-orbits.md) |
 | 物理計算 | [砂山の表面だけが滑るのはなぜ？](physics/granular-friction.md) |
+| 物理計算 | [GPU に移植した計算が CPU と一致しないとき、何を疑う？](physics/gpu-parity.md) |
 
 ## ArtifactStudio の公開資料から
 
