@@ -33,7 +33,7 @@
 | 物理計算 | [水面が水平なのに、川底の段差から波が出るのはなぜ？](physics/lake-at-rest.md) |
 | 物理計算 | [水面の流れだけから、奥で逆向きに流れる様子を作れる？](physics/return-flow.md) |
 | 物理計算 | [正方格子の波紋はなぜ四角くなる？](physics/wave-grid.md) |
-| 物理計算 | [シャンプーの跳ね返りを描くとき、どの液量を数える？](physics/kaye.md) |
+| 物理計算 | [シャンプーの跳ね返りを描くとき、どの液量を数える？](physics/kaye.md)・[糸の切れ目](physics/kaye.md#細い糸のつながりはいつ消す) |
 | 物理計算 | [圧力補正で水のあるセルを毎回探す必要はある？](physics/pressure-list.md) |
 | 物理計算 | [水面を探す光線はどこまで空間を飛ばせる？](physics/empty-bricks.md) |
 | 物理計算 | [粒子が減っていないのに水が減って見えるのはなぜか](physics/particle-volume.md) |
