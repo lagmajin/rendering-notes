@@ -27,6 +27,7 @@
 | 物理計算 | [流体の計算と観測をどう分ける？](physics/shared-field.md) |
 | 物理計算 | [風が最も強い瞬間に、物体も最も大きく曲がる？](physics/wind-response.md) |
 | 物理計算 | [水面が水平なのに、川底の段差から波が出るのはなぜ？](physics/lake-at-rest.md) |
+| 物理計算 | [水面の流れだけから、奥で逆向きに流れる様子を作れる？](physics/return-flow.md) |
 | 物理計算 | [正方格子の波紋はなぜ四角くなる？](physics/wave-grid.md) |
 | 物理計算 | [流体の壁で、隣のセルをゼロにしても水が通るのはなぜ？](physics/wall-potential.md) |
 | 物理計算 | [海底の近くで、水粒子の軌道が平たくなるのはなぜ？](physics/wave-orbits.md) |
@@ -43,6 +44,7 @@
 | 色と露出 | [白の基準を 4 にすると、明るさ 8 はどうなる？](color/reinhard.md) |
 | 画像処理 | [縦横を半分にして描くと、どの計算が 75% 減る？](image-processing/guided-upscale.md) |
 | 画像処理 | [同じ出力サイズで、輪郭の階段を減らすには？](image-processing/supersample.md) |
+| 画像処理 | [発光している場所が小さいとき、どこまでぼかせばよい？](image-processing/blur-bounds.md) |
 | 画像処理 | [GPUから動画を渡すとき、何バイト減らせる？](image-processing/video-transfer.md) |
 | 画像処理 | [補間表を小さなニューラルネットにすると何が減る？](image-processing/curve-cost.md) |
 | 画像処理 | [スクリーン合成で、白い部分だけ光量の誤差が消えるのはなぜ？](image-processing/screen-error.md) |
@@ -58,6 +60,7 @@
 | [色調補正の融合](image-processing/grade-fusion.md) | 中間画像の往復分 32 B/画素を削減。4K の全処理時間は 32.8% 減 | 転送量は試算、時間は GPU 実測の中央値比 |
 | [低解像度の照明と拡大](image-processing/guided-upscale.md) | 照明対象の画素は 75% 減、全体の時間は例で 10% 減 | 直列処理を仮定した試算 |
 | [階調曲線の近似](image-processing/curve-cost.md) | 係数は 1,028 B から 68 B に約 93.4% 減 | 近似精度が異なる場合の容量の試算 |
+| [ぼかしの処理範囲](image-processing/blur-bounds.md) | 6パスの評価数が786,432画素から56,140画素へ約92.9%減 | 仮の発光範囲による試算 |
 | [ぼかしの再利用](image-processing/reuse-cost.md) | 4 回利用で生成回数は 75% 減、保存費込みのコストは 18.8% 減 | 仮の費用による計算例 |
 
 ## 読み進め方
