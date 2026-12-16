@@ -16,6 +16,7 @@
 | 光輸送 | [煙のない区間を、輪郭を削らずに飛ばすには？](transport/ray-bounds.md) |
 | 物理計算 | [ばねが勝手に激しく揺れ始めるのはなぜ？](physics/integration.md) |
 | 物理計算 | [流体の圧力を解くとき、なぜ最初の近傍参照を省ける？](physics/pressure.md) |
+| 物理計算 | [風が最も強い瞬間に、物体も最も大きく曲がる？](physics/wind-response.md) |
 | 物理計算 | [砂山の表面だけが滑るのはなぜ？](physics/granular-friction.md) |
 
 ## ArtifactStudio の公開資料から
