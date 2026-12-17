@@ -338,3 +338,9 @@ active tile cullとcompositeの両方で`HEAT_TILE_EDGE`をcompile-time define�
 同一のroad scene、960×540、t=1.2s、strength18px、scale28px、depth weight65%、lens gain36で元画像/noise-only/contour-lens-only/50:50合成をレンダーし、さらにweight 0%/65%も6画像シートにまとめた。support上の平均変位はnoise-only 2.070px、lens-only 5.484px、混合3.167px。視覚比較とpixel/motion数値は[heat-haze-2dのrender sheet](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/heat-haze-component-render-sheet.png)、JSONと再生成scriptにある。同じ時刻の可視化であり、自然さの主観評価やGPU速度は測っていない。
 
 深度weight sweepのnoise場は未減衰場へ深度付きmaskを一度だけ適用するよう統一した。修正版のdepth texture/65%ではsupport平均変位3.167px、p95=9.822px。weight 0から画像が変わる画素は11,668（2.251%）、MAE=0.0468 code/255、最大差130 code。最大変位は15.012から14.987pxへわずかに変化する。lens direction normalizationが局所ピークを保つので平均/percentileと画像を見る必要がある。
+
+### 熱源勾配textureを圧縮または都度計算する
+
+R8 maskから中央差分したRG32Fを基準に、RG16F、RG8_SNORM、4近傍R8 maskからの直接差分をroad等6形状×強度8/18pxで比較した。RG16Fはgradient格納を8から4 B/pixelにし、36条件全体で変位誤差最大0.0024px、画像最大差1/255、最大MAE=0.0000135 code。RG8_SNORMは2 B/pixelだが、road/18pxでは変位p95=1.232px、最大1.591px、画像最大差158/255。8-bit mask由来の小gradientがsnorm量子化で消える。直接計算は4近傍mask差分を使い、CPU上36条件すべてRG32Fと画素一致したが、4 extra R8 load/pixelとなる。全条件・図・再生成scriptは[heat-haze-2dのgradient study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#熱源gradientの格納精度と読み出し案)を参照。
+
+HLSL cull/compositeに`HEAT_HAZE_DERIVE_GRADIENT=1`を追加しDXIL/SPIR-V compileとDXIL validationを確認。直接案は名目上4 B/pixel neighbor loadで8 B RG32F fetchを置き換え得るが、cache・load issue、両passでの再計算、precompute costを含めていない。RG16Fは画質の安全候補、直接算出は実機測定候補、RG8_SNORMは現条件で不採用候補。GPUのformat supportとend-to-end timestampは未測定。
