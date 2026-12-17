@@ -22,6 +22,10 @@
 | シェーディング | [同じ HLSL を D3D12 と Vulkan で動かすとき、何がずれる？](shading/hlsl-cross-api.md) |
 | シェーディング | [SEM 風の見た目を上げるとき、どの効果がどれだけ効く？](shading/sem-quality.md) |
 | シェーディング | [曲げた梁の曲がりを、色でどう読む？](shading/curvature-color.md) |
+| 色管理 | [値の種類に合わせて色のランプを選ぶには？](color/field-maps.md) |
+| 色管理 | [SDR 動画の RGB を、どの信号へ変換する？](color/video-signals.md) |
+| 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md) |
+| 色管理 | [HDR の RGB を SDR の色域へ収めるとき、何を保つ？](color/output-gamut.md) |
 | シェーディング | [亀裂の表示を、木から網へ広げるには？](shading/crack-network.md) |
 | シェーディング | [応力場を板の上に薄く重ねるには？](shading/stress-field-overlay.md) |
 | シェーディング | [イベントから粉塵や火花を出すとき、乱数は何に結びつける？](shading/event-particles.md) |
@@ -74,9 +78,6 @@
 |---|---|
 | 光学 | [ピントの前後で、なぜボケを分ける？](optics/coc.md) |
 | シェーディング | [塗装の上に透明な膜を足すと、下地はどう見える？](shading/coat.md) |
-| 色管理 | [値の種類に合わせて色のランプを選ぶには？](color/field-maps.md) |
-| 色管理 | [SDR 動画の RGB を、どの信号へ変換する？](color/video-signals.md) |
-| 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md) |
 | 色と露出 | [白の基準を 4 にすると、明るさ 8 はどうなる？](color/reinhard.md) |
 | 画像処理 | [縦横を半分にして描くと、どの計算が 75% 減る？](image-processing/guided-upscale.md) |
 | 画像処理 | [同じ出力サイズで、輪郭の階段を減らすには？](image-processing/supersample.md) |

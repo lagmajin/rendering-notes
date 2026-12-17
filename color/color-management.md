@@ -99,6 +99,12 @@ RGB風の3〜4チャンネルであっても、常に「色」とは限らない
 
 アプリの内部グラフは基準作業空間を維持し、エフェクトが別空間を必要とするときだけ明示的な変換ノードを挿入する。ビュー変換はモニター表示の終端に、納品変換は書き出しの終端に別々に置く。この分離により、表示ビューを変えても元の素材とエフェクト計算を保ち、同じフレームから複数の納品形式を作れる。OCIOのroles、file rules、displays/viewsは、共通の作業色空間・入力解釈・表示出力を構成として表す既存の考え方である。
 
+## ACEScg、ACES Output Transform、OCIO は別の役割
+
+プロ向け経路の候補としてACESを調べる場合、名称の似た要素を一つの「色空間」として扱わない。**ACEScg** はCGIの合成・レンダリング用 scene-linear ワーキングエンコーディングで、AP1原色とD60白色点を使い、相対露光値を浮動小数RGBに直接保持する。負値や1を超える値も有効な内部値なので、画面表示の前に無条件でクリップしない。
+
+**ACES Output Transform** はscene-referred ACES画像を、指定ディスプレイと視聴条件に合う表示状態へ変換する別処理で、出力変換とディスプレイ符号化を含む。ACEScgを使うことだけではモニター上の見え方も納品用のSDR/HDR変換も決まらない。**OpenColorIO (OCIO)** は色空間と変換を設定ファイルで記述・実行するための仕組みで、ACESは色符号化・変換・ビューイング等を定めるカラーサイエンス体系である。したがってアプリでは、作業色空間の選定とOCIO/ACESビュー設定を別の設計判断として記録する。
+
 ## 実装・検証で残したい記録
 
 - 素材の色空間タグ、未タグ素材の既定値、ユーザーによる上書き。
@@ -117,4 +123,6 @@ RGB風の3〜4チャンネルであっても、常に「色」とは限らない
 - [OpenColorIO — Configuration Overview](https://opencolorio.readthedocs.io/en/latest/guides/authoring/overview.html)
 - [OpenColorIO — Displays & Views](https://opencolorio.readthedocs.io/en/latest/guides/authoring/displays_views.html)
 - [ACES Documentation](https://docs.acescentral.com/)
+- [ACEScg Specification](https://docs.acescentral.com/encodings/acescg/) — AP1/D60のCGI向けリニア作業エンコーディング、浮動小数の値域、負値・1超の扱い。
+- [ACES Output Transforms](https://docs.acescentral.com/system-components/output-transforms/) — scene-referredデータから表示・視聴条件に合う出力への変換。
 - [ITU-R BT.2100](https://www.itu.int/rec/R-REC-BT.2100/en)
