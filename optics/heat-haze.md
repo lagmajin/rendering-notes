@@ -402,3 +402,9 @@ active tile cullが必要とするのはgradient値でなく`gradient != 0`。R8
 GPU移植で疎な効果maskを処理する場合、supportの外接矩形ROIとtile listのどちらを使うかはmask形状と更新頻度で決まる。`heat-haze-2d`の960×540名目payloadモデルでは、道路・円・密集島maskのROIはfull-screen比53.8〜67.5%で、tile listを作るscan費を回収するにはroadの例で8px tileですら約8,799 frameのmask再利用が必要だった。一方、細長いwaves (ROI 90.1%) や散在dots (ROI 101.4%) はbbox内の空白が大きく、小tile cullingが約1.4〜2.6回の再利用でROIを下回る条件がある。32px tileではdotsのcoverage増加により損益分岐が約19.5回へ後退した。
 
 これはmask support boundsが既知かつキャッシュ済みのときのresource-format byte計数であり、bbox構築、GPU timestamp、DRAM挙動を含まない。dynamic ROI boundsをGPUからCPUへreadbackする設計は同期費用が別途発生し得る。固定maskならROI、散在形状かつ長い再利用なら8/16px tileをまず候補とし、実機では同じ出力条件の画像差とend-to-end timestampで選ぶ。詳細と再生成可能なJSON/PNG/Pythonは[実験リポジトリ](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#境界矩形roiとtile-cullingの選択)。
+
+## Active tile list の座標をどう格納する？
+
+現行のHLSL cull passはactive tileごとに`uint2(x,y)`をatomic appendする。960×540の最大容量確保では、8/16/32px tileの常駐listは65,284/16,324/4,084 bytesになる。row-majorの線形indexを1個のuintでappendすれば座標2成分はconsumer側で割り算・剰余から復元でき、容量は32,644/8,164/2,044 bytesと半分になる。dense bitsetは1 tileあたり1 bitで1,020/255/64 bytesだが、bitset単体にはactive tile数も圧縮dispatch listもない。consumerはfull tile gridをlaunchしてbit検査するか、scan/compactionの追加passを行う必要がある。
+
+これは最大容量とmetadataサイズの算術で、atomic競合、consumerの座標復元命令、bitset書込/検査、pass起動、barrier、GPU時間を含まない。形状ごとにactive tile数は変わるが、安全な最大list容量は全grid tile数で決まる。GPU timestamp環境が得られたら、現在のuint2版に対してlinear indexを最初の低リスク比較とし、bitsetはfull-grid bit-check案と別compact pass案を分けてend-to-endで測る。[図・JSON・再生成script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#active-tile-metadata-encodings)。
