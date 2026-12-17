@@ -362,3 +362,9 @@ DXC 1.10.2611 `-O3`のstatic DXIL callsite数で、precomputed→directのtextur
 RG8_SNORMは[-1,1]の広い範囲に8bitを使い、実際の中央差分gradientが[-0.5,0.5]のため、R8_UNORM decode案も比較した。単純`encode=g+0.5 / decode=code-0.5`はcode128を0.00196へdecodeしてゼロ場にbiasが入り、画像MAE最大0.631 codeとなった。zero-centered方式`q=clamp(round(g*255)+128,0,255)` / `decode=(q-128)/255`なら0は厳密保持し、RG8_SNORMより誤差が下がるが、6 mask×2 strength全36条件で変位誤差最大0.797px、画像差最大MAE 0.02744 code、changed pixel率最大1.832%、最大差94/255。RG16Fは最大変位差0.0024px・画像最大1 codeで精度が大幅に良い。測定条件と再生成コードは[gradient storage study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#rg8_unorm-gradientをゼロ中心で量子化する)。
 
 HLSLにR8G8_UNORMを`sample-128/255`でdecodeするmacro variantを追加し、DXIL/SPIR-VとDXIL validatorを確認した。zero-centered8bitは圧縮案としては改善したが高contrast sceneの局所差が残る。GPU format support/出力/速度は未計測なので、現時点ではRG16FまたはR8 maskからの厳密差分を優先評価する。
+
+### group shared memoryにhalo付きmask tileを置く
+
+各compute groupで1px halo付き`(edge+2)²` heat値をshared stagingし、各threadが中央差分gradientを4近傍から求めるHLSL pathをcullとcompositeへ実装した。8/16/32px edge、寸法1〜129から選んだ17×17組の867条件はCPU referenceとexact一致し、960×540の6 maskも3 edgeで一致。DXC 1.10.2611で3 edge×2 passのDXIL/SPIR-VをcompileしDXIL validation通過。再現code・数値・hashは[projectのshared gradient study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#shared-memory-haloからgradientを計算する)。
+
+論理R8 global loadsはdirect 5-load方式比でcullがedge8/16/32で31.5/25.5/22.7%、compositeはshape依存で約22.5〜31.8%。代償はgroupあたりshared float 400/1,296/4,624B、cull barrier 2→3、composite 0→1。これはDRAM trafficでもGPU時間でもない。shared read、barrier、load loop、occupancy、direct pathのcache hitを省いた式なので、実機timestampとcounterで確認が必要。
