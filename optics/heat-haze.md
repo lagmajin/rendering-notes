@@ -460,3 +460,13 @@ Gaussian preblurしたroad・thin waves・dispersed dotsを60fps/0.5秒/31 frame
 合成Gaussian plumeのCPU試験では300K ambient、最大+80K、5m path、960×540を使い、256 depth samplesを数値参照とした。1/2/4/8 sampleで変位p95誤差は0.00992/0.00229/0.000562/0.000140px、中央道路画像のMAEは0.00100/0.000247/0.000071/0.000019 /255だった。奥行き変化が滑らかなこのprofileなら少数sampleで十分近いが、256点は厳密な連続積分ではなく、この結果を急峻な層や乱流へ一般化できない。
 
 制約はfirst-order straight-ray thin screenであり、ray path feedback、乱流、熱輸送、波長分散、実カメラ校正は含まない。sample count×pixel数は名目field evaluation量にすぎず、GPU timestamp、帯域、shader性能は未計測。したがってHLSLではCPU基準に対する画像・変位誤差と実GPU時間を別々に検証する。画像・JSON・再現scriptと式/条件は[`heat-haze-2d` study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度から屈折へ薄層光路積分の基準)に記録した。
+
+## 可視光の屈折率分散とレイ曲がり
+
+温度起因のheat hazeに色ずれを入れる価値と、screen-spaceの一段変位が外れる条件を調べた。空気屈折率を `n-1=A+B/lambda^2` のCauchy式で近似し、587.6nmの屈折率差2.77e-4とAbbe V=90へ合わせた例示値を使用。一定圧力の理想気体として温度変化時の屈折率差を `T_ambient/T` で調整し、近軸光線 `d2x_perp/dz2 ~= -grad_perp(n)/n` を0.025m Euler stepで積分した。450/550/650nmの変位を比較し、色別screen samplingを実装する実益があるかを見た。
+
+960×540の合成上昇plumeで450–650nmの最大変位分離は、300K背景に対する温度上昇20K・path1mで0.029px、80K・5mで0.107px、150K・10mで0.205px。画像差MAEは80K/5mで0.00089/255。合成条件の通常側では色分離は小さく、GPUの最初のHLSL版をRGB別屈折にする根拠は弱い。色縁が意図したlookである場合や、より長いpath/高勾配条件では再評価する。PNGは3波長をRGBへ割り当てて差を誇張表示するため、実際のカメラ色・分光応答とは一致しない。
+
+レイを曲げる場合と初期平行rayのまま積分する場合の550nm差は、80K/5mでp95 0.00027pxだが最大17.9px、150K/10mではp95 0.00614px・最大67.9px。局所最大の外れは全体の高percentileと大きく違うので、単一maxを典型画質と誤読しない。同時に高勾配部や背景edgeに局所集中する可能性があり、GPU近似検討では熱源境界ROIのerror mapと画像差も確認する。高温・長距離条件はstraight thin-screenの限界が出る。
+
+Abbe値は例示的で、湿度・圧力・実測分光校正、乱流やray/temperature couplingはない。step収束、GPU timestampも未測定。実験artifact/scriptは[heat-haze-2d spectral-ray study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#可視光の分散とレイ曲がり)にある。
