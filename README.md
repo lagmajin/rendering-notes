@@ -31,6 +31,7 @@
 | シェーディング | [亀裂の表示を、木から網へ広げるには？](shading/crack-network.md) |
 | シェーディング | [応力場を板の上に薄く重ねるには？](shading/stress-field-overlay.md) |
 | シェーディング | [イベントから粉塵や火花を出すとき、乱数は何に結びつける？](shading/event-particles.md) |
+| 光輸送 | [間接光を近くの点で共有すると、どこから損になる？](transport/surface-probes.md) |
 | 光輸送 | [ノイズを半分にするには何サンプル必要？](transport/sampling.md) |
 | 光輸送 | [露光中の画像を毎回 CPU に戻す必要はあるか？](transport/linear-exposure.md) |
 | 光輸送 | [水面の交点探索で飛沫の厚みも測れる？](transport/surface-mist.md) |
@@ -100,6 +101,7 @@
 | [投影画像への直接描画](physics/shared-field.md#投影画像が必要な場合もコピーを減らせる) | 画像用の容量を 64 MiB から 32 MiB に削減。コピーの読み書きも計 64 MiB 減 | 仮の画像寸法と形式による試算 |
 | [観測する面だけ送る](physics/shared-field.md#観測する面だけ送ると何が減る) | 1 枚あたり 17 MiB から 1 MiB に減少（約 94.1% 減） | 仮の画像寸法と画素形式による試算 |
 | [色調補正の融合](image-processing/grade-fusion.md) | 中間画像の往復分 32 B/画素を削減。4K の全処理時間は 32.8% 減 | 転送量は試算、時間は GPU 実測の中央値比 |
+| [地形上の間接光を共有](transport/surface-probes.md) | 交点数により光線が75%増から56.25%減まで変化 | 更新と再計算を含む試算 |
 | [低解像度の照明と拡大](image-processing/guided-upscale.md) | 照明対象の画素は 75% 減、全体の時間は例で 10% 減 | 直列処理を仮定した試算 |
 | [階調曲線の近似](image-processing/curve-cost.md) | 係数は 1,028 B から 68 B に約 93.4% 減 | 近似精度が異なる場合の容量の試算 |
 | [ぼかしの処理範囲](image-processing/blur-bounds.md) | 6パスの評価数が786,432画素から56,140画素へ約92.9%減 | 仮の発光範囲による試算 |
