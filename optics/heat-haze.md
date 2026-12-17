@@ -16,6 +16,8 @@ procedural noise spatial frequencyのNyquist boundはmin noise scale floorに依
 
 noise octave ablationでは3横成分+縦1成分の4 Sin callsiteから縦成分だけ落とすと3 callsiteとなり、DXIL/SPIR-V binaryが92/204B小さくなった。road画像MAEは0.013 code、frame displacement error p95は0.54px。2横+縦の代替より3横を保つ方がreference構造に近い。ただし項削除はnoise energyも変え、静的削減はruntime改善を証明しない。[比較結果](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#noise成分別の画質とsin-callsite)
 
+R8 road heat maskでcull thresholdを1/255にすると8px tile active listが554→490へ減るが、support pixel 2,154個を省き、8-bit render差が最大1 code/462 pixels出た。他5 morphologyにはtile savingsなし。strict parityにはepsilon=0、半透明road tailが許容されdispatch費が支配的ならだけ候補。threshold shader binaryは増えGPU測定なし。[cull threshold実験](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#tile-cullで微小heat-supportを省く場合)
+
 炎の向こう側の背景が、輪郭を揺らしながら歪んで見える。温度場はすでに計算で持っているので、描画の段階だけでこの揺れを足したい。流体の状態や観測値は変えない。
 
 ## 屈折を位相スクリーンとして扱う
