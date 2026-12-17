@@ -308,3 +308,9 @@ GPUのsRGB SRV filter精度、`pow`実装、UNORM UAV roundingは未実測。厳
 最終画面960×540を保ち、内部ノイズfieldを全解像度、1/2、1/3、1/4、尺度を12/28/50px、変位強度を8/18pxに組み合わせて時刻1.2秒の24条件を比較した。入力は同じ手続き道路背景、8-bit熱源マスク、深度画像、深度影響65%、lens mix 50%、linear-light補間。尺度12px・強度18pxの1/4 fieldでも、熱源support上の変位誤差p95は0.0687px、最終画像MAEは0.000952/255、最大差11/255。尺度28px・強度8pxでは1/2 fieldの誤差p95=0.00710px、画像MAE=0.000111/255、最大3/255。1/4 fieldではそれぞれ0.01234px、0.000210/255、最大4/255だった。
 
 熱源マスクは32,130有効画素。全画面fieldなら1/2=129,600、1/3=57,600、1/4=32,400評価点なので、最初の2段階は疎なmask上の解析noiseより評価が多い。field ROIとバイリニア隣接を含む矩形格子は各2,280〜8,814点となり候補だが、GPUのpass/texture overheadは含まない。全条件JSONとPNGは[`heat-haze-2d`の sweep artifacts](https://github.com/lagmajin/heat-haze-2d/tree/main/assets)、計算コードは同repoの`experiments/noise_resolution_quality_sweep.py`。評価したのはfield解像度で、最終canvasサイズやGPU時間は未検証。
+
+### HLSL タイル寸法のコンパイル比較
+
+active tile cullとcompositeの両方で`HEAT_TILE_EDGE`をcompile-time defineにし、8・16・32pxの正方タイルをDXC 1.10.2611で生成した。各寸法についてDXILとVulkan 1.2 SPIR-Vを作り、DXIL 6本はvalidatorを通過した。cullのDXILサイズは5,084/5,088/5,096 byte、compositeは6,784/6,796/6,800 byte。SPIR-Vはcullが全て2,796 byte、compositeが全て6,416 byteだった。hashと再現用コマンドは[heat-haze-2dのvariant JSON](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/tile-edge-shader-variants.json)と同リポジトリの`docs/production-rendering.md`に記録した。
+
+このコードサイズ差からGPU速度は推定できない。32×32は1 group 1,024 threadでD3Dの上限に達し、Vulkan実装の制限、占有率、register pressureを実機で確認する必要がある。大タイルはlist/dispatch件数を抑え得る一方、細波や散在点の余分な被覆を増やす。小タイルは被覆を絞りやすいがgroup・atomic・list trafficが増える。tile寸法が変わればactive coverageも変化するので、同寸法のcull/compositeを使い、画像一致とcull込みtimestampをGPUで測って選ぶ。今回の結果はコンパイル可否・バイナリサイズのみで、実行・画質差・速度の比較は未実施。
