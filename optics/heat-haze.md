@@ -510,3 +510,11 @@ temperature textureから屈折画像を作るsingle passは、pixel毎に温度
 960×540のR16F温度、RGBA8 source/output、bilinear samplerが各4 texelを読むcacheなしworst-case計数では、directは52B/pixel/consumer。RG16F gradientはbuild 36B/pixel + consumerごと36B/pixelで、consumer 1/2/3のdirect比138.5/103.8/92.3%となる。3 consumerで初めてpayload model上有利。RG8 gradientなら2 consumer、RG32Fなら6 consumerでも損益逆転しなかった。この数値から実際の速度は分からない。hardware cache/filter tap reuse、pass dispatch、barrier、memory compressionやcullingで変わるため、同じ勾配を3箇所以上使う時点をGPU timestamp比較の候補にする。単一のheat-haze effectはsingle pass direct field samplingが簡潔なbaseline。
 
 値はworst-case bilinear texel payloadモデルで、DRAM byte実測ではない。precision/error studyと合わせ、RG8を選ぶならgradient quantizationも品質基準内か別途確認する。resolution/format/consumerごとの再生成JSON/plot/scriptは[project study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#直接温度sampleと勾配precomputeのpayload損益)。
+
+## 深度edgeで屈折sampleが別layer色を混ぜる
+
+2.5Dのcomposited backgroundをrefracted UVでbilinear sampleすると、foreground silhouetteを跨ぐ4 texelが前景/背景色を混ぜる。stylized roadに不透明sign planeを重ね、background/foregroundを4/1・8/2・16/4pxで異なる量だけwarp。通常bilinearの12px edge bandにおけるcross-layer weightは平均4.69/9.39/16.62%。source bilinear tapsを出力pixelのdepth classと同じものだけ選んでweightを再正規化し、weightがゼロなら元pixelへfallbackするedge-aware案ではclassをまたぐ色の寄与がなくなった。既知planeを独立warpして再合成するreferenceに対する全画面RGB MAEも、最大shiftで0.333から0.217 codeへ減った。
+
+edge-aware tapは境界色漏れを減らすが、foregroundで隠れていたbackgroundを新たに出すことができないため、layer-separated referenceに一致せず、2.5D occlusion/parallax solveの代わりにはならない。正しいdisocclusionが必要ならsource color planesとmask/depthを別々に移動してcompositeする。simple depth-aware bilinearは単一合成画像warpの境界artifactを抑える補助案。
+
+Synthetic signと一定horizontal shiftのCPU comparisonに限定。実写depth/scene, GPU branch/sampler costやdevice timingはない。詳細は[image/JSON/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#深度境界をまたぐbilinear屈折sampling)。
