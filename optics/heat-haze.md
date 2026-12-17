@@ -243,6 +243,12 @@ CPU集計であり、HLSL実機上のtile-list生成費、dispatch数、wave div
 
 この走査は60fpsのsampleであり、連続時間の極値証明ではない。時間領域で余白を削る場合は、phaseピークの取りこぼしと補間/時間積分時の間を考慮し、十分な時間oversamplingか解析上界を別途設ける。安全優先の汎用cropはstrength boundを使う。全データ・グラフ・再現コードは[production rendering記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#時間domainでのsource-crop余白)、同repoの`assets/source-crop-temporal-sweep.*`と`experiments/source_crop_temporal_sweep.py`。
 
+### tile cullingはmaskの形に依存する
+
+HLSL cull passの規則に合わせ、active supportを`heat != 0 OR central-difference gradient != 0`としてroad、単一円、4 islands、clustered islands、thin waves、dispersed dotsを比較した。支持画素は全形状で画面の6.27〜8.37%に合わせた。16px tile処理面積は順に7.09、7.51、8.59、10.72、19.80、55.94%。1つのbboxで処理すると7.28、9.68、33.58、11.11、80.00、100.00%。離散島や細線ではtile listが単一bboxより処理域を大幅に絞るが、散在dotではtile被覆だけでもsupportの6.68倍となる。道路maskの結果だけで粒度を決められない。
+
+形状に合わせたtile粒度や隣接active tileのregion mergeを候補とし、実GPUではbuild/dispatch overhead込みで見る。小さなtileはoverdrawを減らすがtile数・append metadataを増やす。大きなtileは管理しやすいが点在supportを埋める。このCPU計数はGPUの実測速度を示さない。6形状のmask montage、被覆グラフ、JSON、再現scriptは[project study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#mask形状によるtile-efficiencyの変化)および`assets/mask-morphology-tile-*`、`experiments/mask_morphology_tile_study.py`。
+
 ### HLSLでactive tileを圧縮するcompute prepass
 
 16×16 thread groupを出力タイルごとにdispatchし、heat maskまたは勾配が非ゼロのpixelをgroup内で検出、groupshared flagが立ったgroupだけactive tile座標をatomic appendするHLSL compute shaderを試作した。DXC 1.10.2611でDXIL（5,088 bytes）とVulkan 1.2 SPIR-V（2,796 bytes）を生成し、DXIL validatorを通過。shaderとビルド記録は[heat-haze-2d](https://github.com/lagmajin/heat-haze-2d/blob/main/shaders/heat_haze_tile_cull.hlsl)、[`tile-cull-shader-validation.json`](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/tile-cull-shader-validation.json)。
