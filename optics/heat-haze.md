@@ -530,3 +530,9 @@ bicubic再構成がambient以下へovershootしたため、temperature sample後
 理想気体/Gladstone–Dale exact式 `n-1=Nref*T0/(T0+deltaT)` のper-neighbor reciprocalを省く候補として、ambientで一次Taylor展開した `n-1 ~= Nref-(Nref/T0)*deltaT` を調べた。300K、5m pathのsynthetic plumeで最大温度rise 20/80/150/240Kに対する変位誤差p99は0.023/0.338/1.10/2.50px。ambientに近い20Kでは誤差小だが、熱揺らぎ強度+80Kでは0.34px、より高温で急に増えた。一次式は高温部の屈折変化を過大にし、default physics modelにはexact reciprocalを保持する。
 
 DXC compile variantのbinary差はDXIL −80B、SPIR-V −112Bに留まり、実行時間改善は未知。80K条件のlinearized renderはexactに対しRMSE 0.826/255、最大差140 codeであるため、byte差と引き換えにする画質損失が大きい。constant bufferに`Nref/T0`の事前値を足しても、適用条件が狭くdefault採用には不十分。CPU合成画像とDXC compileのみでGPU timingはない。[study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#逆温度式のambient一次近似)。
+
+## 2-plane屈折HLSL prototype
+
+depth edge研究を2.5D実装候補へ進め、background/foreground color planeを異なるdepth factorで屈折sampleし、foreground maskも同じforeground UVで再sampleして合成する8×8 compute shaderを追加。温度上昇field4 samples + background/foreground/mask各1で7 logical sample operations per output pixel。DXCでDXIL 5,780B、Vulkan 1.2 SPIR-V 5,856Bをcompileした。CPU formula referenceはroadとsynthetic sign、foregroundよりbackgroundに強い屈折を適用し、単一composite warpとの差が平均0.0128/255・最大43 codeとなった。
+
+layer別renderなら別plane色を保ち、maskを移動してdisocclusionを一部埋めるが、元source plane画像に隠れた領域のpixelsが存在しない場合は完全復元できない。depth mapだけの2D compositeとmulti-plane sourceを区別する。2-plane方式は一枚sourceよりtexture samplesやmemory traffic増加があるため、実写quality gainが必要な素材でGPU timestampと比較する。compile/CPU formulaのみでGPU dispatchやcamera calibrationは未検証。[shader and sample](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#2-plane-hlsl屈折と再合成)。
