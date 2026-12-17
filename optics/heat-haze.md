@@ -470,3 +470,11 @@ Gaussian preblurしたroad・thin waves・dispersed dotsを60fps/0.5秒/31 frame
 レイを曲げる場合と初期平行rayのまま積分する場合の550nm差は、80K/5mでp95 0.00027pxだが最大17.9px、150K/10mではp95 0.00614px・最大67.9px。局所最大の外れは全体の高percentileと大きく違うので、単一maxを典型画質と誤読しない。同時に高勾配部や背景edgeに局所集中する可能性があり、GPU近似検討では熱源境界ROIのerror mapと画像差も確認する。高温・長距離条件はstraight thin-screenの限界が出る。
 
 Abbe値は例示的で、湿度・圧力・実測分光校正、乱流やray/temperature couplingはない。step収束、GPU timestampも未測定。実験artifact/scriptは[heat-haze-2d spectral-ray study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#可視光の分散とレイ曲がり)にある。
+
+## 勾配fieldの格子解像度と位相誤差
+
+温度勾配から作る屈折変位を低解像度格子で評価するとき、格子位相による誤差がどの程度かを調べた。300K背景・+80Kの滑らかなGaussian plumeから屈折率を作り、解析微分をreferenceにした。0.25/0.5/1/2 sample per output pixel per axisで格子上中央差分し、output pixel centerへbilinear補間。格子を0/0.25/0.5/0.75 pixel offsetした4位相を比較した。
+
+温度riseの1%超をactive supportとすると、half-resolution/axis格子で変位誤差p95は位相に応じ0.00029〜0.00031px、full-resolutionは0.00005〜0.00008px。格子サンプル数はborder込みで出力画素の25.3%、名目勾配field計算を約75%省く。一方、quarter-resolution/axisはsupport p95約0.0013pxへ増えた。half-resolution phase0の道路画像RGB MAEは0.00186/255と小さいが、最大差は56/255で道路のsharp edgeへ局在した。平均だけでなくmaxまたはedge ROIも記録する。
+
+これは解析的に滑らかな単一plumeと一枚の背景でのstatic CPU比較である。画像edgeの最大差は高周波背景のsubpixel sampling感度を含み、屈折field誤差だけを表す指標ではない。格子位相をx/y同じ量で動かしており、時間ちらつき、実写maskのaliasing、R8量子化、texture filtering/GPU実測は含まない。half-resolutionはHLSL比較の候補だが、算術計数から時間短縮を断定せず、GPU timestampと動画評価を追加する。[画像/JSON/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度勾配fieldの解像度と格子位相)。
