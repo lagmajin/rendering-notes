@@ -329,6 +329,12 @@ active tile cullとcompositeの両方で`HEAT_TILE_EDGE`をcompile-time define�
 
 ### 深度減衰weightの画質と計算量
 
-960×540 road sceneで強度18px、noise scale28px、時刻1.2秒、lens mix50%を固定し、depth weight 0/35/65/100%とdepth texture/screen-Y fallbackを比較した。weight 65%でsupport上の変位平均は3.385から2.953px、p95は9.638から9.001pxへ下がる一方、最大値は13.305から13.282pxとほぼ不変。depth texture/65%の画像は0%に対し11,589 pixels（2.236%）が変わり、RGB MAE 0.0454 code/255、最大差136 code。輪郭gradientを正規化するlens変位が一部で減衰を相殺するため、最大値だけでは見た目の変化を捉えにくい。8枚のレンダーと数値/コードは[heat-haze-2dの成果物](https://github.com/lagmajin/heat-haze-2d/tree/main/assets)および同repoの`experiments/depth_weight_render_study.py`。
+960×540 road sceneで強度18px、noise scale28px、時刻1.2秒、lens mix50%を固定し、depth weight 0/35/65/100%とdepth texture/screen-Y fallbackを比較した。weight 65%でsupport上の変位平均は3.624から3.167px、p95は10.414から9.822pxへ下がる一方、最大値は15.012から14.987pxとほぼ不変。depth texture/65%の画像は0%に対し11,668 pixels（2.251%）が変わり、RGB MAE 0.0468 code/255、最大差130 code。輪郭gradientを正規化するlens変位が一部で減衰を相殺するため、最大値だけでは見た目の変化を捉えにくい。8枚のレンダーと数値/コードは[heat-haze-2dの成果物](https://github.com/lagmajin/heat-haze-2d/tree/main/assets)および同repoの`experiments/depth_weight_render_study.py`。
 
 ここでのdepthは実測3Dではないgrayscale guidance map。depth weightは熱sourceと勾配の値を変えるが、supportの有無によるshader early return前の活性画素を減らさないため、単独でpixel処理量は削らない。比較値はCPU float32 modelで、GPU時間・知覚評価ではない。
+
+### noiseとcontour lensを分けた画像シート
+
+同一のroad scene、960×540、t=1.2s、strength18px、scale28px、depth weight65%、lens gain36で元画像/noise-only/contour-lens-only/50:50合成をレンダーし、さらにweight 0%/65%も6画像シートにまとめた。support上の平均変位はnoise-only 2.070px、lens-only 5.484px、混合3.167px。視覚比較とpixel/motion数値は[heat-haze-2dのrender sheet](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/heat-haze-component-render-sheet.png)、JSONと再生成scriptにある。同じ時刻の可視化であり、自然さの主観評価やGPU速度は測っていない。
+
+深度weight sweepのnoise場は未減衰場へ深度付きmaskを一度だけ適用するよう統一した。修正版のdepth texture/65%ではsupport平均変位3.167px、p95=9.822px。weight 0から画像が変わる画素は11,668（2.251%）、MAE=0.0468 code/255、最大差130 code。最大変位は15.012から14.987pxへわずかに変化する。lens direction normalizationが局所ピークを保つので平均/percentileと画像を見る必要がある。
