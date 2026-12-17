@@ -394,3 +394,5 @@ active tile cullが必要とするのはgradient値でなく`gradient != 0`。R8
 これは同一8-bit mask値を比較する静的コンパイラ出力。GPU速度/occupancyは未測定で、ALU削減が実時間へ反映されるかは実機timestampで確認する。
 
 実GPU測定向けにfull-screen対copy+cull+indirect compositeをpass別/end-to-end GPU timestampで比較するprotocolとCSV analyzerを追加した。adapter/driver/API、固定条件、warmup、randomized paired blocks、median/p95、bootstrap CI、image parityを記録する。現workspaceにはphysical GPU、`/dev/dri`、Vulkan ICD/D3D12 runtimeがないため、timing CSVや性能結論はまだない。[protocol](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/gpu-benchmark-protocol.md)
+
+上昇流profileをraw heat weight、smoothstep heat、mask内uniformで比較。smoothstepはroad displacement/frameDelta error p95が0.043/0.0028pxだが、edge displacement spatial gradient p95 0.490→0.491pxで境界平滑化効果なし、DXIL/SPIR-V binaryも32/112B増加。二値maskではprofile変更が効かない。現状raw profileを保つ負の結果。[renderと数値](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#heatに応じた上昇流速度profile)
