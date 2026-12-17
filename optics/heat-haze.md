@@ -368,3 +368,9 @@ HLSLにR8G8_UNORMを`sample-128/255`でdecodeするmacro variantを追加し、D
 各compute groupで1px halo付き`(edge+2)²` heat値をshared stagingし、各threadが中央差分gradientを4近傍から求めるHLSL pathをcullとcompositeへ実装した。8/16/32px edge、寸法1〜129から選んだ17×17組の867条件はCPU referenceとexact一致し、960×540の6 maskも3 edgeで一致。DXC 1.10.2611で3 edge×2 passのDXIL/SPIR-VをcompileしDXIL validation通過。再現code・数値・hashは[projectのshared gradient study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#shared-memory-haloからgradientを計算する)。
 
 論理R8 global loadsはdirect 5-load方式比でcullがedge8/16/32で31.5/25.5/22.7%、compositeはshape依存で約22.5〜31.8%。代償はgroupあたりshared float 400/1,296/4,624B、cull barrier 2→3、composite 0→1。これはDRAM trafficでもGPU時間でもない。shared read、barrier、load loop、occupancy、direct pathのcache hitを省いた式なので、実機timestampとcounterで確認が必要。
+
+### cullではgradient値よりゼロ判定だけを計算する
+
+active tile cullが必要とするのはgradient値でなく`gradient != 0`。R8 UNORM maskの中央差分はゼロ iff `right == left && down == up`なので、shared mask tileから隣り合う2組を直接比較するpredicateに置き換えられる。867寸法/edge CPU条件と6実験mask×8/16/32 edgeでgradient supportの一致を確認。DXIL edge16静的IRは`fsub` 2→0、`fmul` 2→0、`fcmp` 3→3、textureLoad callsite 1→1、code size 5,360→5,340 byte。detailと再生成scriptは[shared-gradient-tile study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#cullでgradientを算出せずsupportだけ判定する)。
+
+これは同一8-bit mask値を比較する静的コンパイラ出力。GPU速度/occupancyは未測定で、ALU削減が実時間へ反映されるかは実機timestampで確認する。
