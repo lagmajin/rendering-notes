@@ -408,3 +408,11 @@ GPU移植で疎な効果maskを処理する場合、supportの外接矩形ROIと
 現行のHLSL cull passはactive tileごとに`uint2(x,y)`をatomic appendする。960×540の最大容量確保では、8/16/32px tileの常駐listは65,284/16,324/4,084 bytesになる。row-majorの線形indexを1個のuintでappendすれば座標2成分はconsumer側で割り算・剰余から復元でき、容量は32,644/8,164/2,044 bytesと半分になる。dense bitsetは1 tileあたり1 bitで1,020/255/64 bytesだが、bitset単体にはactive tile数も圧縮dispatch listもない。consumerはfull tile gridをlaunchしてbit検査するか、scan/compactionの追加passを行う必要がある。
 
 これは最大容量とmetadataサイズの算術で、atomic競合、consumerの座標復元命令、bitset書込/検査、pass起動、barrier、GPU時間を含まない。形状ごとにactive tile数は変わるが、安全な最大list容量は全grid tile数で決まる。GPU timestamp環境が得られたら、現在のuint2版に対してlinear indexを最初の低リスク比較とし、bitsetはfull-grid bit-check案と別compact pass案を分けてend-to-endで測る。[図・JSON・再生成script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#active-tile-metadata-encodings)。
+
+## 低解像度maskで勾配を取る順番
+
+960×540のroadと5つの診断用maskについて、heat maskを1/2・1/4・1/8へbilinear縮小した。輪郭勾配は (A) 縮小heat上で中央差分し、縮小格子間隔で割って出力pixel単位へ戻す方法と、(B) 元解像度で勾配を計算してheatとgradientを別々に縮小する方法を比較した。両方をbilinearで出力寸法へ再構成し、同じbackground/depth/時刻/変位上限でレンダーを比較した。
+
+道路maskは1/8でも熱源の0.5 threshold輪郭IoU 0.994、最大境界距離2px、RGB MAEはfull-resolution比0.0212/255 (A)、0.0188/255 (B)。幅7pxのthin wavesは1/4でIoU 0.849・最大距離2px、1/8でIoU 0.550・最大距離7.21pxに低下し、最終画像MAEは1/8で0.967/0.561 code/255となった。広く滑らかなroad maskの縮小精度を、細線や点群へ一般化できない。勾配を縮小格子で再計算するときは、格子間隔で割って出力pixel単位へ換算する。Bの画像MAEはこの固定条件の多くで小さかったが、変位p95の優位性はscale/maskで一貫しなかったため、採用方式を一律に決められない。
+
+これはfloat32 CPU画像試験で、GPU texture filtering、R8再量子化、timestampは未検証。gradient fieldを1/4幅・高さにするなら名目field容量は16分の1だが、実時間削減は追加passとfilter込みで測る必要がある。[比較と再生成script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#低解像度maskで勾配を計算する順序)。
