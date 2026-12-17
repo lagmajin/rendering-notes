@@ -215,13 +215,21 @@ DXC公式Linux x86_64 release `v1.10.2611` で以下をコンパイルし、4フ
 
 細かいタイルは処理画素を疎なmaskに近づけるが、active tile数・dispatch/list管理が増える。粗いタイルは管理対象を減らす一方、空間的な余分処理が増える。単一ROIは道路マスクでは比較的詰まっていても、分離した熱源や穴のある形状では空白を大きく跨ぐためtile listの方が有利になりうる。これはmask形状依存である。
 
-CPU集計であり、HLSL実機上のtile-list生成費、dispatch数、wave divergence、GPU timestampは未測定。出力タイルの範囲と屈折fieldの支持域も同じではない。出力画素を省略する場合は最大変位と境界フィルターを加え、背景sampleのclamp規則を保持する。数値のJSON/可視化/再現コードは[heat-haze-2dの研究計画](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#熱源マスクのタイル活性率)と同repoの`assets/mask-tile-*`、`experiments/mask_tile_study.py`。
+CPU集計であり、HLSL実機上のtile-list生成費、dispatch数、wave divergence、GPU timestampは未測定。出力タイルの範囲と屈折fieldの支持域も同じではない。出力画素を省略する場合はheat maskと輪郭勾配のsupportを覆う。フルサイズ背景をsampleするなら出力範囲を最大変位で膨らませない。背景texture自体をcropするときだけ、crop領域を最大変位とbilinear footprint分拡張し、global clamp規則を保つ。数値のJSON/可視化/再現コードは[heat-haze-2dの研究計画](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#熱源マスクのタイル活性率)と同repoの`assets/mask-tile-*`、`experiments/mask_tile_study.py`。
 
 ### active tile listを再利用できるか
 
 960×540、非ゼロ熱源32,130画素、16px active tile被覆36,480画素（7.04%）で画素チェック数のモデルを作った。全画面mask/gradient判定は1フレーム518,400点、active tile listはマスク変更時に一度同じ範囲を走査し、その後は1フレーム36,480点のtile内画素を判定する。効果の重い演算はどちらもper-pixel mask checkの後にのみ行い、実際のsupportを32,130点のまま保つ。2フレーム同じmaskを使うと画素チェックは1,036,800から591,360へ43.0%減となるモデル。maskが毎フレーム変わるケースでは、screen scanにtile内チェックが上乗せされ16〜64px粒度で6〜11%点数が増える。
 
 これは画素数proxyであり、mask/gradient Loadの実費、barrier/atomic、dispatch、cache、wave発散を含まず、速度向上やbreak-evenの保証ではない。固定maskを複数フレーム使うときだけlist再利用を候補とする。全データと式は[プロジェクトノート](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#tile-listを複数フレーム使う条件)、[`tile_cull_amortization_study.py`](https://github.com/lagmajin/heat-haze-2d/blob/main/experiments/tile_cull_amortization_study.py)にある。
+
+### 出力処理ROIとsource texture cropを分ける
+
+出力側のtile/ROIは、出力座標で`heat != 0 OR gradient != 0`のsupportを覆えばよい。フル画像の背景textureを参照する限り、変位先がその出力ROIの外へ出てもsampleできるので、出力処理範囲を最大変位分だけ広げる理由はない。背景texture自体をcropする場合は別で、sample座標を含むよう各軸の最大変位にbilinear filter footprintを足してcropする。
+
+960×540のroad scene、時刻1.2秒、強度8px、noise scale28px、depth weight65%、lens mix50%で試した。support bboxは[403,315,558,540]（exclusive max）。16px tileの出力bboxは[400,304,560,540]（画面7.28%）。背景cropは9px余白を付けて[391,295,569,540]（8.41%）。support外を元画像のままにしtile bbox内だけ変位描画した結果は全画面参照と画素差0。cropしたsourceから同じ範囲をsampleしても差0だった。8/16/32/64px tileの全条件と可視化は[heat-haze-2d研究記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#出力roiと背景texture-cropの境界安全性)と同repoの`assets/output-roi-safety-study.*`にある。
+
+このCPU試験はsample imageの固定フレームに限る。別のtexture format/gradient filterでもsupportを同じ規則で分類し、画面端でglobal sampler clampを保つこと。
 
 ### HLSLでactive tileを圧縮するcompute prepass
 
