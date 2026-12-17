@@ -11,7 +11,7 @@
 | 光学 | [光源を倍の距離に置くと何が 1/4 になる？](optics/radiometry.md) |
 | 光学 | [水滴が通った跡は、なぜ光るのに向こうがよく見える？](optics/wet-trails.md) |
 | 光学 | [NA と波長から回折限界のぼけを画素に落とすには？](optics/diffraction-psf.md) |
-| 光学 | [熱いガスを通すと、なぜ背景がゆらぐ？](optics/heat-haze.md) |
+| 光学 | [熱いガスを通すと、なぜ背景がゆらぐ？](optics/heat-haze.md)・[出力解像度とfield解像度の比較](optics/heat-haze.md#出力解像度と内部field解像度の誤差評価点数) |
 | 光学 | [爆発の衝撃波は、なぜ輪になって見える？](optics/blast-ring.md) |
 | 光学 | [蒸気は、なぜ白く見える？](optics/steam.md) |
 | 光学 | [花火の玉は、なぜ輪に見える？](optics/firework-shell.md) |
