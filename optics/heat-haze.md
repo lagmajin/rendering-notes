@@ -12,6 +12,8 @@ HLSLのnoise advectionを`flowY=time*34*heat`から一様`time*34`へ変える�
 
 source UVの画面外率は6 heat mask×強度18/32/64pxで、各mask内の最大5.25%（64px）だった。edge fadeまたはout-of-bounds displacement fallbackはedge band差を少し下げる一方、DXIL/SPIR-V binaryを増やし、GPU時間は未測定。通常strengthではclamp維持が妥当そうで、画面境界を使う素材で局所比較する。[render sheetと計測](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#画面端でsource-uvがclampされる頻度)
 
+procedural noise spatial frequencyのNyquist boundはmin noise scale floorに依存する。現行floor 0.45はscale3pxでも最短carrier波長約64.5pxを保ち、1/16 field factorまでcarrierのNyquist範囲内。一方floor 0.1ではscale3px波長15.6pxとなり、1/8・1/16 fieldでactive displacement error p95 2.54/4.81px。mask edgeはこのcarrier Nyquist評価に含まれず、粗いfieldで別にぼけるのでfull-res合成や境界保持が必要。[詳細と再現結果](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#noise-field解像度とprocedural周波数上限)
+
 炎の向こう側の背景が、輪郭を揺らしながら歪んで見える。温度場はすでに計算で持っているので、描画の段階だけでこの揺れを足したい。流体の状態や観測値は変えない。
 
 ## 屈折を位相スクリーンとして扱う
