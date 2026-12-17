@@ -496,3 +496,9 @@ Abbe値は例示的で、湿度・圧力・実測分光校正、乱流やray/tem
 moving heat fieldをhalf/quarter resolutionで保持するとき、nearest/bilinear/bicubic温度再構成後に勾配を計算する案と、低解像度で勾配を出してbilinearで拡大する案を比較した。18px/s、60fps、0.3px/frame、31 frameのCPU試験。half-resolutionの変位error p99はnearest/bilinear/bicubicで0.0492/0.0193/0.00966px、temporal increment residual p99は0.0273/0.0137/0.00966px。quarter-resolutionでもbicubicがこの合成profileでは低errorだったが、温度は298.58Kまでundershootしambient 300Kを下回った。half-resolution cubicの最小値も299.90K。
 
 Bicubicはsmooth profileでerrorが小さくても、温度fieldにringingを足す。温度を物理量として守る場合にsample後clampが考えられるが、clamp位置でgradientが変わるので未検証。HLSLの初期sampler比較はbilinear temperature reconstructionが無難なbaseline、bicubicはovershoot/clampの追加評価対象。CPU SciPy bicubicはGPU samplerの時間や詳細実装と同じではない。結果は単一synthetic plume/backgroundとrigid motionに限定。[study/figure/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#動く低解像度温度fieldの再構成sampler)。
+
+## 温度fieldから屈折画像へのHLSL prototype
+
+normalized `deltaT/maxRise` textureをbilinear samplerで4近傍読み、ambient Kelvinを復元して理想気体/Gladstone–Dale近似の `n(T)` を計算し、central transverse gradientを薄層pixel displacementへ変換、backgroundをsRGB SRVからlinearでsampleするHLSL compute pathを作った。8×8 threadgroupで、DXCがDXIL cs_6_0 5,268 bytesとVulkan 1.2 SPIR-V 4,624 bytesを生成。CPU formula referenceの960×540、300K/+80K、5m pathはmax shift 5.60px、support 11.52%だった。
+
+このsingle-pass案はprecomputed gradient field passを省く一方、温度textureをpixel毎に4 tapする。従ってsample数・binary byteから高速とは言えず、target GPUでtexture cache/bandwidthとend-to-end時間を測る必要がある。今はcompile-onlyでdispatch/device validation、API resource binding、画像parity、timestampは未確認。RGB sRGB SRVとRGBA8 UNORM UAVへの明示sRGB encode、温度texture linear format、constant buffer layoutをAPIへ接続するときに検証する。[shaderとCPU参照/compile report](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度上昇textureから屈折画像へのhlsl経路)。
