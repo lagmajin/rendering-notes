@@ -438,3 +438,9 @@ active tile listの既定`uint2(x,y)`を、row-major linear index `y*ceil(width/
 DXC 1.10.2611でDXIL compile+validatorとVulkan 1.2 SPIR-V compileを実行した。binary size差（linear−uint2）はDXIL cull -8/-20/-12 B、composite -40/-52/-56 B、SPIR-V cull +80/+80/+80 B、composite +112/+112/+112 B（8/16/32px順）。SPIR-V側の増加はconsumerの除算/剰余など座標復元コードを含む。binary byte差から実行速度は予測できない。低いbuffer footprintと引き換えに、composite groupごとのinteger quotient/remainderを加えるため、選択はGPU timestampとmemory pressureを実機で測るまで保留する。
 
 API側で両passに`HEAT_TILE_LIST_LINEAR_INDEX=1`を揃え、structured buffer strideを4 bytesにする必要がある。既定uint2 variantは8-byte strideのまま。GPU device実行、resource binding、image parity、性能は未検証。[compile report/chart/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#active-tile-metadata-encodings)、HLSLは[active tile cull](https://github.com/lagmajin/heat-haze-2d/blob/main/shaders/heat_haze_tile_cull.hlsl)と[composite](https://github.com/lagmajin/heat-haze-2d/blob/main/shaders/heat_haze_tile_composite.hlsl)。
+
+## Heat mask境界をblurするとtile workはどう変わる？
+
+R8 heat maskへGaussian sigma 0/0.5/1/2pxのpre-filterを行い、同じroad背景・深度・時刻1.2s・変位18pxで最終画像と熱源supportを比較した。tile活性はheatまたはgradient componentが1/255 codeを越えるpixelを含む8/16/32px tileとして数えた。road maskはsigma=2pxでRGB MAE=0.0168/255、edge-band mask curvature p95が0.00784から0.00173へ減り、16px active tileは137から142へ小幅増。対してthin wavesのsigma=1pxはcurvature p95を2.0から0.218へ減らすが、supportは6.67%から9.92%、16px active tileは401から467へ増え、画像MAEは0.3875/255。散在dotsはsigma=1pxでsupport 8.37%から15.62%、tile 1,141から1,300へ増加。sigma=2pxではsupport 25.76%・tiles 1,496。
+
+blurはcontourを柔らかくする画質調整としては使えるが、細線や点群では温度supportを広げてtile workを増やす。静止maskならblur生成を事前計算できるが、動的maskではconvolutionと更新頻度を計上する。これはthreshold 1/255を使ったstatic CPU geometry/image modelで、subjective qualityやGPU時間を測っていない。詳しい画像/JSON/scriptは[production rendering study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#mask-blurが輪郭とtile活性に与える影響)。
