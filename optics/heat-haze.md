@@ -200,6 +200,23 @@ DXC公式Linux x86_64 release `v1.10.2611` で以下をコンパイルし、4フ
 
 このLinux作業環境にVulkan ICD、Vulkan GPU runtime、D3D12はなく、コンパイル成功はGPU実行可能性や画像一致の証明ではない。GPU timestamp、最終sRGB画像の比較、枝あり/なしの速度差は未測定。次段階では同じ960×540素材・時刻1.2秒・18px変位でCPU参照とGPU出力を比べ、MAE/RMSE・最大差を取り、複数解像度でwarm-up後のGPU timestamp中央値/p95を測る。SPIR-V descriptor layoutとpresent後の最終画像を検証してから低解像度化やタイル活性判定を加える。
 
+
+### マスクのタイル粒度と余分な処理面積
+
+熱源maskの非ゼロ画素は32,130/518,400（6.20%）。8-bitマスクで1画素でも非ゼロならタイルをactiveとする規則で4〜64px角をCPU集計した。active tileを個別に処理した場合の対象面積と、active tilesの外接矩形を単一ROIにした場合は次の通り。
+
+| タイル辺 | active tile被覆 | 熱源に対する追加画素 | 外接矩形ROI |
+| ---: | ---: | ---: | ---: |
+| 4 px | 6.35% | 2.4% | 6.74% |
+| 8 px | 6.64% | 7.2% | 7.16% |
+| 16 px | 7.04% | 13.5% | 7.41% |
+| 32 px | 8.94% | 44.2% | 9.48% |
+| 64 px | 10.52% | 69.7% | 11.85% |
+
+細かいタイルは処理画素を疎なmaskに近づけるが、active tile数・dispatch/list管理が増える。粗いタイルは管理対象を減らす一方、空間的な余分処理が増える。単一ROIは道路マスクでは比較的詰まっていても、分離した熱源や穴のある形状では空白を大きく跨ぐためtile listの方が有利になりうる。これはmask形状依存である。
+
+CPU集計であり、HLSL実機上のtile-list生成費、dispatch数、wave divergence、GPU timestampは未測定。出力タイルの範囲と屈折fieldの支持域も同じではない。出力画素を省略する場合は最大変位と境界フィルターを加え、背景sampleのclamp規則を保持する。数値のJSON/可視化/再現コードは[heat-haze-2dの研究計画](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#熱源マスクのタイル活性率)と同repoの`assets/mask-tile-*`、`experiments/mask_tile_study.py`。
+
 ### 疎な熱源を矩形・タイルで限定する案
 
 `heat-haze-2d`のsample-road-heat-mask.png（960×540、8-bit grayscale）を解析すると、マスク非ゼロは32,130画素（6.198%）。マスク値または中央差分勾配が非ゼロの外接矩形はx=403..557、y=315..539の155×225画素で、全画面の6.727%だった。画素単位の式評価をこの矩形に限れれば93.27%分の画素は省ける形状だが、測定した実行時間ではない。変位を適用する合成出力では、影響範囲の外縁を最大変位ぶん膨らませる必要がある。
