@@ -69,6 +69,7 @@
 | 物理計算 | [GPU に移植した計算が CPU と一致しないとき、何を疑う？](physics/gpu-parity.md) |
 | 物理計算 | [板の応力波は、どこまで損傷として残す？](physics/fracture-wave.md) |
 | 物理計算 | [破片の体数を減らすと、破砕はどれだけ速くなる？](physics/fragment-lod.md) |
+| 物理計算 | [ジェット火炎がノズルの根元から浮き上がるのはなぜ？](physics/combustion-regimes.md) |
 
 ## ArtifactStudio の公開資料から
 
