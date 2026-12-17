@@ -10,6 +10,8 @@ HLSLのnoise advectionを`flowY=time*34*heat`から一様`time*34`へ変える�
 
 短尺loopには全時間位相へ`τ=T/(2π) sin(2πt/T)`を渡すと、2/4/8秒periodでCPUの開始・終了変位一致、端部frame-step mismatch p95最大0.00136pxとなった。linear timeを切る場合はdisplacement p95 3.89〜11.41px。flowとnoise全体が周期途中で逆行するのでloop向け演出に限定され、steady convection表現とは用途が違う。HLSL static sin callsiteが4→5、binaryも増えGPU測定なし。[renderと評価条件](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#短い熱揺らぎループの時間位相)
 
+source UVの画面外率は6 heat mask×強度18/32/64pxで、各mask内の最大5.25%（64px）だった。edge fadeまたはout-of-bounds displacement fallbackはedge band差を少し下げる一方、DXIL/SPIR-V binaryを増やし、GPU時間は未測定。通常strengthではclamp維持が妥当そうで、画面境界を使う素材で局所比較する。[render sheetと計測](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#画面端でsource-uvがclampされる頻度)
+
 炎の向こう側の背景が、輪郭を揺らしながら歪んで見える。温度場はすでに計算で持っているので、描画の段階だけでこの揺れを足したい。流体の状態や観測値は変えない。
 
 ## 屈折を位相スクリーンとして扱う
