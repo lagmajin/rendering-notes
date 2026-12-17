@@ -444,3 +444,11 @@ API側で両passに`HEAT_TILE_LIST_LINEAR_INDEX=1`を揃え、structured buffer 
 R8 heat maskへGaussian sigma 0/0.5/1/2pxのpre-filterを行い、同じroad背景・深度・時刻1.2s・変位18pxで最終画像と熱源supportを比較した。tile活性はheatまたはgradient componentが1/255 codeを越えるpixelを含む8/16/32px tileとして数えた。road maskはsigma=2pxでRGB MAE=0.0168/255、edge-band mask curvature p95が0.00784から0.00173へ減り、16px active tileは137から142へ小幅増。対してthin wavesのsigma=1pxはcurvature p95を2.0から0.218へ減らすが、supportは6.67%から9.92%、16px active tileは401から467へ増え、画像MAEは0.3875/255。散在dotsはsigma=1pxでsupport 8.37%から15.62%、tile 1,141から1,300へ増加。sigma=2pxではsupport 25.76%・tiles 1,496。
 
 blurはcontourを柔らかくする画質調整としては使えるが、細線や点群では温度supportを広げてtile workを増やす。静止maskならblur生成を事前計算できるが、動的maskではconvolutionと更新頻度を計上する。これはthreshold 1/255を使ったstatic CPU geometry/image modelで、subjective qualityやGPU時間を測っていない。詳しい画像/JSON/scriptは[production rendering study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#mask-blurが輪郭とtile活性に与える影響)。
+
+## 動くmaskのedge blurとtile処理面積
+
+Gaussian preblurしたroad・thin waves・dispersed dotsを60fps/0.5秒/31 frame、0.30/0.083 px per frameで移動した。blur maskの隣接frame displacement incrementからunblurred基準のincrementを引いた残差p95はroad σ=2pxで0.0876px、細波σ=2pxで3.55px、dots σ=2pxで3.41pxだった。これは基準との差分であって知覚flicker値ではない。
+
+各frameの1-code supportと16px active tileを時間平均すると、roadはσ=0のsupport 6.11% / 146.7 tilesからσ=2の5.84% / 139.6 tilesへ減った。一方thin wavesは7.46% / 416から14.05% / 549（約32%増）、dispersed dotsは10.07% / 1,131から26.34% / 1,509（約33%増）。細線・点群はblurで温度裾が広がり、面積処理も増える。single static frameより、maskのmotionとcull thresholdを含むtime averageがpipeline cost計画に近い情報になる。
+
+これはstatic preblurを先に生成するCPU modelで、dynamic blurのconvolution費用、GPU timestamps、主観的ちらつき試験は未実施。詳しいPNG/JSON/scriptは[実験記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#動くmaskのedge-blurと時間誤差)。
