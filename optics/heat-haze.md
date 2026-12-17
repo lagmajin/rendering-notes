@@ -136,7 +136,7 @@ $$
 
 ## サブピクセル変位ではどの色空間で補間する？
 
-背景の `ImageData` はsRGB値なので、線形補間をそのまま適用する方式と、各サンプルをlinear-lightへ変換してから補間・再符号化する方式を分けた。linear-lightは低コストな8-bit→float LUTとfloat→8-bit LUTを使う。HLSLではsRGB SRVとlinear samplerを候補にでき、テクスチャ読み込み時の変換をCPUごとに行わずに済む。
+背景の `ImageData` はsRGB値なので、符号値をbilinear filterで補間する方式と、各サンプルをlinear-lightへ変換してから補間・再符号化する方式を分けた。linear-lightは低コストな8-bit→float LUTとfloat→8-bit LUTを使う。HLSLではsRGB SRVの自動復号とbilinear filterを組み合わせる候補があり、テクスチャ読み込み時の手動変換を省ける（[形式変換の境界](../color/color-management.md)）。
 
 960×540の同じ道路画像、サンプル深度・熱源マスク、時刻1.2秒、変位上限18pxで描画した。linear-light結果を基準にすると、sRGB値バイリニアのMAE/RMSEは0.0110/0.3398、ニアレストは0.0286/0.9702（いずれもRGBの0〜255尺度）。変化した画素はそれぞれ0.977%、1.295%、最大差は39/255、125/255だった。違いは小さい割合の境界画素に集中する。単一の手続き画像で物理的な色補間の優劣が決まるわけではないため、暗部・高コントラスト・実写の背景で確認を続ける。比較画像は [heat-haze-2d の補間比較](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/sampling-comparison.png)。
 
