@@ -542,3 +542,9 @@ layer別renderなら別plane色を保ち、maskを移動してdisocclusionを一
 2-plane HLSLのsampling負荷を画質差で正当化する目安として、background shift 4/8/12/16pxとforeground/background shift gap 0/1/2/4/8/12pxをsynthetic sign・roadでsweepした。Linear-light plane warp/compositeとsingle composited-image warpのsilhouette 12px edge bandで、gap 0は16px背景shiftでもMAE 0.0028 code。gap 1/2pxはRGB p95 0 code、gap4pxで約9.98 code、gap8pxで約96 codeとなり、multi-planeの違いが見えやすくなる。
 
 これはこのsignのmask/colorとsilhouette edgeだけであり、p95 code値は普遍的な知覚閾値ではない。だが見込まれるforeground/background disparityが数pixel以上なら2-plane renderを評価し、parallaxが小さいなら単一composite pathをbaselineにする判断材料になる。CPU linear-light sweep、hidden layer color既知、GPU timingなし。[chart/data/reproducer](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#2-plane経路が必要になるparallax-gap)。
+
+## plane projection ratioをGPU外で計算する
+
+2-plane parallaxで`factor=max(0,1-z_heat/z_plane)`は固定layerごとにframe内不変なので、API/CPUで一度計算しconstant bufferへ置く候補をDXCでcompile比較。runtime ratio版からprecomputed factor版へ切替えるとDXIL binary 5,780→5,704B、SPIR-V 5,856→5,588B。DXIL IRのfdiv数は10→8で、背景/前景の2 plane ratio divisionsをGPU invocationごとに行わずframeごと2回host計算する算術形になる。
+
+これはDXIL intermediate IR内命令数であり、最終ISAや実速度の測定ではない。`LayerDepths.xy`がdepth meterからprojection factorへ意味変更するため、host bindingもvariantに揃える。温度逆数とmax displacement capのdivisionは依然shaderにある。GPU frame-time/perf差、device parityは未測定。[compile study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#layer-projection-factorをconstant-bufferへ事前計算)。
