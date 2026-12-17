@@ -46,6 +46,8 @@ APIのフォーマット名も色処理を含むことがある。Vulkan の `*_
 
 値0.5をsRGB SRVで読むと、シェーダーには線形値約0.214が届く。ここで手動復号を重ねると約0.038まで暗くなる。反対に、シェーダーから線形値0.5をsRGB RTVへ書くと格納値は約0.735になるため、シェーダー内で先にsRGB符号化してから出力すると二重符号化になる。
 
+サンプリング時の自動復号は、前処理で作ったミップレベルまでは直さない。カラー画像をsRGB符号値のまま縮小してミップを作ると、その暗い平均値を後で線形化しても誤差が残るため、線形RGBでフィルターしてから各レベルを符号化する。深度・マスクなどのデータテクスチャは色ではないので、同じsRGB復号を適用しない。
+
 したがって、シェーダーで手動 sRGB 復号・符号化したうえで対応する `*_SRGB` 形式も使うと二重変換になる。逆に `*_UNORM` を選んだまま何も変換しなければ、バイト列を sRGB と解釈する素材を線形値として扱う可能性がある。テクスチャ形式、レンダーターゲット形式、シェーダー内の変換、ブレンド状態を一緒に記録し、同じ式の自動・手動適用が重複していないか確認する。
 
 ## 8 bit 出力のカーブは標準 sRGB か？
@@ -150,6 +152,7 @@ RGB風の3〜4チャンネルであっても、常に「色」とは限らない
 - [OpenColorIO — Displays & Views](https://opencolorio.readthedocs.io/en/latest/guides/authoring/displays_views.html)
 - [Vulkan Specification — Framebuffer Blending](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#framebuffer-blend) — sRGB attachment の保存先線形化、ブレンド、RGB再符号化、alphaの扱い。
 - [Vulkan Specification — Texel Decode](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#images-texel-decode) — sRGB画像サンプリング時のRGB線形化。
+- [Vulkan Specification — Texel Filtering](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-texel-filtering) — 各ミップレベル内でのテクセル補間。
 - [Vulkan Specification — Format Definitions](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats) — `*_SRGB` フォーマットの RGB と alpha 成分の定義。
 - [ACES Documentation](https://docs.acescentral.com/)
 - [ACEScg Specification](https://docs.acescentral.com/encodings/acescg/) — AP1/D60のCGI向けリニア作業エンコーディング、浮動小数の値域、負値・1超の扱い。
