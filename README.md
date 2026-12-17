@@ -75,6 +75,7 @@
 | 光学 | [ピントの前後で、なぜボケを分ける？](optics/coc.md) |
 | シェーディング | [塗装の上に透明な膜を足すと、下地はどう見える？](shading/coat.md) |
 | 色管理 | [値の種類に合わせて色のランプを選ぶには？](color/field-maps.md) |
+| 色管理 | [SDR 動画の RGB を、どの信号へ変換する？](color/video-signals.md) |
 | 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md) |
 | 色と露出 | [白の基準を 4 にすると、明るさ 8 はどうなる？](color/reinhard.md) |
 | 画像処理 | [縦横を半分にして描くと、どの計算が 75% 減る？](image-processing/guided-upscale.md) |
