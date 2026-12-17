@@ -170,3 +170,13 @@ $$
 - [熱揺らぎ 2D/2.5D 画像試作](https://github.com/lagmajin/heat-haze-2d) — マスク、時間変位、画面位置による深度減衰を分けた Canvas 例。
 - [production-rendering 計画](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md) — 画質/計算量の比較軸、HLSLとCUDAの移行条件。
 - [同じHLSLをD3D12とVulkanで動かすノート](../shading/hlsl-cross-api.md) — DXIL/SPIR-V、記述子、UV向き、最終画像の差分確認。
+
+## 同じ熱揺らぎパスをDXILとSPIR-Vへコンパイルする
+
+熱源マスク・深度・輪郭勾配・背景を使うスクリーンスペース効果を、GPU上のフルスクリーン三角形1パスとしてHLSLへ移した。CPU側の画像処理と対応づけやすいよう、変位はpixel単位で計算し、最後に幅・高さの逆数を掛けてUVへ変換する。定数は3つの`float4`レーンにまとめ、時間、最大変位、ノイズ幅、深度影響、レンズ混合量を16-byte境界に揃えた。
+
+背景色はsRGB SRVから読み、linear samplerで補間し、sRGB RTVへ出す。GPUの形式変換がサンプル時にRGBをlinearizeし、出力時に再encodeする。アルファはsRGB変換されない。CPU側で事前にlinearizeしたデータをこのSRVへ渡すと二重変換になるため、元のsRGB画像データをそのまま格納する。
+
+DXC公式Linux x86_64 release `v1.10.2611` で以下をコンパイルし、4ファイルを生成した：DXIL `vs_6_0`/`ps_6_0`、Vulkan 1.2 SPIR-V `vs_6_0`/`ps_6_0`。Vulkanビルドでは各リソースに明示的な`vk::binding`を付け、フルスクリーン三角形のNDC Y変換もAPIごとに切り替える。bindingはt0背景、t1マスク、t2深度、t3勾配、s0 sampler、b0定数。マスク外で早期returnする枝も含むが、波面内の分岐発散は実機で測っていない。
+
+このLinux作業環境にVulkan ICD、Vulkan GPU runtime、D3D12はなく、コンパイル成功はGPU実行可能性や画像一致の証明ではない。GPU timestamp、最終sRGB画像の比較、枝あり/なしの速度差は未測定。次段階では同じ960×540素材・時刻1.2秒・18px変位でCPU参照とGPU出力を比べ、MAE/RMSE・最大差を取り、複数解像度でwarm-up後のGPU timestamp中央値/p95を測る。SPIR-V descriptor layoutとpresent後の最終画像を検証してから低解像度化やタイル活性判定を加える。
