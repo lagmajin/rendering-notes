@@ -484,3 +484,9 @@ Abbe値は例示的で、湿度・圧力・実測分光校正、乱流やray/tem
 熱場そのものをGPU textureに置く場合、300K近辺の絶対温度FP16は0.25K刻みになる。300〜380Kの合成plumeで、絶対Kelvin FP16と、`deltaT/maxRise`をFP16またはR8/R16 UNORM保存して温度を再構成する案を比較した。絶対FP16のactive support変位error p95=0.0216px、温度上昇を正規化したFP16は0.00966px。R8 UNORMは1 byte/pixel・約0.314K刻みでp95=0.0216pxかつ最大RGB error 5 code、R16 UNORMは2 byteでerror p95=0px・maximum displacement 0.0137pxだった。浮動小数のabsolute rangeは低い温度差で精度を浪費するので、FP16を使う場合はambientからの差分を正規化して持つ案がよい比較開始点。
 
 試験は滑らかなsynthetic fieldと単一backgroundのstatic CPU model。R8の平均画像差は極小だが局所edge差があり、GPU filtering、runtime、動的温度レンジ変化やsaturationを含まない。UNORM normalized riseを採る場合は最大riseの契約を明示し、clamp/out-of-range挙動を決める必要がある。HLSL texture format、sampler結果とGPU timestampを実機で追加確認する。[studyとscript](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度textureの符号化と精度)。
+
+## 温度texture量子化の時間誤差
+
+静止画のformat比較だけでは量子化値がフレーム間で切り替わる挙動を見落とすため、300〜380K合成plumeを18px/s、60fpsで0.3px/frame動かし31 frameを比較した。FP32 referenceに対する各frame displacement incrementの残差p95/p99は、absolute-K FP16で0.0305/0.0348px、normalized deltaT FP16で0.00966/0.00966px、R8 UNORMで0.0348/0.0410px、R16 UNORMで0/0.00966px。正規化FP16はabsolute FP16よりtemporal errorが小さく、R8はメモリ半減と引き換えにquantization thresholdによる時間誤差が増えた。R16のp95 zeroは高percentile tailが無い意味ではなく、p99は非zero。
+
+これは固定形状の剛体subpixel移動で、時間変化する乱流や視覚flicker評価、GPU sampler/timestampは含まない。temporal residualはcandidateとreferenceのincrement差分である。motionとformat条件を変えた動画で再評価する前提のnumeric screenであり、format選定の最終基準ではない。[レンダー/JSON/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度texture量子化が動きへ与える影響)。
