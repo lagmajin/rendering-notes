@@ -269,6 +269,12 @@ format payloadだけの計数では、fullscreen passがscreen pixelごとにhea
 
 このnominal payloadはGPU memory trafficや速度の実測ではない。bilinear cache/taps、barrier、copy engine overlap、occupancyや命令費を含まない。また3 shaderはcompile onlyで、UAV format supportやdescriptor/barrier setup、出力画像一致も未検証。dynamic backgroundならfull copyは毎frame必要。GPUでpixel early-return pathとcopy+cull+tile pathのend-to-end timestampを同条件測定して採否を判断する。
 
+### compute compositeでsRGB encodeする方法
+
+copy passはR8G8B8A8_UNORM SRVから同形式UNORM UAVへ値を写す想定。256の全8-bit code valueはfloat round-trip後も差0。compositeはsRGB SRVでlinear filteringしてから、UNORM UAVへ書くためshaderでanalytic sRGB encodeする。この式を既存Canvas参照の4097-entry output LUTと比べた。6 mask×強度8/18pxの12条件で最大差1/255、変化pixel率0.145〜0.886%、RGB MAEは0.000548〜0.003525/255（最大はroad、18px強度）。これはLUTのlinear-input量子化による丸め差で、GPU実機の差分ではない。
+
+GPUのsRGB SRV filter精度、`pow`実装、UNORM UAV roundingは未実測。厳密なpixel parityが必要なら4097-entry LUT encode案も比較し、3 lookup/画素の追加費用をtimestampで見る。画像と全数値、再現コードは[project study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#srgb-srvとanalytic-encodeの画像差)、`assets/tile-color-encode-*`、`experiments/tile_color_encode_parity_study.py`。
+
 ### 疎な熱源を矩形・タイルで限定する案
 
 `heat-haze-2d`のsample-road-heat-mask.png（960×540、8-bit grayscale）を解析すると、マスク非ゼロは32,130画素（6.198%）。マスク値または中央差分勾配が非ゼロの外接矩形はx=403..557、y=315..539の155×225画素で、全画面の6.727%だった。画素単位の式評価をこの矩形に限れれば93.27%分の画素は省ける形状だが、測定した実行時間ではない。出力supportはheatまたはgradientが有効な画素を覆う。背景textureをフルサイズで保持するなら、変位先がROI外でもそのままsampleできるためoutput ROIを膨らませない。source textureをcropする場合にだけ変位上限とfilter footprint分を追加する。
