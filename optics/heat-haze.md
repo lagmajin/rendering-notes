@@ -237,6 +237,12 @@ CPU集計であり、HLSL実機上のtile-list生成費、dispatch数、wave div
 
 観測marginはこのnoise fieldと時刻の結果だけで、アニメーション全体を保証しない。productionでは最大 displacement boundを用いるか、時間domain全体で極値を検証する。noise scaleはsupport boundsを変えず、crop安全余白へ影響するのは実際の変位上限。全9条件は[project report](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#noise-scaleとsource-crop余白)、JSON/グラフ/再現コードは同repoの`assets/source-crop-scale-sweep.*`と`experiments/source_crop_scale_sweep.py`。
 
+### 時間domainでsource cropの余白を調べる
+
+固定フレームの余白はアニメーション全体の最大変位を保証しないため、時刻0〜2秒を60fps（121 samples）で走査した。noise scale 12/28/50pxで最大変位になったsample時刻は0/0.883/0.4秒。強度8/18/32pxの順に、`ceil(max component)+1px`の余白はscale12で9/18/31px、scale28で8/17/29px、scale50で8/15/26px。宣言強度+filter footprintの保守余白9/19/33px。全9条件のピークsample時刻で両cropを照合し、全画面参照との差は0画素。
+
+この走査は60fpsのsampleであり、連続時間の極値証明ではない。時間領域で余白を削る場合は、phaseピークの取りこぼしと補間/時間積分時の間を考慮し、十分な時間oversamplingか解析上界を別途設ける。安全優先の汎用cropはstrength boundを使う。全データ・グラフ・再現コードは[production rendering記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#時間domainでのsource-crop余白)、同repoの`assets/source-crop-temporal-sweep.*`と`experiments/source_crop_temporal_sweep.py`。
+
 ### HLSLでactive tileを圧縮するcompute prepass
 
 16×16 thread groupを出力タイルごとにdispatchし、heat maskまたは勾配が非ゼロのpixelをgroup内で検出、groupshared flagが立ったgroupだけactive tile座標をatomic appendするHLSL compute shaderを試作した。DXC 1.10.2611でDXIL（5,088 bytes）とVulkan 1.2 SPIR-V（2,796 bytes）を生成し、DXIL validatorを通過。shaderとビルド記録は[heat-haze-2d](https://github.com/lagmajin/heat-haze-2d/blob/main/shaders/heat_haze_tile_cull.hlsl)、[`tile-cull-shader-validation.json`](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/tile-cull-shader-validation.json)。
