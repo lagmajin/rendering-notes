@@ -424,3 +424,9 @@ road、thin waves、dispersed dotsを960×540でx=18px/s・y=5px/s、60fps、0.5
 roadのderive-before-reduce/1⁄8は各frame内のpixel変位誤差p95をframe間でもp95集計すると0.269px、隣接frameの変位増分残差p95は0.091px、中央frameのRGB MAE=0.0054/255だった。thin wavesの同指標は1⁄2でも4.03/3.99px、1⁄8では7.93/4.00pxとなった。dispersed dotsの1⁄8は6.90/4.03px。広いroad heatでよい縮小結果でも、細線・点群の時間変化には転用できない。勾配を先に縮小する案は中央frameのimage MAEを下げる場合が多かったが、変位p95の一貫した優位はなかった。
 
 ここでのtemporal increment residualは各frame間のcandidate変位差からfull-resolution参照の変位差を引いた値で、主観的ちらつきやGPU時間ではない。3つの合成/road mask、1背景・深度のCPU float32モデルで、縮小後のR8再量子化も未実施。実機採用前に動画素材で視覚評価し、HLSLの出力差とend-to-end timestampを測る。[画像・JSON・再生成script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#動くmaskの低解像度fieldで時間誤差を測る)。
+
+## 縮小heat textureのR8保存誤差
+
+動くmask比較に縮小heatの保存形式を追加した。reduced base heatをfloat32のまま使う条件と、nearest 8-bit codeへ一度丸めてR8 UNORM保存する条件を対にし、bilinear translation/filter後はfloatとして扱った。3種類mask×3縮小率×2勾配順の31 frame比較で、R8の最大追加変位p95差はroad/1⁄2で0.0133px、temporal increment p95差0.000644px、中央画像MAE差0.000222/255だった。thin wavesとdispersed dotsはほぼ差なしで、こちらの二maskはおもに0/1値。縮小率やsupport形状の誤差はR8量子化差より大きかった。
+
+これは縮小heat maskの保存精度のみで、gradient textureのRG8量子化とは別の比較。毎frame R8書き込み、mipmap、GPU sampler精度、runtimeは未検証。単純な0/1中心maskならR8保存で目立つ追加誤差は予想されにくいが、smooth grayscale tailでは別途実素材で確認する。[paired deltaと再生成script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#縮小heat-textureのr8-unorm量子化影響)。
