@@ -416,3 +416,11 @@ GPU移植で疎な効果maskを処理する場合、supportの外接矩形ROIと
 道路maskは1/8でも熱源の0.5 threshold輪郭IoU 0.994、最大境界距離2px、RGB MAEはfull-resolution比0.0212/255 (A)、0.0188/255 (B)。幅7pxのthin wavesは1/4でIoU 0.849・最大距離2px、1/8でIoU 0.550・最大距離7.21pxに低下し、最終画像MAEは1/8で0.967/0.561 code/255となった。広く滑らかなroad maskの縮小精度を、細線や点群へ一般化できない。勾配を縮小格子で再計算するときは、格子間隔で割って出力pixel単位へ換算する。Bの画像MAEはこの固定条件の多くで小さかったが、変位p95の優位性はscale/maskで一貫しなかったため、採用方式を一律に決められない。
 
 これはfloat32 CPU画像試験で、GPU texture filtering、R8再量子化、timestampは未検証。gradient fieldを1/4幅・高さにするなら名目field容量は16分の1だが、実時間削減は追加passとfilter込みで測る必要がある。[比較と再生成script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#低解像度maskで勾配を計算する順序)。
+
+## 動くheat maskを縮小fieldで追う
+
+road、thin waves、dispersed dotsを960×540でx=18px/s・y=5px/s、60fps、0.5秒/31 frame移動させた。これは1 frameあたり0.30/0.083 pixelのサブピクセル移動である。full-resolution moving maskを参照に、1/2・1/4・1/8縮小textureの再構成を比較した。縮小heat上で動かしてから勾配を取る方法と、source-resolution gradientをheatとは別に縮小してから動かす方法を比べた。同じnoise time、depth、strength 8px、noise scale 28pxを使った。
+
+roadのderive-before-reduce/1⁄8は各frame内のpixel変位誤差p95をframe間でもp95集計すると0.269px、隣接frameの変位増分残差p95は0.091px、中央frameのRGB MAE=0.0054/255だった。thin wavesの同指標は1⁄2でも4.03/3.99px、1⁄8では7.93/4.00pxとなった。dispersed dotsの1⁄8は6.90/4.03px。広いroad heatでよい縮小結果でも、細線・点群の時間変化には転用できない。勾配を先に縮小する案は中央frameのimage MAEを下げる場合が多かったが、変位p95の一貫した優位はなかった。
+
+ここでのtemporal increment residualは各frame間のcandidate変位差からfull-resolution参照の変位差を引いた値で、主観的ちらつきやGPU時間ではない。3つの合成/road mask、1背景・深度のCPU float32モデルで、縮小後のR8再量子化も未実施。実機採用前に動画素材で視覚評価し、HLSLの出力差とend-to-end timestampを測る。[画像・JSON・再生成script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#動くmaskの低解像度fieldで時間誤差を測る)。
