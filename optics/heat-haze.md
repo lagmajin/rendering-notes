@@ -536,3 +536,9 @@ DXC compile variantのbinary差はDXIL −80B、SPIR-V −112Bに留まり、実
 depth edge研究を2.5D実装候補へ進め、background/foreground color planeを異なるdepth factorで屈折sampleし、foreground maskも同じforeground UVで再sampleして合成する8×8 compute shaderを追加。温度上昇field4 samples + background/foreground/mask各1で7 logical sample operations per output pixel。DXCでDXIL 5,780B、Vulkan 1.2 SPIR-V 5,856Bをcompileした。CPU formula referenceはroadとsynthetic sign、foregroundよりbackgroundに強い屈折を適用し、単一composite warpとの差が平均0.0128/255・最大43 codeとなった。
 
 layer別renderなら別plane色を保ち、maskを移動してdisocclusionを一部埋めるが、元source plane画像に隠れた領域のpixelsが存在しない場合は完全復元できない。depth mapだけの2D compositeとmulti-plane sourceを区別する。2-plane方式は一枚sourceよりtexture samplesやmemory traffic増加があるため、実写quality gainが必要な素材でGPU timestampと比較する。compile/CPU formulaのみでGPU dispatchやcamera calibrationは未検証。[shader and sample](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#2-plane-hlsl屈折と再合成)。
+
+## 2-plane方式を使うparallax gapの目安
+
+2-plane HLSLのsampling負荷を画質差で正当化する目安として、background shift 4/8/12/16pxとforeground/background shift gap 0/1/2/4/8/12pxをsynthetic sign・roadでsweepした。Linear-light plane warp/compositeとsingle composited-image warpのsilhouette 12px edge bandで、gap 0は16px背景shiftでもMAE 0.0028 code。gap 1/2pxはRGB p95 0 code、gap4pxで約9.98 code、gap8pxで約96 codeとなり、multi-planeの違いが見えやすくなる。
+
+これはこのsignのmask/colorとsilhouette edgeだけであり、p95 code値は普遍的な知覚閾値ではない。だが見込まれるforeground/background disparityが数pixel以上なら2-plane renderを評価し、parallaxが小さいなら単一composite pathをbaselineにする判断材料になる。CPU linear-light sweep、hidden layer color既知、GPU timingなし。[chart/data/reproducer](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#2-plane経路が必要になるparallax-gap)。
