@@ -40,7 +40,7 @@
 | 物理計算 | [渦度補強による誤差の増幅を抑えるには？](physics/curl-gradient.md) |
 | 物理計算 | [Curl Noise の速度場で、粒子を何 Hz で進めればよいか？](physics/curl-noise.md) |
 | 物理計算 | [竜巻のどこで凝結ノイズを省けるか？](physics/vortex-bounds.md) |
-| 物理計算 | [粒子の座標を半分の容量にすると、どれくらい位置がずれる？](physics/particle-storage.md) |
+| 物理計算 | [粒子の座標を半分の容量にすると、どれくらい位置がずれる？](physics/particle-storage.md)・[画面タイルの再計算](physics/particle-storage.md#画面タイルの範囲を粒子ごとに残すと得か) |
 | 物理計算 | [流体の計算と観測をどう分ける？](physics/shared-field.md) |
 | 物理計算 | [風が最も強い瞬間に、物体も最も大きく曲がる？](physics/wind-response.md) |
 | 物理計算 | [水面が水平なのに、川底の段差から波が出るのはなぜ？](physics/lake-at-rest.md) |
