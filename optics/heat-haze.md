@@ -452,3 +452,11 @@ Gaussian preblurしたroad・thin waves・dispersed dotsを60fps/0.5秒/31 frame
 各frameの1-code supportと16px active tileを時間平均すると、roadはσ=0のsupport 6.11% / 146.7 tilesからσ=2の5.84% / 139.6 tilesへ減った。一方thin wavesは7.46% / 416から14.05% / 549（約32%増）、dispersed dotsは10.07% / 1,131から26.34% / 1,509（約33%増）。細線・点群はblurで温度裾が広がり、面積処理も増える。single static frameより、maskのmotionとcull thresholdを含むtime averageがpipeline cost計画に近い情報になる。
 
 これはstatic preblurを先に生成するCPU modelで、dynamic blurのconvolution費用、GPU timestamps、主観的ちらつき試験は未実施。詳しいPNG/JSON/scriptは[実験記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#動くmaskのedge-blurと時間誤差)。
+
+## 温度場から光路差への薄層モデル
+
+熱揺らぎのscreen-space displacementを物理量へつなぐ最小モデルとして、一定圧力の理想気体で密度が `1/T` に比例し、Gladstone–Dale関係で屈折率の `n-1` が密度に比例すると置く。背景空気との差分 `n(T)-n_ambient` を奥行き `z` に沿って積分したOPLを作り、小角・直線光路の薄層近似で `alpha ~= grad_perp(OPL)`、画素変位を `f_px*(1-z_layer/z_background)*alpha` とする。つまり温度は屈折率差を通じて光路差へ入り、その横勾配がray bendを作る。screen-space heat mask式を物理モデルへ拡張するときの基準関係になる。
+
+合成Gaussian plumeのCPU試験では300K ambient、最大+80K、5m path、960×540を使い、256 depth samplesを数値参照とした。1/2/4/8 sampleで変位p95誤差は0.00992/0.00229/0.000562/0.000140px、中央道路画像のMAEは0.00100/0.000247/0.000071/0.000019 /255だった。奥行き変化が滑らかなこのprofileなら少数sampleで十分近いが、256点は厳密な連続積分ではなく、この結果を急峻な層や乱流へ一般化できない。
+
+制約はfirst-order straight-ray thin screenであり、ray path feedback、乱流、熱輸送、波長分散、実カメラ校正は含まない。sample count×pixel数は名目field evaluation量にすぎず、GPU timestamp、帯域、shader性能は未計測。したがってHLSLではCPU基準に対する画像・変位誤差と実GPU時間を別々に検証する。画像・JSON・再現scriptと式/条件は[`heat-haze-2d` study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度から屈折へ薄層光路積分の基準)に記録した。
