@@ -94,6 +94,17 @@ $$
 
 RGBA というチャンネル数や「straight/premultiplied」という格納形式だけでは、alpha の意味まで決まらない。例えば [vfx-lab の出力 API](https://github.com/lagmajin/vfx-lab/blob/401179f3e3d08c4a062a8c2ddb89949007fe335/INTEGRATION.md) はストレート RGBA8 を返す一方、alpha に発光も含むため煙の遮光率と同じ値ではない。別の `linear()` API はシーン光量と透過率を分けて返す。読み手が alpha を被覆率として通常の over 合成に使うなら、発光を含む出力との意味の違いを明示する。
 
+## ブレンドモードは式と演算空間を組にする
+
+`multiply` や `screen` の式を決めただけでは結果は定まらず、符号化RGBで計算するか線形光で計算するかも仕様に含む。sRGBの符号値0.5を同じチャンネルに2枚重ねると、multiply は符号値で計算した場合0.250、線形化後に計算してsRGBへ戻した場合0.237。screen はそれぞれ0.750と0.652になる。
+
+| モード | sRGB符号値で演算 | 線形光で演算後にsRGB化 |
+|---|---:|---:|
+| multiply | 0.250 | 0.237 |
+| screen | 0.750 | 0.652 |
+
+この差は単なる8-bit丸めではなく、演算の定義域による。光エネルギーの加算・ぼかしは線形値で扱う。一方、デザイン用途のブレンドモードは既存アプリとの見た目の互換性が要るなら、その定義・演算空間・クリップ順を合わせる。ノード仕様とプロジェクト設定に空間を残す。
+
 ## エフェクトグラフでは色とデータを別の型として扱う
 
 RGB風の3〜4チャンネルであっても、常に「色」とは限らない。ノードの入出力規約を決め、色の変換をマスクや幾何情報へ誤適用しない。
@@ -132,6 +143,7 @@ RGB風の3〜4チャンネルであっても、常に「色」とは限らない
 
 - [W3C CSS Color Module Level 4 — sRGB transfer function](https://www.w3.org/TR/css-color-4/#color-conversion-code)
 - [W3C CSS Color Module Level 4 — interpolation](https://www.w3.org/TR/css-color-4/#interpolation)
+- [W3C Compositing and Blending — Separable blend modes](https://www.w3.org/TR/compositing-1/#blendingseparable) — multiply / screen 等の演算式。
 - [OpenColorIO — Configuration Overview](https://opencolorio.readthedocs.io/en/latest/guides/authoring/overview.html)
 - [OpenColorIO — Displays & Views](https://opencolorio.readthedocs.io/en/latest/guides/authoring/displays_views.html)
 - [Vulkan Specification — Framebuffer Blending](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#framebuffer-blend) — sRGB attachment の保存先線形化、ブレンド、RGB再符号化、alphaの扱い。
