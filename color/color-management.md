@@ -76,6 +76,14 @@ $$
 
 **再利用前に確認すること**　数値バッファの形式だけでなく、RGB primaries/white point、伝達関数、レンジ、アルファ規約、メタデータを確認する。標準色空間への書き出しが目的なら、ルック/トーンマップの後に目的の出力符号化を明示的に適用する。独自ルック出力を維持するなら、プロジェクト設定とサイドカー等でその解釈を残す。
 
+## LUTは入力・出力空間と適用位置まで含めて指定する
+
+LUTファイルは、それだけで「どの色空間の値を受け取り、何の表示へ出すか」を決めるとは限らない。ACES Common LUT Format (CLF) は順番に実行する変換ノード列を記述し、`InputDescriptor` / `OutputDescriptor` は任意の説明文字列としている。アプリはLUT名やファイル拡張子だけに頼らず、入力色空間、出力色空間、伝達関数、値域、ビュー変換の前後どこで適用するかを別に結び付ける。
+
+1D LUT / 3×1D LUT は各チャンネルを独立に写像し、3D LUT はRGB軸をまたぐ色変換を保持する。CLF v3 では1D LUTは線形補間、3D LUTはtrilinearまたはtetrahedral補間を指定できる。3D LUTの格子は軸上で等間隔なので、シーンリニア/HDRの値域を有限の立方体に収める用途では、1D/logのshaperで使う領域を割り当てる。ノード順、shaper、補間方式、グリッド解像度、想定範囲外の扱いを一緒に確認する。
+
+非線形LUTは乗算済みRGBへ直接適用しない。例えば1成分に $T(x)=x^2$ を適用する場合、ストレート値 $c=1$、$\alpha=0.5$ の正しい処理は、LUT後に再乗算して $0.5T(1)=0.5$。乗算済み値 $p=0.5$ をそのままLUTへ渡すと $T(0.5)=0.25$ となり、透明エッジの光量が半分になる。RGBを一度ストレート化してからLUTの指定する入力空間で変換し、alphaは保つ。後段が乗算済みを要求する場合は、出力側で定義された合成空間に戻してから再乗算する（$\alpha=0$ ではRGBを0にする）。
+
 ## グラデーションの色補間は、目的で空間を選ぶ
 
 赤と青の中間色を作るだけでも、補間空間によって結果が変わる。赤 `(1,0,0)` と青 `(0,0,1)` を半分ずつ補間した例（sRGB 8 bit に丸める前）は次の通り。
@@ -147,6 +155,7 @@ RGB風の3〜4チャンネルであっても、常に「色」とは限らない
 
 - [W3C CSS Color Module Level 4 — sRGB transfer function](https://www.w3.org/TR/css-color-4/#color-conversion-code)
 - [W3C CSS Color Module Level 4 — interpolation](https://www.w3.org/TR/css-color-4/#interpolation)
+- [ACES Common LUT Format (CLF) v3 Specification](https://docs.acescentral.com/clf/specification/) — ProcessList、入力/出力記述子、1D/3D LUT、補間、shaper。
 - [W3C Compositing and Blending — Separable blend modes](https://www.w3.org/TR/compositing-1/#blendingseparable) — multiply / screen 等の演算式。
 - [OpenColorIO — Configuration Overview](https://opencolorio.readthedocs.io/en/latest/guides/authoring/overview.html)
 - [OpenColorIO — Displays & Views](https://opencolorio.readthedocs.io/en/latest/guides/authoring/displays_views.html)
