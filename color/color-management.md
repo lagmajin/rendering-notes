@@ -98,6 +98,10 @@ LUTファイルは、それだけで「どの色空間の値を受け取り、�
 
 半透明のカラーストップでは、RGB だけを補間して alpha を後から掛けない。選んだ補間空間で関連（premultiplied）色と alpha を一緒に補間し、alpha 0 の隠れた RGB が縁に混ざるのを避ける。色空間を変換する順序と、色相補間をどちら向きに回すかも補間仕様に含める。
 
+OKLCH のような円筒色空間を使う場合、色相角は数値の線形補間ではなく、色相環上の経路を選ぶ。例えば 350° と 10° の短い経路の中間は 0° 付近だが、数値をそのまま平均すると 180° になり補色側を通る。UIやプロジェクト形式では shorter/longer/increasing/decreasing のいずれで補間するかを明示し、終点の組合せによって180°差や同色相の扱いが変わらないかテストする。彩度がゼロに近い色では色相が視覚的な意味を失う（powerless hue）ので、その角度を機械的に補間すると不意な色回りが出る。色相の継承・補間規則を色空間仕様に合わせ、グレーから有彩色へ遷移するケースも含める。
+
+知覚空間の直線補間であっても、中間色が目標出力の色域内に入る保証はない。補間は広色域または浮動小数の作業値で行い、出力表示への色域マッピングは後段に置く。各ストップを先に sRGB へクリップしてから補間すると、色域境界に沿って経路自体が変わる。出力色域・マッピング方式を切り替えたときにストップ値を改変せず、最終ビューで経路と中間色を確認する。これは、色補間と表示/納品変換を分離するための設計指針である。
+
 ## アルファは色空間変換と分けて考える
 
 アルファは光の色ではなく被覆率や合成重みを表すため、通常は RGB の伝達関数変換を適用しない。ストレートアルファでは RGB と alpha を別に持つ。プリマルチプライド（関連）アルファでは RGB が alpha 倍済みなので、線形化前後の順序を誤るとエッジに暗い縁が出る。
@@ -155,6 +159,7 @@ RGB風の3〜4チャンネルであっても、常に「色」とは限らない
 
 - [W3C CSS Color Module Level 4 — sRGB transfer function](https://www.w3.org/TR/css-color-4/#color-conversion-code)
 - [W3C CSS Color Module Level 4 — interpolation](https://www.w3.org/TR/css-color-4/#interpolation)
+- [W3C CSS Color Module Level 4 — hue interpolation](https://www.w3.org/TR/css-color-4/#hue-interpolation) — 円筒色空間の色相経路、powerless hue、関連色補間。
 - [ACES Common LUT Format (CLF) v3 Specification](https://docs.acescentral.com/clf/specification/) — ProcessList、入力/出力記述子、1D/3D LUT、補間、shaper。
 - [W3C Compositing and Blending — Separable blend modes](https://www.w3.org/TR/compositing-1/#blendingseparable) — multiply / screen 等の演算式。
 - [OpenColorIO — Configuration Overview](https://opencolorio.readthedocs.io/en/latest/guides/authoring/overview.html)
