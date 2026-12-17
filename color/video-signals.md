@@ -69,7 +69,15 @@ $$
 - アルファの有無と素材の色管理。一般的な4:2:0納品経路では透明を保持しない。
 - エンコーダー設定、コンテナの色タグと実際に書いた値の一致。
 
-HDRのPQ/HLG信号はBT.2100のパラメータで別に扱う。SDR BT.709向けのトーンカーブやコードレンジを、そのままHDR出力に流用しない。
+## PQ と HLG は表示への結び付きが異なる
+
+どちらも BT.2100 の HDR 系だが、同じ意味のカーブではない。**PQ (ST 2084)** は非線形コード値から絶対的なディスプレイ輝度を求める EOTF を基準にし、信号値域は 0〜10,000 cd/m² に対応する。したがって PQ 値を表示するには、モニターのピーク輝度・黒レベルに合わせた出力変換が必要になる。
+
+**HLG** は相対的な scene-linear 光からの OETF を定める。表示側では OOTF が scene-light 値をディスプレイ光へ変換し、そのシステムガンマは nominal peak luminance や視聴環境に関係する。よって HLG コード値だけから一つの絶対輝度を決められず、表示ピークや視聴条件を欠いた単純な「PQへ変換」は完結しない。
+
+アプリでは作業バッファの scene-linear 値、表示用の PQ/HLGビュー、納品時の信号符号化を別々に扱う。PQ と HLG の切替は transfer function の置換だけで済ませず、表示条件を含むビュー/出力変換として指定する。どちらも BT.709 向け SDR のトーンカーブ・コードレンジをそのまま流用しない。
+
+なお、BT.2100 の浮動小数点信号交換の一例では、線形 RGB の `1.0` を HDR Reference White とし、1,000 cd/m² 級の表示上で約 203 cd/m² に対応させる。同勧告は近黒の精度を優先して `1.0 = 1 cd/m²` とする別の正規化も許容している。したがって HDR float の `1.0` は、ファイル/プロジェクトの信号規約を見ずに「表示白」や「最大値」と決めつけない。
 
 ## 参考資料
 
@@ -77,4 +85,5 @@ HDRのPQ/HLG信号はBT.2100のパラメータで別に扱う。SDR BT.709向け
 - [ITU-R BT.2020-2 — UHDTV production and programme exchange](https://www.itu.int/rec/R-REC-BT.2020/en)
 - [ITU-R BT.1886 — Reference EOTF for HDTV studio displays](https://www.itu.int/rec/R-REC-BT.1886/en)
 - [ITU-R BT.2100 — HDR television parameters](https://www.itu.int/rec/R-REC-BT.2100/en)
+- [ITU-R BT.2100-3 (2025)](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2100-3-202502-I!!PDF-E.pdf) — PQ EOTFの絶対輝度対応、HLG OETF/OOTFと表示ピーク依存。
 - [GPUから動画を渡すときの転送量](../image-processing/video-transfer.md)
