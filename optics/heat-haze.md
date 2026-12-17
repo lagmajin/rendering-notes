@@ -175,7 +175,7 @@ $$
 
 熱源マスク・深度・輪郭勾配・背景を使うスクリーンスペース効果を、GPU上のフルスクリーン三角形1パスとしてHLSLへ移した。CPU側の画像処理と対応づけやすいよう、変位はpixel単位で計算し、最後に幅・高さの逆数を掛けてUVへ変換する。定数は3つの`float4`レーンにまとめ、時間、最大変位、ノイズ幅、深度影響、レンズ混合量を16-byte境界に揃えた。
 
-背景色はsRGB SRVから読み、linear samplerで補間し、sRGB RTVへ出す。GPUの形式変換がサンプル時にRGBをlinearizeし、出力時に再encodeする。アルファはsRGB変換されない。CPU側で事前にlinearizeしたデータをこのSRVへ渡すと二重変換になるため、元のsRGB画像データをそのまま格納する。
+背景色はsRGB SRVから読み、bilinear filteringで補間し、sRGB RTVへ出す。GPUの形式変換がサンプル時にRGBをlinearizeし、出力時に再encodeする。アルファはsRGB変換されない。CPU側で事前にlinearizeしたデータをこのSRVへ渡すと二重変換になるため、元のsRGB画像データをそのまま格納する。sRGB形式と手動変換の境界は[色管理ノート](../color/color-management.md)を参照。
 
 DXC公式Linux x86_64 release `v1.10.2611` で以下をコンパイルし、4ファイルを生成した：DXIL `vs_6_0`/`ps_6_0`、Vulkan 1.2 SPIR-V `vs_6_0`/`ps_6_0`。Vulkanビルドでは各リソースに明示的な`vk::binding`を付け、フルスクリーン三角形のNDC Y変換もAPIごとに切り替える。bindingはt0背景、t1マスク、t2深度、t3勾配、s0 sampler、b0定数。マスク外で早期returnする枝も含むが、波面内の分岐発散は実機で測っていない。
 
