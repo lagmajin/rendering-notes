@@ -344,3 +344,9 @@ active tile cullとcompositeの両方で`HEAT_TILE_EDGE`をcompile-time define�
 R8 maskから中央差分したRG32Fを基準に、RG16F、RG8_SNORM、4近傍R8 maskからの直接差分をroad等6形状×強度8/18pxで比較した。RG16Fはgradient格納を8から4 B/pixelにし、36条件全体で変位誤差最大0.0024px、画像最大差1/255、最大MAE=0.0000135 code。RG8_SNORMは2 B/pixelだが、road/18pxでは変位p95=1.232px、最大1.591px、画像最大差158/255。8-bit mask由来の小gradientがsnorm量子化で消える。直接計算は4近傍mask差分を使い、CPU上36条件すべてRG32Fと画素一致したが、4 extra R8 load/pixelとなる。全条件・図・再生成scriptは[heat-haze-2dのgradient study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#熱源gradientの格納精度と読み出し案)を参照。
 
 HLSL cull/compositeに`HEAT_HAZE_DERIVE_GRADIENT=1`を追加しDXIL/SPIR-V compileとDXIL validationを確認。直接案は名目上4 B/pixel neighbor loadで8 B RG32F fetchを置き換え得るが、cache・load issue、両passでの再計算、precompute costを含めていない。RG16Fは画質の安全候補、直接算出は実機測定候補、RG8_SNORMは現条件で不採用候補。GPUのformat supportとend-to-end timestampは未測定。
+
+### gradient fieldを毎frame読むかmaskから計算するか
+
+gradient build（中央差分用に5 logical mask byte load/pixel+field write）、cull scan、active-tile composite内のmask/gradient判定を合算するnominal payload modelを、6 mask×8/16/32px×K=1/2/4/8/16/60 frame reuseで作った。road/16px/K=4はRG32F/RG16F/RG8_SNORM/direct R8が3.18/2.00/1.41/0.83 MB/frame、thin waves/16px/K=16は1.64/0.97/0.63/0.68 MB/frame。direct差分はgradient field生成なし、center heatと4隣接mask load。詳細JSONと再生成scriptは[heat-haze-2dのproduction rendering記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#gradient-storageの再利用損益モデル)。
+
+名目byte式ではdirectが多くの条件で低く、mask reuseとactive coverageが大きくなるとRG8_SNORMの小さいfetch footprintが一部条件で低くなる。しかしRG8_SNORMは前のquality studyで変位/画素誤差が高く、payloadだけでは採用できない。RG16Fとdirect R8はtexture issue、ALU、cache等が異なり、実機時間で決める。数値は形式/load payload算術で、DRAMやGPU実時間を表さず、GPU format support・実HLSL画質一致・timestampは未検証。
