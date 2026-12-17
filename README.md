@@ -6,6 +6,8 @@
 
 | 分野 | ノート |
 |---|---|
+| 光輸送 | [海辺の霞を描くとき、何を重ねると二重に数える？](transport/atmosphere.md) |
+| 音響 | [岩場の波音に残響を足すとき、何を響かせる？](acoustics/rock-return.md) |
 | 音響 | [合成した波音の低音は強すぎるか？](acoustics/surf-spectrum.md) |
 | 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md) |
 | 光学 | [水底の光の網目を描くとき、光の総量をどう確かめる？](optics/bed-caustics.md) |
