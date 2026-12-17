@@ -217,6 +217,12 @@ DXC公式Linux x86_64 release `v1.10.2611` で以下をコンパイルし、4フ
 
 CPU集計であり、HLSL実機上のtile-list生成費、dispatch数、wave divergence、GPU timestampは未測定。出力タイルの範囲と屈折fieldの支持域も同じではない。出力画素を省略する場合は最大変位と境界フィルターを加え、背景sampleのclamp規則を保持する。数値のJSON/可視化/再現コードは[heat-haze-2dの研究計画](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#熱源マスクのタイル活性率)と同repoの`assets/mask-tile-*`、`experiments/mask_tile_study.py`。
 
+### HLSLでactive tileを圧縮するcompute prepass
+
+16×16 thread groupを出力タイルごとにdispatchし、heat maskまたは勾配が非ゼロのpixelをgroup内で検出、groupshared flagが立ったgroupだけactive tile座標をatomic appendするHLSL compute shaderを試作した。DXC 1.10.2611でDXIL（5,088 bytes）とVulkan 1.2 SPIR-V（2,796 bytes）を生成し、DXIL validatorを通過。shaderとビルド記録は[heat-haze-2d](https://github.com/lagmajin/heat-haze-2d/blob/main/shaders/heat_haze_tile_cull.hlsl)、[`tile-cull-shader-validation.json`](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/tile-cull-shader-validation.json)。
+
+これは構文・コード生成の検証で、GPU dispatch、画像差、速度は未計測。使うにはactive counterをdispatch前にclearし、最大group数分のappend listを確保する。atomic listの順序は不定。mask/gradientの読み取り、group barrier、atomic、後続のlist-driven passが増えるので、静的カバレッジが小さくてもpixel early-returnより遅い可能性がある。実GPUでは前処理を含む総GPU timestampと最終画像差を、全画面pixel分岐・active flag参照・圧縮list方式で同一条件比較する。
+
 ### 疎な熱源を矩形・タイルで限定する案
 
 `heat-haze-2d`のsample-road-heat-mask.png（960×540、8-bit grayscale）を解析すると、マスク非ゼロは32,130画素（6.198%）。マスク値または中央差分勾配が非ゼロの外接矩形はx=403..557、y=315..539の155×225画素で、全画面の6.727%だった。画素単位の式評価をこの矩形に限れれば93.27%分の画素は省ける形状だが、測定した実行時間ではない。変位を適用する合成出力では、影響範囲の外縁を最大変位ぶん膨らませる必要がある。
