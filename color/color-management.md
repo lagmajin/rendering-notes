@@ -40,6 +40,12 @@ $$
 
 シーンリファードの浮動小数点値は 1 を超えるハイライトを保持できる。ディスプレイリファードの SDR 値は表示向けに露出/トーンマップされた値であり、シーンの光量とは意味が違う。トーンマップ後に発光を加える、またはトーンマップ済み画像を再びシーンリニアとして扱うと、露出・合成の関係が崩れる。
 
+## GPU の sRGB 形式は暗黙変換の境界になる
+
+APIのフォーマット名も色処理を含むことがある。Vulkan の `*_SRGB` 画像形式では、サンプリングで RGB 成分を sRGB から線形へ復号し、sRGB 色アタッチメントへの出力時には RGB を sRGB へ符号化する。固定機能ブレンドを使う場合は保存先 RGB を線形化してからブレンドし、結果を再符号化する。alpha 成分にはこの変換を行わず、通常の UNORM 値として扱う。
+
+したがって、シェーダーで手動 sRGB 復号・符号化したうえで対応する `*_SRGB` 形式も使うと二重変換になる。逆に `*_UNORM` を選んだまま何も変換しなければ、バイト列を sRGB と解釈する素材を線形値として扱う可能性がある。テクスチャ形式、レンダーターゲット形式、シェーダー内の変換、ブレンド状態を一緒に記録し、同じ式の自動・手動適用が重複していないか確認する。
+
 ## 8 bit 出力のカーブは標準 sRGB か？
 
 `RGBA8` や `RGB8` はチャンネルの格納幅を示すだけで、色域や伝達関数までは指定しない。書き出し側が独自カーブを使った場合、受け取り側が sRGB として解釈すると、RGB 値が同じでも意図した表示と異なる。
@@ -122,6 +128,9 @@ RGB風の3〜4チャンネルであっても、常に「色」とは限らない
 - [W3C CSS Color Module Level 4 — interpolation](https://www.w3.org/TR/css-color-4/#interpolation)
 - [OpenColorIO — Configuration Overview](https://opencolorio.readthedocs.io/en/latest/guides/authoring/overview.html)
 - [OpenColorIO — Displays & Views](https://opencolorio.readthedocs.io/en/latest/guides/authoring/displays_views.html)
+- [Vulkan Specification — Framebuffer Blending](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#framebuffer-blend) — sRGB attachment の保存先線形化、ブレンド、RGB再符号化、alphaの扱い。
+- [Vulkan Specification — Texel Decode](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#images-texel-decode) — sRGB画像サンプリング時のRGB線形化。
+- [Vulkan Specification — Format Definitions](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats) — `*_SRGB` フォーマットの RGB と alpha 成分の定義。
 - [ACES Documentation](https://docs.acescentral.com/)
 - [ACEScg Specification](https://docs.acescentral.com/encodings/acescg/) — AP1/D60のCGI向けリニア作業エンコーディング、浮動小数の値域、負値・1超の扱い。
 - [ACES Output Transforms](https://docs.acescentral.com/system-components/output-transforms/) — scene-referredデータから表示・視聴条件に合う出力への変換。
