@@ -227,7 +227,7 @@ CPU集計であり、HLSL実機上のtile-list生成費、dispatch数、wave div
 
 出力側のtile/ROIは、出力座標で`heat != 0 OR gradient != 0`のsupportを覆えばよい。フル画像の背景textureを参照する限り、変位先がその出力ROIの外へ出てもsampleできるので、出力処理範囲を最大変位分だけ広げる理由はない。背景texture自体をcropする場合は別で、sample座標を含むよう各軸の最大変位にbilinear filter footprintを足してcropする。
 
-960×540のroad scene、時刻1.2秒、強度8px、noise scale28px、depth weight65%、lens mix50%で試した。support bboxは[403,315,558,540]（exclusive max）。16px tileの出力bboxは[400,304,560,540]（画面7.28%）。背景cropは9px余白を付けて[391,295,569,540]（8.41%）。support外を元画像のままにしtile bbox内だけ変位描画した結果は全画面参照と画素差0。cropしたsourceから同じ範囲をsampleしても差0だった。8/16/32/64px tileの全条件と可視化は[heat-haze-2d研究記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#出力roiと背景texture-cropの境界安全性)と同repoの`assets/output-roi-safety-study.*`にある。
+960×540のroad scene、時刻1.2秒、強度8px、noise scale28px、depth weight65%、lens mix50%で試した。support bboxは[403,315,558,540]（exclusive max）。16px tileの出力bboxは[400,304,560,540]（画面7.28%）。strength 8/18/32pxで出力bboxは不変だが、背景cropはbilinear footprint込みで9/19/33px余白へ拡大し、面積は8.41/9.74/11.73%。support外を元画像のままにしtile bbox内だけ変位描画した結果は全画面参照と画素差0。cropしたsourceから同じ範囲をsampleしても3強度×4 tile sizesすべて差0だった。8/16/32/64px tileの全条件と可視化は[heat-haze-2d研究記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#出力roiと背景texture-cropの境界安全性)と同repoの`assets/output-roi-safety-study.*`にある。
 
 このCPU試験はsample imageの固定フレームに限る。別のtexture format/gradient filterでもsupportを同じ規則で分類し、画面端でglobal sampler clampを保つこと。
 
