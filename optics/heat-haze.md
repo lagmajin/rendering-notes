@@ -326,3 +326,9 @@ active tile cullとcompositeの両方で`HEAT_TILE_EDGE`をcompile-time define�
 幅・高さを各1〜129、edgeを8/16/32pxとし、四隅と中央にsupport点を置いて幾何条件をCPUで確認した。同一edge、dispatch group数を`ceil(width/edge) × ceil(height/edge)`、active list capacityを全group数以上にすれば49,923組すべてsupportを覆った。一方、cull/composite edgeを不一致にした18組はすべて境界supportを失う例が出た。17×17画像でcull=8px、composite=16pxなら最後の点を覆えない。数値一覧と再生成コードは[プロジェクトの研究記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#tile-dispatch-tail-pixels-and-list-capacity-contract)にある。
 
 実装契約はlist容量を`ceil(W/edge)*ceil(H/edge)`個の`uint2`以上とし、dispatchはceil-divide、shaderは画面外threadをbounds check、indirect args 12 bytesを`{0,1,1}`へ事前初期化する。cull/compositeは同じedge・出力寸法でビルド/実行し、寸法変更時はlistを作り直す。この検証は座標幾何のCPU modelで、HLSL atomic、API barrier、resource layoutやindirect実行を検査していない。
+
+### 深度減衰weightの画質と計算量
+
+960×540 road sceneで強度18px、noise scale28px、時刻1.2秒、lens mix50%を固定し、depth weight 0/35/65/100%とdepth texture/screen-Y fallbackを比較した。weight 65%でsupport上の変位平均は3.385から2.953px、p95は9.638から9.001pxへ下がる一方、最大値は13.305から13.282pxとほぼ不変。depth texture/65%の画像は0%に対し11,589 pixels（2.236%）が変わり、RGB MAE 0.0454 code/255、最大差136 code。輪郭gradientを正規化するlens変位が一部で減衰を相殺するため、最大値だけでは見た目の変化を捉えにくい。8枚のレンダーと数値/コードは[heat-haze-2dの成果物](https://github.com/lagmajin/heat-haze-2d/tree/main/assets)および同repoの`experiments/depth_weight_render_study.py`。
+
+ここでのdepthは実測3Dではないgrayscale guidance map。depth weightは熱sourceと勾配の値を変えるが、supportの有無によるshader early return前の活性画素を減らさないため、単独でpixel処理量は削らない。比較値はCPU float32 modelで、GPU時間・知覚評価ではない。
