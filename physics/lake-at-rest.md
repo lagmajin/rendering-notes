@@ -25,3 +25,9 @@ $$
 参考　[Audusse ほか、A Fast and Stable Well-Balanced Scheme with Hydrostatic Reconstruction for Shallow Water Flows](https://publications.imp.fu-berlin.de/478/1/file_2004_siam.pdf)
 
 関連　[壁面の法線速度を止める条件](wall-potential.md)
+
+### 岩棚をまたぐ乾湿境界
+
+格子幅 0.085 m、320×240 の岩床で、面の高い側の底を基準に左右の水深を再構成した。各側から再構成後の静水圧を引くと、水位が等しい場所では圧力差も質量流束も消える。局所 Lax–Friedrichs 流束と組み合わせた。参考は Audusse ほか（2004）A Fast and Stable Well-Balanced Scheme with Hydrostatic Reconstruction for Shallow Water Flows。
+
+閉境界、刻み上限 0.004 秒で100ステップ後の水深誤差は全セルで 1e-5 m 以下。続けて1セルに 0.65 m 加え、300ステップ後の体積変化は −1.437e−5 m³。波源と吸収帯を有効にした別試験では、5秒の助走後8秒間を30 Hzで観測。格子 (172,126) の岩床高は 0.281 m、水深は 0.000003〜0.290 m で、ほぼ露出した状態と冠水を行き来した。開境界での質量保存の証明には使えない。水面は一価であり、岩から剥離する水幕は表現範囲外。
