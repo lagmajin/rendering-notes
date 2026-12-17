@@ -314,3 +314,9 @@ GPUのsRGB SRV filter精度、`pow`実装、UNORM UAV roundingは未実測。厳
 active tile cullとcompositeの両方で`HEAT_TILE_EDGE`をcompile-time defineにし、8・16・32pxの正方タイルをDXC 1.10.2611で生成した。各寸法についてDXILとVulkan 1.2 SPIR-Vを作り、DXIL 6本はvalidatorを通過した。cullのDXILサイズは5,084/5,088/5,096 byte、compositeは6,784/6,796/6,800 byte。SPIR-Vはcullが全て2,796 byte、compositeが全て6,416 byteだった。hashと再現用コマンドは[heat-haze-2dのvariant JSON](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/tile-edge-shader-variants.json)と同リポジトリの`docs/production-rendering.md`に記録した。
 
 このコードサイズ差からGPU速度は推定できない。32×32は1 group 1,024 threadでD3Dの上限に達し、Vulkan実装の制限、占有率、register pressureを実機で確認する必要がある。大タイルはlist/dispatch件数を抑え得る一方、細波や散在点の余分な被覆を増やす。小タイルは被覆を絞りやすいがgroup・atomic・list trafficが増える。tile寸法が変わればactive coverageも変化するので、同寸法のcull/compositeを使い、画像一致とcull込みtimestampをGPUで測って選ぶ。今回の結果はコンパイル可否・バイナリサイズのみで、実行・画質差・速度の比較は未実施。
+
+### タイル寸法を変えた名目転送payloadの形状差
+
+960×540の6種maskについて既存のheat/gradient supportとactive tile coverageを再利用し、8/16/32px tileのcopy+cull+compositeモデルを組んだ。fullscreen baselineは`17*N+support` bytes、mask更新時のcullは`9*N+12*activeTiles`、各frameはbackground copy `8*N` + tile coverage `9*coverage` + support処理`9*support`とし、list再利用K回の平均比を計算した。K=4ではdispersed dotsが8/16/32pxで0.774/0.939/1.118、thin wavesが0.704/0.740/0.814、roadは0.670/0.671/0.681。小tileは細く分散したshapeのoverdrawを抑えるが、active tile数とlist/dispatchコストが増えるため、roadのような連続形状では差が小さい。条件別の再生成コードとJSON/図は[プロジェクトの記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#81632-px-tile-edge-nominal-payload-model)にある。
+
+これは形式サイズからの名目payload式で、DRAM traffic・bandwidth・GPU時間ではない。cache、barrier/dispatch、occupancy、copy overlapを除いているため、速度判断には使えない。実機の画像差と全パスtimestampを同条件で測る必要がある。
