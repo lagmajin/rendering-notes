@@ -499,7 +499,7 @@ Bicubicはsmooth profileでerrorが小さくても、温度fieldにringingを足
 
 ## 温度fieldから屈折画像へのHLSL prototype
 
-normalized `deltaT/maxRise` textureをbilinear samplerで4近傍読み、ambient Kelvinを復元して理想気体/Gladstone–Dale近似の `n(T)` を計算し、central transverse gradientを薄層pixel displacementへ変換、backgroundをsRGB SRVからlinearでsampleするHLSL compute pathを作った。8×8 threadgroupで、DXCがDXIL cs_6_0 5,268 bytesとVulkan 1.2 SPIR-V 4,624 bytesを生成。CPU formula referenceの960×540、300K/+80K、5m pathはmax shift 5.60px、support 11.52%だった。
+normalized `deltaT/maxRise` textureをbilinear samplerで4近傍読み、ambient Kelvinを復元して理想気体/Gladstone–Dale近似の `n(T)` を計算し、central transverse gradientを薄層pixel displacementへ変換、backgroundをsRGB SRVからlinearでsampleするHLSL compute pathを作った。8×8 threadgroupで、Approximation constant-buffer lane追加後のDXC binaryはDXIL cs_6_0 5,304 bytesとVulkan 1.2 SPIR-V 4,676 bytes。CPU formula referenceの960×540、300K/+80K、5m pathはmax shift 5.60px、support 11.52%だった。
 
 このsingle-pass案はprecomputed gradient field passを省く一方、温度textureをpixel毎に4 tapする。従ってsample数・binary byteから高速とは言えず、target GPUでtexture cache/bandwidthとend-to-end時間を測る必要がある。今はcompile-onlyでdispatch/device validation、API resource binding、画像parity、timestampは未確認。RGB sRGB SRVとRGBA8 UNORM UAVへの明示sRGB encode、温度texture linear format、constant buffer layoutをAPIへ接続するときに検証する。[shaderとCPU参照/compile report](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度上昇textureから屈折画像へのhlsl経路)。
 
@@ -553,4 +553,10 @@ layer別renderなら別plane色を保ち、maskを移動してdisocclusionを一
 
 4方向それぞれで`n(T)=1+Nref*T0/T`を評価してから差分にする代わりに、恒等式 `1/T_R-1/T_L=(T_L-T_R)/(T_L*T_R)`で各軸の屈折率差を直接計算。屈折モデル自体はexactだが、float32演算順序と丸めは変わる。DXC DXIL IRの`fdiv`は10→8、projection ratioをhost事前計算したvariantと合わせれば6。DXIL byte数は5,780→5,764→5,688、SPIR-Vは5,856→5,820→5,552。
 
-CPU float32で最大rise 20〜240K比較した変位error p95は約0.046〜0.047px、max約0.064px。render MAEは最大0.0029/255以下だが、局所最大11〜14 codeのedge差がある。よって数式恒等でもbit parityではなく、GPU実測・画質許容確認までは既定shaderでなくexperimental macroとする。DXIL IRから実機性能を断言しない。temperature denominatorは正のKelvin fieldが前提。[compile/CPU comparison study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#reciprocal差の恒等式で温度index評価をまとめる)。
+float32 pairwiseとfour-indexの差はp95約0.046pxだが、同じFP32温度samplesから作るfloat64 exact central differenceと比較するとpairwiseのdisplacement error p95=6.6e-8px、four-indexは0.046pxだった。31 frame 0.3px/frameのmoving plumeでもpairwise temporal increment residual p95=6.5e-8px、four-indexは0.069px。four-indexはn≈1の近接値減算でcancellationし、pairwiseはFP32でもこの条件の高精度参照へ近い。これを受けHLSL defaultをpairwise ONへ変更し、four-indexをmacro=0のcomparison variantへ残した。GPU ISA/timing/parityは未確認。temperature denominatorは正のKelvin fieldが前提。[compile/CPU comparison](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#reciprocal差の恒等式で温度index評価をまとめる)。
+
+## Pairwise index-gradientのtemporal精度
+
+31 frame、60fps、0.3px/frame moving plumeで、same FP32 temperature samplesからfloat64で計算したn(T) central differenceを高精度参照にした。pairwise shader-formula CPU FP32の変位p95は6.58e-8px、隣接frame increment residual p95は6.46e-8px。four-index float32の対応値は0.0460pxと0.0690px。frame image MAE p95はpairwise-vs-float64で2.57e-6/255、four-index-vs-float64は0.00283/255。
+
+この高精度参照はfloat32 sampled temperature textureを保持したままindex/difference演算をfloat64で評価し、入力fieldのsampling/temperature storage errorを除いて算術丸めを比較する。one smooth plume/backgroundだけで、real HLSL GPU arithmetic、temporal turbulence、perceptual flickerは未試験。[JSON/render/chart/script](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/thermal-pairwise-gradient-temporal-study.json)。
