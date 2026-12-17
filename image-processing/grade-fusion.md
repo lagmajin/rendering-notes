@@ -31,3 +31,13 @@ RGBA32F は 4 成分 × 4 バイト。補正対象の画素がすでに手元に
 比較した両経路の出力は全成分でビット一致した。実写や他の GPU での短縮率は未確認。補正前の画像も別の分岐に必要なら、書き込みまで省けるかは[再利用の条件](reuse-cost.md)による。
 
 出典　[評価計画](https://github.com/lagmajin/ArtifactStudio/blob/cbc0f80b70fe697bae95fede806dd88379677183/experiments/ImageAlgebraLab/ColorGrade/Plan.md) ／ [GPU 実測表](https://github.com/lagmajin/ArtifactStudio/blob/cbc0f80b70fe697bae95fede806dd88379677183/experiments/ImageAlgebraLab/ColorGrade/README.md)
+
+## この速度比較が扱う色空間
+
+補正入力は **線形 transfer の Rec.709 原色 RGB** を仮定した乗算済み RGBA32F。これは一般的な SDR 動画の符号化済み `R′G′B′` ではない（[動画信号のノート](../color/video-signals.md)）。評価用 GPU 補正の中には、露出、コントラスト、彩度、色相回転、ハイライト圧縮があるが、表示変換や書き出し変換は融合対象に含めない。
+
+色相補正は $R-Y$ と $B-Y$ の平面を回転し、Rec.709 の重みで $Y$ を保つ実装上の定義で、HSL や OKLab のような知覚均等の色相操作ではない。ハイライト圧縮は線形輝度を使う。この数値的一致と速度差は、その色域・値域・アルファ規約・補正順の実験結果であり、実写の好みや標準的なルックを評価したものではない。
+
+補正後の線形 RGB は負値や alpha を超える値を含み得る（複合例は −4.31〜10.55）。これらは内部作業値として保持され、比較画像では後段の表示変換で負値を0に制限している。出力を直ちに8 bit化したり、この段でクリップしたりすると、融合の誤差と表示用のクリップ差が混ざる。レンダー／エフェクトグラフの評価では、内部処理とビュー変換・納品変換の境界を別々に測る。
+
+実装　[Color.hlsl](https://github.com/lagmajin/ArtifactStudio/blob/cbc0f80b70fe697bae95fede806dd88379677183/experiments/ImageAlgebraLab/ColorGrade/Color.hlsl)
