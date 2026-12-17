@@ -518,3 +518,9 @@ temperature textureから屈折画像を作るsingle passは、pixel毎に温度
 edge-aware tapは境界色漏れを減らすが、foregroundで隠れていたbackgroundを新たに出すことができないため、layer-separated referenceに一致せず、2.5D occlusion/parallax solveの代わりにはならない。正しいdisocclusionが必要ならsource color planesとmask/depthを別々に移動してcompositeする。simple depth-aware bilinearは単一合成画像warpの境界artifactを抑える補助案。
 
 Synthetic signと一定horizontal shiftのCPU comparisonに限定。実写depth/scene, GPU branch/sampler costやdevice timingはない。詳細は[image/JSON/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#深度境界をまたぐbilinear屈折sampling)。
+
+## Bicubic温度undershootをambientでclampする
+
+bicubic再構成がambient以下へovershootしたため、temperature sample後に`max(T,T_ambient)`をとり、half/quarter resolutionの移動plumeを再評価した。clampは全screen画素の0.256%/0.715%で働き、298.58K/299.90Kまでのundershootを300Kに戻した。active supportの変位error p99はhalf/quarter 0.00966/0.02897pxのまま、temporal increment residual p99も0.00966/0.01366pxのままで、今回のsmooth plumeでは悪化が計測されなかった。
+
+これはclampで一般にgradient artifactが生じない証明ではなく、smooth single profileで差が統計値に出なかった結果。fine heat features/noisy fieldではclamp境界がgradient discontinuityを作りうるため、その条件もHLSL GPU比較に含める。clamp + bicubicのshader samplerコスト、device timingは未測定。[再現artifact/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#bicubic温度再構成後のambient-clamp)。
