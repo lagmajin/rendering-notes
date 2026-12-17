@@ -356,3 +356,9 @@ gradient build（中央差分用に5 logical mask byte load/pixel+field write）
 DXC 1.10.2611 `-O3`のstatic DXIL callsite数で、precomputed→directのtexture Loadはcull 2→5、composite 3→6。compositeはdepth mapのloadを含み、差分はgradient texture read 1つを隣接mask 4 loadへ置換したもの。SampleLevelとTextureStoreは各1のまま、cull AtomicBinOpは1、group barrierは2で両方式共通。DXIL binaryはcull 5,088→5,040B、composite 6,796→6,736Bだが、サイズ減はruntime load減を意味しない。個別callsiteと再生成scriptは[heat-haze-2dの記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#direct-gradient-dxil-static-callsites)。
 
 これは最適化後DXIL内の静的callsite数で、分岐・bounds・active maskによる実行回数、cache、hardware lowering、occupancyや時間は測っていない。direct pathは8-byte gradient fetchを4つの1-byte隣接mask fetchへ替える候補で、texture issue数やaddress計算が増える。GPUのtimestamp/counterで確認するまで性能結論は出せない。
+
+### 8-bit gradientをゼロ中心でpackしても残る量子化誤差
+
+RG8_SNORMは[-1,1]の広い範囲に8bitを使い、実際の中央差分gradientが[-0.5,0.5]のため、R8_UNORM decode案も比較した。単純`encode=g+0.5 / decode=code-0.5`はcode128を0.00196へdecodeしてゼロ場にbiasが入り、画像MAE最大0.631 codeとなった。zero-centered方式`q=clamp(round(g*255)+128,0,255)` / `decode=(q-128)/255`なら0は厳密保持し、RG8_SNORMより誤差が下がるが、6 mask×2 strength全36条件で変位誤差最大0.797px、画像差最大MAE 0.02744 code、changed pixel率最大1.832%、最大差94/255。RG16Fは最大変位差0.0024px・画像最大1 codeで精度が大幅に良い。測定条件と再生成コードは[gradient storage study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#rg8_unorm-gradientをゼロ中心で量子化する)。
+
+HLSLにR8G8_UNORMを`sample-128/255`でdecodeするmacro variantを追加し、DXIL/SPIR-VとDXIL validatorを確認した。zero-centered8bitは圧縮案としては改善したが高contrast sceneの局所差が残る。GPU format support/出力/速度は未計測なので、現時点ではRG16FまたはR8 maskからの厳密差分を優先評価する。
