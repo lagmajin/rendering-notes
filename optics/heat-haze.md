@@ -396,3 +396,9 @@ active tile cullが必要とするのはgradient値でなく`gradient != 0`。R8
 実GPU測定向けにfull-screen対copy+cull+indirect compositeをpass別/end-to-end GPU timestampで比較するprotocolとCSV analyzerを追加した。adapter/driver/API、固定条件、warmup、randomized paired blocks、median/p95、bootstrap CI、image parityを記録する。現workspaceにはphysical GPU、`/dev/dri`、Vulkan ICD/D3D12 runtimeがないため、timing CSVや性能結論はまだない。[protocol](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/gpu-benchmark-protocol.md)
 
 上昇流profileをraw heat weight、smoothstep heat、mask内uniformで比較。smoothstepはroad displacement/frameDelta error p95が0.043/0.0028pxだが、edge displacement spatial gradient p95 0.490→0.491pxで境界平滑化効果なし、DXIL/SPIR-V binaryも32/112B増加。二値maskではprofile変更が効かない。現状raw profileを保つ負の結果。[renderと数値](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#heatに応じた上昇流速度profile)
+
+## ROI矩形かtile cullingか
+
+GPU移植で疎な効果maskを処理する場合、supportの外接矩形ROIとtile listのどちらを使うかはmask形状と更新頻度で決まる。`heat-haze-2d`の960×540名目payloadモデルでは、道路・円・密集島maskのROIはfull-screen比53.8〜67.5%で、tile listを作るscan費を回収するにはroadの例で8px tileですら約8,799 frameのmask再利用が必要だった。一方、細長いwaves (ROI 90.1%) や散在dots (ROI 101.4%) はbbox内の空白が大きく、小tile cullingが約1.4〜2.6回の再利用でROIを下回る条件がある。32px tileではdotsのcoverage増加により損益分岐が約19.5回へ後退した。
+
+これはmask support boundsが既知かつキャッシュ済みのときのresource-format byte計数であり、bbox構築、GPU timestamp、DRAM挙動を含まない。dynamic ROI boundsをGPUからCPUへreadbackする設計は同期費用が別途発生し得る。固定maskならROI、散在形状かつ長い再利用なら8/16px tileをまず候補とし、実機では同じ出力条件の画像差とend-to-end timestampで選ぶ。詳細と再生成可能なJSON/PNG/Pythonは[実験リポジトリ](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#境界矩形roiとtile-cullingの選択)。
