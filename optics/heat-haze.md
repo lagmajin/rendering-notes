@@ -320,3 +320,9 @@ active tile cullとcompositeの両方で`HEAT_TILE_EDGE`をcompile-time define�
 960×540の6種maskについて既存のheat/gradient supportとactive tile coverageを再利用し、8/16/32px tileのcopy+cull+compositeモデルを組んだ。fullscreen baselineは`17*N+support` bytes、mask更新時のcullは`9*N+12*activeTiles`、各frameはbackground copy `8*N` + tile coverage `9*coverage` + support処理`9*support`とし、list再利用K回の平均比を計算した。K=4ではdispersed dotsが8/16/32pxで0.774/0.939/1.118、thin wavesが0.704/0.740/0.814、roadは0.670/0.671/0.681。小tileは細く分散したshapeのoverdrawを抑えるが、active tile数とlist/dispatchコストが増えるため、roadのような連続形状では差が小さい。条件別の再生成コードとJSON/図は[プロジェクトの記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#81632-px-tile-edge-nominal-payload-model)にある。
 
 これは形式サイズからの名目payload式で、DRAM traffic・bandwidth・GPU時間ではない。cache、barrier/dispatch、occupancy、copy overlapを除いているため、速度判断には使えない。実機の画像差と全パスtimestampを同条件で測る必要がある。
+
+### Tile dispatch端数とactive list容量
+
+幅・高さを各1〜129、edgeを8/16/32pxとし、四隅と中央にsupport点を置いて幾何条件をCPUで確認した。同一edge、dispatch group数を`ceil(width/edge) × ceil(height/edge)`、active list capacityを全group数以上にすれば49,923組すべてsupportを覆った。一方、cull/composite edgeを不一致にした18組はすべて境界supportを失う例が出た。17×17画像でcull=8px、composite=16pxなら最後の点を覆えない。数値一覧と再生成コードは[プロジェクトの研究記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#tile-dispatch-tail-pixels-and-list-capacity-contract)にある。
+
+実装契約はlist容量を`ceil(W/edge)*ceil(H/edge)`個の`uint2`以上とし、dispatchはceil-divide、shaderは画面外threadをbounds check、indirect args 12 bytesを`{0,1,1}`へ事前初期化する。cull/compositeは同じedge・出力寸法でビルド/実行し、寸法変更時はlistを作り直す。この検証は座標幾何のCPU modelで、HLSL atomic、API barrier、resource layoutやindirect実行を検査していない。
