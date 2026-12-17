@@ -502,3 +502,11 @@ Bicubicはsmooth profileでerrorが小さくても、温度fieldにringingを足
 normalized `deltaT/maxRise` textureをbilinear samplerで4近傍読み、ambient Kelvinを復元して理想気体/Gladstone–Dale近似の `n(T)` を計算し、central transverse gradientを薄層pixel displacementへ変換、backgroundをsRGB SRVからlinearでsampleするHLSL compute pathを作った。8×8 threadgroupで、DXCがDXIL cs_6_0 5,268 bytesとVulkan 1.2 SPIR-V 4,624 bytesを生成。CPU formula referenceの960×540、300K/+80K、5m pathはmax shift 5.60px、support 11.52%だった。
 
 このsingle-pass案はprecomputed gradient field passを省く一方、温度textureをpixel毎に4 tapする。従ってsample数・binary byteから高速とは言えず、target GPUでtexture cache/bandwidthとend-to-end時間を測る必要がある。今はcompile-onlyでdispatch/device validation、API resource binding、画像parity、timestampは未確認。RGB sRGB SRVとRGBA8 UNORM UAVへの明示sRGB encode、温度texture linear format、constant buffer layoutをAPIへ接続するときに検証する。[shaderとCPU参照/compile report](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度上昇textureから屈折画像へのhlsl経路)。
+
+## HLSLで温度勾配を都度計算するか再利用するか
+
+temperature textureから屈折画像を作るsingle passは、pixel毎に温度fieldを4方向sampleして勾配を直接作る。代案のprecomputed gradient passは一度4方向sample+gradient texture書込みを行い、consumerでgradient/backgroundを読む。同一fieldを複数効果が共有するとき、余分な保存・pass費と再計算を比較するための名目payload modelを作った。
+
+960×540のR16F温度、RGBA8 source/output、bilinear samplerが各4 texelを読むcacheなしworst-case計数では、directは52B/pixel/consumer。RG16F gradientはbuild 36B/pixel + consumerごと36B/pixelで、consumer 1/2/3のdirect比138.5/103.8/92.3%となる。3 consumerで初めてpayload model上有利。RG8 gradientなら2 consumer、RG32Fなら6 consumerでも損益逆転しなかった。この数値から実際の速度は分からない。hardware cache/filter tap reuse、pass dispatch、barrier、memory compressionやcullingで変わるため、同じ勾配を3箇所以上使う時点をGPU timestamp比較の候補にする。単一のheat-haze effectはsingle pass direct field samplingが簡潔なbaseline。
+
+値はworst-case bilinear texel payloadモデルで、DRAM byte実測ではない。precision/error studyと合わせ、RG8を選ぶならgradient quantizationも品質基準内か別途確認する。resolution/format/consumerごとの再生成JSON/plot/scriptは[project study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#直接温度sampleと勾配precomputeのpayload損益)。
