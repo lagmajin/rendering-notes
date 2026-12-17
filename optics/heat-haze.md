@@ -134,6 +134,22 @@ $$
 
 この確認はCanvas入力経路でアルファが意図どおり効くことを示す。アルファを単独の熱源値にしたい素材では意味が異なるので、入力仕様として「輝度×アルファ」を明示する。アルファ版サンプルは [heat-haze-2d の道路熱源マスク](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/sample-road-heat-mask-alpha.png)。
 
+## サブピクセル変位ではどの色空間で補間する？
+
+背景の `ImageData` はsRGB値なので、線形補間をそのまま適用する方式と、各サンプルをlinear-lightへ変換してから補間・再符号化する方式を分けた。linear-lightは低コストな8-bit→float LUTとfloat→8-bit LUTを使う。HLSLではsRGB SRVとlinear samplerを候補にでき、テクスチャ読み込み時の変換をCPUごとに行わずに済む。
+
+960×540の同じ道路画像、サンプル深度・熱源マスク、時刻1.2秒、変位上限18pxで描画した。linear-light結果を基準にすると、sRGB値バイリニアのMAE/RMSEは0.0110/0.3398、ニアレストは0.0286/0.9702（いずれもRGBの0〜255尺度）。変化した画素はそれぞれ0.977%、1.295%、最大差は39/255、125/255だった。違いは小さい割合の境界画素に集中する。単一の手続き画像で物理的な色補間の優劣が決まるわけではないため、暗部・高コントラスト・実写の背景で確認を続ける。比較画像は [heat-haze-2d の補間比較](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/sampling-comparison.png)。
+
+## 熱源の外を早期に抜ける
+
+熱源値と勾配がどちらもゼロなら変位はゼロなので、背景を直接コピーしてノイズ評価とサンプル補間を省ける。サンプル道路マスクでは960×540画素のうち32,130（6.198%）だけが非ゼロで、残り93.802%がゼロだった。強度8px、linear-light、同じ深度・熱源マスクで、5フレームを暖機し30回描画したヘッドレスChromiumの中央値/p95は、スキップONが16.6/17.9ms、OFFが18.9/22.5ms。両出力の差はRGBAチャンネルで0だった。
+
+同じ計測バッチでsRGB値バイリニアは8.8/10.2ms対17.1/19.0ms、ニアレストは8.5/16.9ms対18.0/20.1ms（ON対OFF）。仮想CPUの負荷で別バッチの中央値は揺れたため、これらはこのブラウザ環境での比較値で、GPU性能を示さない。空間的にまとまった非活性領域が多いときは早期returnが有効な候補だが、GPUでは波面内の分岐発散が増える可能性もある。HLSL上で実測し、低解像度のタイル活性マスクやスキップ無しと比べる必要がある。
+
+## 合成前にマスクを単独表示する
+
+同じ960×540画面で「合成」「深度」「熱源マスク」を切り替えて、深度と熱源はグレースケールのPNGとして個別に書き出せるようにした。輪郭が曲がった合成結果だけでは、入力画像のcropずれと屈折効果を区別しにくい。各入力を同じ画角で別表示してから合成を見ると、マスク位置の問題を光学パラメータの調整と混同しにくい。これはデバッグ表示であり、最終色や透過を表すものではない。
+
 ## 確かめたいこと
 
 - 同じ温度場でも、フレームを進める長さと揺れの周期がずれると印象が変わる。実機の fps に合わせて $\tau$ の係数を調整する必要があるか。
@@ -152,3 +168,5 @@ $$
 - [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/6c7b63f126aa2b82c0acf101965b8bcbf7cc7c0) — `volume/render.h` の `refract()`。
 - [ビューアの実装](https://github.com/lagmajin/PyroLab/commit/793dea5) — `tools/volume.html` の2パス描画と `tools/test_view.py`。
 - [熱揺らぎ 2D/2.5D 画像試作](https://github.com/lagmajin/heat-haze-2d) — マスク、時間変位、画面位置による深度減衰を分けた Canvas 例。
+- [production-rendering 計画](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md) — 画質/計算量の比較軸、HLSLとCUDAの移行条件。
+- [同じHLSLをD3D12とVulkanで動かすノート](../shading/hlsl-cross-api.md) — DXIL/SPIR-V、記述子、UV向き、最終画像の差分確認。
