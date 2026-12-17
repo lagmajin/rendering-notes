@@ -4,7 +4,7 @@
 
 GPUシェーダーへ移す際の最適化知見は[production rendering study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md)に追記している。現時点でshader variantをコンパイルできてもGPU runtimeは未計測なので、静的命令数やbinary sizeだけから速度を結論しない。
 
-周期位相用sinの多項式近似は通常[-64,64] radiansの100万点で7次/9次最大誤差1.57e-4/3.64e-6、60fpsの2秒road画像では9次まで最終8-bit画素差は最大2画素に収まった。一方、[-1e6,1e6]ではrange reductionがfloat32精度を失い両近似とも最大誤差0.0588となった。入力位相の上限を管理し、compiler static sin除去をGPU高速化とみなさず実機timestampで比較する。
+縮約区間で係数を最小最大誤差fitした周期sin近似は通常[-64,64] radiansの100万点で7次/9次最大誤差3.19e-6/2.66e-6、60fpsの2秒road画像では最終8-bit画素差が最大3/2画素だった。一方、[-1e6,1e6]ではrange reductionがfloat32精度を失い両近似とも最大誤差0.0588となった。入力位相の上限を管理し、compiler static sin除去をGPU高速化とみなさず実機timestampで比較する。
 
 炎の向こう側の背景が、輪郭を揺らしながら歪んで見える。温度場はすでに計算で持っているので、描画の段階だけでこの揺れを足したい。流体の状態や観測値は変えない。
 
