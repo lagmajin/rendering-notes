@@ -478,3 +478,9 @@ Abbe値は例示的で、湿度・圧力・実測分光校正、乱流やray/tem
 温度riseの1%超をactive supportとすると、half-resolution/axis格子で変位誤差p95は位相に応じ0.00029〜0.00031px、full-resolutionは0.00005〜0.00008px。格子サンプル数はborder込みで出力画素の25.3%、名目勾配field計算を約75%省く。一方、quarter-resolution/axisはsupport p95約0.0013pxへ増えた。half-resolution phase0の道路画像RGB MAEは0.00186/255と小さいが、最大差は56/255で道路のsharp edgeへ局在した。平均だけでなくmaxまたはedge ROIも記録する。
 
 これは解析的に滑らかな単一plumeと一枚の背景でのstatic CPU比較である。画像edgeの最大差は高周波背景のsubpixel sampling感度を含み、屈折field誤差だけを表す指標ではない。格子位相をx/y同じ量で動かしており、時間ちらつき、実写maskのaliasing、R8量子化、texture filtering/GPU実測は含まない。half-resolutionはHLSL比較の候補だが、算術計数から時間短縮を断定せず、GPU timestampと動画評価を追加する。[画像/JSON/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度勾配fieldの解像度と格子位相)。
+
+## 温度textureの符号化精度
+
+熱場そのものをGPU textureに置く場合、300K近辺の絶対温度FP16は0.25K刻みになる。300〜380Kの合成plumeで、絶対Kelvin FP16と、`deltaT/maxRise`をFP16またはR8/R16 UNORM保存して温度を再構成する案を比較した。絶対FP16のactive support変位error p95=0.0216px、温度上昇を正規化したFP16は0.00966px。R8 UNORMは1 byte/pixel・約0.314K刻みでp95=0.0216pxかつ最大RGB error 5 code、R16 UNORMは2 byteでerror p95=0px・maximum displacement 0.0137pxだった。浮動小数のabsolute rangeは低い温度差で精度を浪費するので、FP16を使う場合はambientからの差分を正規化して持つ案がよい比較開始点。
+
+試験は滑らかなsynthetic fieldと単一backgroundのstatic CPU model。R8の平均画像差は極小だが局所edge差があり、GPU filtering、runtime、動的温度レンジ変化やsaturationを含まない。UNORM normalized riseを採る場合は最大riseの契約を明示し、clamp/out-of-range挙動を決める必要がある。HLSL texture format、sampler結果とGPU timestampを実機で追加確認する。[studyとscript](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度textureの符号化と精度)。
