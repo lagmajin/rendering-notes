@@ -231,6 +231,12 @@ CPU集計であり、HLSL実機上のtile-list生成費、dispatch数、wave div
 
 このCPU試験はsample imageの固定フレームに限る。別のtexture format/gradient filterでもsupportを同じ規則で分類し、画面端でglobal sampler clampを保つこと。
 
+### noise scaleとsource crop余白
+
+16px tile、固定support、時刻1.2秒、depth weight65%、lens mix50%でnoise scale 12/28/50px、strength 8/18/32pxを比較した。観測最大変位成分（各強度行はscale順）は8px強度で5.12/6.70/5.27px、18px強度で11.51/15.08/11.85px、32px強度で20.46/26.82/21.06px。固定フレームで必要なcrop marginを`ceil(max(|dx|,|dy|))+1px`とすると、7/8/7px、13/17/13px、22/28/23px。shaderの宣言strengthを使う保守marginはそれぞれ9/19/33px。いずれのcropでも全画面参照との画像差は0。保守source crop面積は8.41/9.74/11.73%、固定フレームの観測marginではscale順で8.16/8.28/8.16%、8.93/9.47/8.93%、10.15/11.00/10.29%。
+
+観測marginはこのnoise fieldと時刻の結果だけで、アニメーション全体を保証しない。productionでは最大 displacement boundを用いるか、時間domain全体で極値を検証する。noise scaleはsupport boundsを変えず、crop安全余白へ影響するのは実際の変位上限。全9条件は[project report](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#noise-scaleとsource-crop余白)、JSON/グラフ/再現コードは同repoの`assets/source-crop-scale-sweep.*`と`experiments/source_crop_scale_sweep.py`。
+
 ### HLSLでactive tileを圧縮するcompute prepass
 
 16×16 thread groupを出力タイルごとにdispatchし、heat maskまたは勾配が非ゼロのpixelをgroup内で検出、groupshared flagが立ったgroupだけactive tile座標をatomic appendするHLSL compute shaderを試作した。DXC 1.10.2611でDXIL（5,088 bytes）とVulkan 1.2 SPIR-V（2,796 bytes）を生成し、DXIL validatorを通過。shaderとビルド記録は[heat-haze-2d](https://github.com/lagmajin/heat-haze-2d/blob/main/shaders/heat_haze_tile_cull.hlsl)、[`tile-cull-shader-validation.json`](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/tile-cull-shader-validation.json)。
@@ -239,7 +245,7 @@ CPU集計であり、HLSL実機上のtile-list生成費、dispatch数、wave div
 
 ### 疎な熱源を矩形・タイルで限定する案
 
-`heat-haze-2d`のsample-road-heat-mask.png（960×540、8-bit grayscale）を解析すると、マスク非ゼロは32,130画素（6.198%）。マスク値または中央差分勾配が非ゼロの外接矩形はx=403..557、y=315..539の155×225画素で、全画面の6.727%だった。画素単位の式評価をこの矩形に限れれば93.27%分の画素は省ける形状だが、測定した実行時間ではない。変位を適用する合成出力では、影響範囲の外縁を最大変位ぶん膨らませる必要がある。
+`heat-haze-2d`のsample-road-heat-mask.png（960×540、8-bit grayscale）を解析すると、マスク非ゼロは32,130画素（6.198%）。マスク値または中央差分勾配が非ゼロの外接矩形はx=403..557、y=315..539の155×225画素で、全画面の6.727%だった。画素単位の式評価をこの矩形に限れれば93.27%分の画素は省ける形状だが、測定した実行時間ではない。出力supportはheatまたはgradientが有効な画素を覆う。背景textureをフルサイズで保持するなら、変位先がROI外でもそのままsampleできるためoutput ROIを膨らませない。source textureをcropする場合にだけ変位上限とfilter footprint分を追加する。
 
 画像ROIと全画面の出力差、CPU時間は今回のLinux環境でブラウザーが利用できず測定できなかった。GPUでは画素分岐に加え、マスク活性のタイル判定で波面内の分岐発散を減らす案がある。タイルの誤差/余分に処理する面積、マスク帯域、GPU timestampを比較してから採用を決める。数値の条件と同じ説明をheat-haze-2dのproduction-rendering計画にも記録した。
 
