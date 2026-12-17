@@ -6,6 +6,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 音響 | [合成した波音の低音は強すぎるか？](acoustics/surf-spectrum.md) |
 | 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md) |
 | 光学 | [水底の光の網目を描くとき、光の総量をどう確かめる？](optics/bed-caustics.md) |
 | 光学 | [光源を倍の距離に置くと何が 1/4 になる？](optics/radiometry.md) |
