@@ -524,3 +524,9 @@ Synthetic signと一定horizontal shiftのCPU comparisonに限定。実写depth/
 bicubic再構成がambient以下へovershootしたため、temperature sample後に`max(T,T_ambient)`をとり、half/quarter resolutionの移動plumeを再評価した。clampは全screen画素の0.256%/0.715%で働き、298.58K/299.90Kまでのundershootを300Kに戻した。active supportの変位error p99はhalf/quarter 0.00966/0.02897pxのまま、temporal increment residual p99も0.00966/0.01366pxのままで、今回のsmooth plumeでは悪化が計測されなかった。
 
 これはclampで一般にgradient artifactが生じない証明ではなく、smooth single profileで差が統計値に出なかった結果。fine heat features/noisy fieldではclamp境界がgradient discontinuityを作りうるため、その条件もHLSL GPU比較に含める。clamp + bicubicのshader samplerコスト、device timingは未測定。[再現artifact/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#bicubic温度再構成後のambient-clamp)。
+
+## 屈折率のambient一次近似はどこまで使えるか
+
+理想気体/Gladstone–Dale exact式 `n-1=Nref*T0/(T0+deltaT)` のper-neighbor reciprocalを省く候補として、ambientで一次Taylor展開した `n-1 ~= Nref-(Nref/T0)*deltaT` を調べた。300K、5m pathのsynthetic plumeで最大温度rise 20/80/150/240Kに対する変位誤差p99は0.023/0.338/1.10/2.50px。ambientに近い20Kでは誤差小だが、熱揺らぎ強度+80Kでは0.34px、より高温で急に増えた。一次式は高温部の屈折変化を過大にし、default physics modelにはexact reciprocalを保持する。
+
+DXC compile variantのbinary差はDXIL −80B、SPIR-V −112Bに留まり、実行時間改善は未知。80K条件のlinearized renderはexactに対しRMSE 0.826/255、最大差140 codeであるため、byte差と引き換えにする画質損失が大きい。constant bufferに`Nref/T0`の事前値を足しても、適用条件が狭くdefault採用には不十分。CPU合成画像とDXC compileのみでGPU timingはない。[study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#逆温度式のambient一次近似)。
