@@ -259,7 +259,15 @@ HLSL cull passの規則に合わせ、active supportを`heat != 0 OR central-dif
 
 16×16 thread groupを出力タイルごとにdispatchし、heat maskまたは勾配が非ゼロのpixelをgroup内で検出、groupshared flagが立ったgroupだけactive tile座標をatomic appendするHLSL compute shaderを試作した。DXC 1.10.2611でDXIL（5,088 bytes）とVulkan 1.2 SPIR-V（2,796 bytes）を生成し、DXIL validatorを通過。shaderとビルド記録は[heat-haze-2d](https://github.com/lagmajin/heat-haze-2d/blob/main/shaders/heat_haze_tile_cull.hlsl)、[`tile-cull-shader-validation.json`](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/tile-cull-shader-validation.json)。
 
-これは構文・コード生成の検証で、GPU dispatch、画像差、速度は未計測。使うにはactive counterをdispatch前にclearし、最大group数分のappend listを確保する。atomic listの順序は不定。mask/gradientの読み取り、group barrier、atomic、後続のlist-driven passが増えるので、静的カバレッジが小さくてもpixel early-returnより遅い可能性がある。実GPUでは前処理を含む総GPU timestampと最終画像差を、全画面pixel分岐・active flag参照・圧縮list方式で同一条件比較する。
+これは構文・コード生成の検証で、GPU dispatch、画像差、速度は未計測。dispatch前に12-byte indirect args bufferを`{0,1,1}`で初期化し、shaderはargs.xをcounterとしてatomic incrementする。最大group数分のappend listを確保し、cull後はUAV書込からindirect/readへのbarrierを行う。atomic listの順序は不定。mask/gradientの読み取り、group barrier、atomic、後続のlist-driven passが増えるので、静的カバレッジが小さくてもpixel early-returnより遅い可能性がある。実GPUでは前処理を含む総GPU timestampと最終画像差を、全画面pixel分岐・active flag参照・圧縮list方式で同一条件比較する。
+
+### tile listで出力を省くときのbackground copy費
+
+active tile以外の出力pixelを省略するcompute passは、元背景をoutputへ先にcopyしていないと未処理領域が古い/未定義値になる。そこでcopy+cull+tile composite構成をHLSLで試作し、copy、tile cull、active tile consumerの3 compute shaderをDXILとVulkan 1.2 SPIR-Vへコンパイル、DXIL validatorを通した。実行順はindirect args `{0,1,1}`初期化→cull（x countをatomic増分）→UAV/indirect barrier→source copy→tile composite indirect dispatch。compositeはsRGB SRVからlinear sampleしsRGB encode後にUNORM UAVへ格納する。shaderとサイズ/hashは[heat-haze-2d](https://github.com/lagmajin/heat-haze-2d/tree/main/shaders)の`heat_haze_copy.hlsl`、`heat_haze_tile_cull.hlsl`、`heat_haze_tile_composite.hlsl`、`assets/tiled-hlsl-pipeline-validation.json`。
+
+format payloadだけの計数では、fullscreen passがscreen pixelごとにheat1B + gradient8B + source4B + output4B、support pixelにdepth1Bを追加。tile方式はmask-change時のcull 9B/pixelと12B/active tile、毎frameのsource→output copy 8B/pixel、tile判定とactive shadingを加算した。16px tileのtile/fullscreen nominal payload比はmask1回使用でroad1.067、thin waves1.136、dispersed dots1.335。maskを2回使うと0.803/0.872/1.071、4回では0.671/0.740/0.939。仮定と全条件は[project report](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#fullscreen早期returnとtile-pipelineの名目payload比較)、`assets/tiled-gpu-access-model.*`、`experiments/tiled_gpu_access_model.py`。
+
+このnominal payloadはGPU memory trafficや速度の実測ではない。bilinear cache/taps、barrier、copy engine overlap、occupancyや命令費を含まない。また3 shaderはcompile onlyで、UAV format supportやdescriptor/barrier setup、出力画像一致も未検証。dynamic backgroundならfull copyは毎frame必要。GPUでpixel early-return pathとcopy+cull+tile pathのend-to-end timestampを同条件測定して採否を判断する。
 
 ### 疎な熱源を矩形・タイルで限定する案
 
