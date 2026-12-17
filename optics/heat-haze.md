@@ -490,3 +490,9 @@ Abbe値は例示的で、湿度・圧力・実測分光校正、乱流やray/tem
 静止画のformat比較だけでは量子化値がフレーム間で切り替わる挙動を見落とすため、300〜380K合成plumeを18px/s、60fpsで0.3px/frame動かし31 frameを比較した。FP32 referenceに対する各frame displacement incrementの残差p95/p99は、absolute-K FP16で0.0305/0.0348px、normalized deltaT FP16で0.00966/0.00966px、R8 UNORMで0.0348/0.0410px、R16 UNORMで0/0.00966px。正規化FP16はabsolute FP16よりtemporal errorが小さく、R8はメモリ半減と引き換えにquantization thresholdによる時間誤差が増えた。R16のp95 zeroは高percentile tailが無い意味ではなく、p99は非zero。
 
 これは固定形状の剛体subpixel移動で、時間変化する乱流や視覚flicker評価、GPU sampler/timestampは含まない。temporal residualはcandidateとreferenceのincrement差分である。motionとformat条件を変えた動画で再評価する前提のnumeric screenであり、format選定の最終基準ではない。[レンダー/JSON/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#温度texture量子化が動きへ与える影響)。
+
+## 低解像度温度fieldの再構成sampler
+
+moving heat fieldをhalf/quarter resolutionで保持するとき、nearest/bilinear/bicubic温度再構成後に勾配を計算する案と、低解像度で勾配を出してbilinearで拡大する案を比較した。18px/s、60fps、0.3px/frame、31 frameのCPU試験。half-resolutionの変位error p99はnearest/bilinear/bicubicで0.0492/0.0193/0.00966px、temporal increment residual p99は0.0273/0.0137/0.00966px。quarter-resolutionでもbicubicがこの合成profileでは低errorだったが、温度は298.58Kまでundershootしambient 300Kを下回った。half-resolution cubicの最小値も299.90K。
+
+Bicubicはsmooth profileでerrorが小さくても、温度fieldにringingを足す。温度を物理量として守る場合にsample後clampが考えられるが、clamp位置でgradientが変わるので未検証。HLSLの初期sampler比較はbilinear temperature reconstructionが無難なbaseline、bicubicはovershoot/clampの追加評価対象。CPU SciPy bicubicはGPU samplerの時間や詳細実装と同じではない。結果は単一synthetic plume/backgroundとrigid motionに限定。[study/figure/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#動く低解像度温度fieldの再構成sampler)。
