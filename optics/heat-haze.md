@@ -249,6 +249,12 @@ HLSL cull passの規則に合わせ、active supportを`heat != 0 OR central-dif
 
 形状に合わせたtile粒度や隣接active tileのregion mergeを候補とし、実GPUではbuild/dispatch overhead込みで見る。小さなtileはoverdrawを減らすがtile数・append metadataを増やす。大きなtileは管理しやすいが点在supportを埋める。このCPU計数はGPUの実測速度を示さない。6形状のmask montage、被覆グラフ、JSON、再現scriptは[project study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#mask形状によるtile-efficiencyの変化)および`assets/mask-morphology-tile-*`、`experiments/mask_morphology_tile_study.py`。
 
+### 異なるmask形状でもtile ROIの出力差は0か
+
+6種類（road、single disk、four islands、clustered islands、thin waves、dispersed dots）のheat maskを同じ960×540の道路背景へ描画し、全画面参照と16px active-tile ROIを比較した。時刻1.2秒、noise scale28px、depth weight65%、lens mix50%、strength8/18pxの12条件でchanged pixels=0、最大RGB差0。tile判定をheatだけでなく`heat != 0 OR gradient != 0`にすれば、輪郭gradientのみ有効なsupportも保持される。
+
+ここではROI boundsの画像正確性を確認した。tile処理画素数が形状で大きく異なる点は別途考慮し、画像一致から性能向上を推定しない。結果画像、JSON、scriptは[heat-haze-2d](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#異なるmask形状での16px-tile画像一致)の`assets/mask-morphology-roi-render-study.*`と`experiments/mask_morphology_roi_render_study.py`。GPU計測は未実施。
+
 ### HLSLでactive tileを圧縮するcompute prepass
 
 16×16 thread groupを出力タイルごとにdispatchし、heat maskまたは勾配が非ゼロのpixelをgroup内で検出、groupshared flagが立ったgroupだけactive tile座標をatomic appendするHLSL compute shaderを試作した。DXC 1.10.2611でDXIL（5,088 bytes）とVulkan 1.2 SPIR-V（2,796 bytes）を生成し、DXIL validatorを通過。shaderとビルド記録は[heat-haze-2d](https://github.com/lagmajin/heat-haze-2d/blob/main/shaders/heat_haze_tile_cull.hlsl)、[`tile-cull-shader-validation.json`](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/tile-cull-shader-validation.json)。
