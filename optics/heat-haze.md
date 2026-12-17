@@ -8,6 +8,8 @@ GPUシェーダーへ移す際の最適化知見は[production rendering study](
 
 HLSLのnoise advectionを`flowY=time*34*heat`から一様`time*34`へ変えると、per-active-pixelの式からheat乗算が1つなくなった。DXILは4 byte、SPIR-Vは20 byte縮んだが、静的intrinsic callsiteは同じでruntime速度は不明。6形状の出力画像差は最大MAE 0.0124 code/255、road動画のフレーム差分p95は最大0.026px。流れと局所熱量の関連が弱くなるので画質比較が必要。[画像と記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#熱重み付き上昇流と一様上昇流)
 
+短尺loopには全時間位相へ`τ=T/(2π) sin(2πt/T)`を渡すと、2/4/8秒periodでCPUの開始・終了変位一致、端部frame-step mismatch p95最大0.00136pxとなった。linear timeを切る場合はdisplacement p95 3.89〜11.41px。flowとnoise全体が周期途中で逆行するのでloop向け演出に限定され、steady convection表現とは用途が違う。HLSL static sin callsiteが4→5、binaryも増えGPU測定なし。[renderと評価条件](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#短い熱揺らぎループの時間位相)
+
 炎の向こう側の背景が、輪郭を揺らしながら歪んで見える。温度場はすでに計算で持っているので、描画の段階だけでこの揺れを足したい。流体の状態や観測値は変えない。
 
 ## 屈折を位相スクリーンとして扱う
