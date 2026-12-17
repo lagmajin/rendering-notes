@@ -30,6 +30,7 @@
 | 色管理 | [SDR 動画の RGB を、どの信号へ変換する？](color/video-signals.md) |
 | 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md) |
 | 色管理 | [HDR の RGB を SDR の色域へ収めるとき、何を保つ？](color/output-gamut.md) |
+| シェーディング | [岩の割れ目が黒い線に見えるのはなぜ？](shading/rock-seams.md) |
 | シェーディング | [亀裂の表示を、木から網へ広げるには？](shading/crack-network.md) |
 | シェーディング | [応力場を板の上に薄く重ねるには？](shading/stress-field-overlay.md) |
 | シェーディング | [イベントから粉塵や火花を出すとき、乱数は何に結びつける？](shading/event-particles.md) |
