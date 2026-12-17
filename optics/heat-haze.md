@@ -166,8 +166,8 @@ $$
 - [WHATWG HTML Standard — ImageDataSettings](https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#imagedatasettings) — `ImageData` の `colorSpace` と sRGB 既定値。
 - [水滴が通った跡は、なぜ光るのに向こうがよく見える？](wet-trails.md) — 同じ「薄い膜の勾配が背景を曲げる」話。
 - [煙のない区間を、輪郭を削らずに飛ばすには？](../transport/ray-bounds.md) — ボリューム側の描画範囲の扱い。
-- [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/6c7b63f126aa2b82c0acf101965b8bcbf7cc7c0) — `volume/render.h` の `refract()`。
-- [ビューアの実装](https://github.com/lagmajin/PyroLab/commit/793dea5) — `tools/volume.html` の2パス描画と `tools/test_view.py`。
+- [PyroLab の実装と差分（private repo、アクセス権限が必要）](https://github.com/lagmajin/PyroLab/commit/6c7b63f126aa2b82c0acf101965b8bcbf7cc7c0) — `volume/render.h` の `refract()`。
+- [ビューアの実装（private repo、アクセス権限が必要）](https://github.com/lagmajin/PyroLab/commit/793dea5) — `tools/volume.html` の2パス描画と `tools/test_view.py`。
 - [熱揺らぎ 2D/2.5D 画像試作](https://github.com/lagmajin/heat-haze-2d) — マスク、時間変位、画面位置による深度減衰を分けた Canvas 例。
 - [production-rendering 計画](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md) — 画質/計算量の比較軸、HLSLとCUDAの移行条件。
 - [同じHLSLをD3D12とVulkanで動かすノート](../shading/hlsl-cross-api.md) — DXIL/SPIR-V、記述子、UV向き、最終画像の差分確認。
