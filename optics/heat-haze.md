@@ -209,3 +209,9 @@ DXC公式Linux x86_64 release `v1.10.2611` で以下をコンパイルし、4フ
 レンズ変位の参照式を $\mathbf{g}/|\mathbf{g}|\cdot\operatorname{saturate}(|\mathbf{g}|k)$ とすると、$|\mathbf{g}|k\le1$ の範囲では $\mathbf{g}k$ と等しい。小さい勾配は二乗長を閾値と比較して直接乗算し、大きい勾配だけ逆平方根を使えば、勾配長のsqrtと2つの成分除算を省ける。元と同じく$|g|\le10^{-8}$はゼロとする。HLSLの既定パスに簡約式を置き、`HEAT_HAZE_REFERENCE_LENS`で元式へ戻せるようにした。
 
 960×540の8-bit sample-road-heat-mask.png、中央差分、gain=36では、熱源または勾配が有効な32,673画素のうち314（0.961%）が大勾配fallbackに入る。numpy float32の2式間最大ベクトル成分差は`5.96e-8`。変位上限18px、lens mix 100%でも変位差は約`1.1e-6px`。DXC v1.10.2611、`-O3`のDXILで参照版は勾配部分にsqrtと2成分除算、簡約版は二乗長比較・分岐とfallbackのrsqrtになった。DXILファイルは6128Bから6216Bへ88B増加した。これは演算列とコードサイズの観察で、実GPU速度の改善を示さない。勾配境界での分岐発散をGPU上で測っていないため、採用にはA/B timestampと最終画像比較が必要。
+
+### ノイズ場の解像度・尺度・強度を振る
+
+最終画面960×540を保ち、内部ノイズfieldを全解像度、1/2、1/3、1/4、尺度を12/28/50px、変位強度を8/18pxに組み合わせて時刻1.2秒の24条件を比較した。入力は同じ手続き道路背景、8-bit熱源マスク、深度画像、深度影響65%、lens mix 50%、linear-light補間。尺度12px・強度18pxの1/4 fieldでも、熱源support上の変位誤差p95は0.0687px、最終画像MAEは0.000952/255、最大差11/255。尺度28px・強度8pxでは1/2 fieldの誤差p95=0.00710px、画像MAE=0.000111/255、最大3/255。1/4 fieldではそれぞれ0.01234px、0.000210/255、最大4/255だった。
+
+熱源マスクは32,130有効画素。全画面fieldなら1/2=129,600、1/3=57,600、1/4=32,400評価点なので、最初の2段階は疎なmask上の解析noiseより評価が多い。field ROIとバイリニア隣接を含む矩形格子は各2,280〜8,814点となり候補だが、GPUのpass/texture overheadは含まない。全条件JSONとPNGは[`heat-haze-2d`の sweep artifacts](https://github.com/lagmajin/heat-haze-2d/tree/main/assets)、計算コードは同repoの`experiments/noise_resolution_quality_sweep.py`。評価したのはfield解像度で、最終canvasサイズやGPU時間は未検証。
