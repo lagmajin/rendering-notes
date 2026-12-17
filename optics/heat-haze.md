@@ -350,3 +350,9 @@ HLSL cull/compositeに`HEAT_HAZE_DERIVE_GRADIENT=1`を追加しDXIL/SPIR-V compi
 gradient build（中央差分用に5 logical mask byte load/pixel+field write）、cull scan、active-tile composite内のmask/gradient判定を合算するnominal payload modelを、6 mask×8/16/32px×K=1/2/4/8/16/60 frame reuseで作った。road/16px/K=4はRG32F/RG16F/RG8_SNORM/direct R8が3.18/2.00/1.41/0.83 MB/frame、thin waves/16px/K=16は1.64/0.97/0.63/0.68 MB/frame。direct差分はgradient field生成なし、center heatと4隣接mask load。詳細JSONと再生成scriptは[heat-haze-2dのproduction rendering記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#gradient-storageの再利用損益モデル)。
 
 名目byte式ではdirectが多くの条件で低く、mask reuseとactive coverageが大きくなるとRG8_SNORMの小さいfetch footprintが一部条件で低くなる。しかしRG8_SNORMは前のquality studyで変位/画素誤差が高く、payloadだけでは採用できない。RG16Fとdirect R8はtexture issue、ALU、cache等が異なり、実機時間で決める。数値は形式/load payload算術で、DRAMやGPU実時間を表さず、GPU format support・実HLSL画質一致・timestampは未検証。
+
+### direct-gradientのDXIL命令callsite
+
+DXC 1.10.2611 `-O3`のstatic DXIL callsite数で、precomputed→directのtexture Loadはcull 2→5、composite 3→6。compositeはdepth mapのloadを含み、差分はgradient texture read 1つを隣接mask 4 loadへ置換したもの。SampleLevelとTextureStoreは各1のまま、cull AtomicBinOpは1、group barrierは2で両方式共通。DXIL binaryはcull 5,088→5,040B、composite 6,796→6,736Bだが、サイズ減はruntime load減を意味しない。個別callsiteと再生成scriptは[heat-haze-2dの記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#direct-gradient-dxil-static-callsites)。
+
+これは最適化後DXIL内の静的callsite数で、分岐・bounds・active maskによる実行回数、cache、hardware lowering、occupancyや時間は測っていない。direct pathは8-byte gradient fetchを4つの1-byte隣接mask fetchへ替える候補で、texture issue数やaddress計算が増える。GPUのtimestamp/counterで確認するまで性能結論は出せない。
