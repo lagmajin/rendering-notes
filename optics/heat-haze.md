@@ -548,3 +548,9 @@ layer別renderなら別plane色を保ち、maskを移動してdisocclusionを一
 2-plane parallaxで`factor=max(0,1-z_heat/z_plane)`は固定layerごとにframe内不変なので、API/CPUで一度計算しconstant bufferへ置く候補をDXCでcompile比較。runtime ratio版からprecomputed factor版へ切替えるとDXIL binary 5,780→5,704B、SPIR-V 5,856→5,588B。DXIL IRのfdiv数は10→8で、背景/前景の2 plane ratio divisionsをGPU invocationごとに行わずframeごと2回host計算する算術形になる。
 
 これはDXIL intermediate IR内命令数であり、最終ISAや実速度の測定ではない。`LayerDepths.xy`がdepth meterからprojection factorへ意味変更するため、host bindingもvariantに揃える。温度逆数とmax displacement capのdivisionは依然shaderにある。GPU frame-time/perf差、device parityは未測定。[compile study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#layer-projection-factorをconstant-bufferへ事前計算)。
+
+## Exact屈折index差をpairwise reciprocalでまとめる
+
+4方向それぞれで`n(T)=1+Nref*T0/T`を評価してから差分にする代わりに、恒等式 `1/T_R-1/T_L=(T_L-T_R)/(T_L*T_R)`で各軸の屈折率差を直接計算。屈折モデル自体はexactだが、float32演算順序と丸めは変わる。DXC DXIL IRの`fdiv`は10→8、projection ratioをhost事前計算したvariantと合わせれば6。DXIL byte数は5,780→5,764→5,688、SPIR-Vは5,856→5,820→5,552。
+
+CPU float32で最大rise 20〜240K比較した変位error p95は約0.046〜0.047px、max約0.064px。render MAEは最大0.0029/255以下だが、局所最大11〜14 codeのedge差がある。よって数式恒等でもbit parityではなく、GPU実測・画質許容確認までは既定shaderでなくexperimental macroとする。DXIL IRから実機性能を断言しない。temperature denominatorは正のKelvin fieldが前提。[compile/CPU comparison study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#reciprocal差の恒等式で温度index評価をまとめる)。
