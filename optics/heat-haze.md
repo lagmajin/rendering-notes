@@ -2,6 +2,8 @@
 
 # 熱いガスを通すと、なぜ背景がゆらぐ？
 
+GPUシェーダーへ移す際の最適化知見は[production rendering study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md)に追記している。現時点でshader variantをコンパイルできてもGPU runtimeは未計測なので、静的命令数やbinary sizeだけから速度を結論しない。
+
 炎の向こう側の背景が、輪郭を揺らしながら歪んで見える。温度場はすでに計算で持っているので、描画の段階だけでこの揺れを足したい。流体の状態や観測値は変えない。
 
 ## 屈折を位相スクリーンとして扱う
