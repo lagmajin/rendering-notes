@@ -18,6 +18,8 @@ noise octave ablationでは3横成分+縦1成分の4 Sin callsiteから縦成分
 
 R8 road heat maskでcull thresholdを1/255にすると8px tile active listが554→490へ減るが、support pixel 2,154個を省き、8-bit render差が最大1 code/462 pixels出た。他5 morphologyにはtile savingsなし。strict parityにはepsilon=0、半透明road tailが許容されdispatch費が支配的ならだけ候補。threshold shader binaryは増えGPU測定なし。[cull threshold実験](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#tile-cullで微小heat-supportを省く場合)
 
+実GPU測定向けにfull-screen対copy+cull+indirect compositeを、pass別およびend-to-end GPU timestampで比較するprotocolとCSV analyzerを追加した。adapter/driver/API、固定条件、warmup、paired-block bootstrapと画像parityを記録する。現workspaceにはphysical GPU、`/dev/dri`、Vulkan ICD/D3D12 runtimeがないため、timing CSVや性能結論はまだない。[protocol](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/gpu-benchmark-protocol.md)
+
 炎の向こう側の背景が、輪郭を揺らしながら歪んで見える。温度場はすでに計算で持っているので、描画の段階だけでこの揺れを足したい。流体の状態や観測値は変えない。
 
 ## 屈折を位相スクリーンとして扱う
@@ -390,3 +392,5 @@ HLSLにR8G8_UNORMを`sample-128/255`でdecodeするmacro variantを追加し、D
 active tile cullが必要とするのはgradient値でなく`gradient != 0`。R8 UNORM maskの中央差分はゼロ iff `right == left && down == up`なので、shared mask tileから隣り合う2組を直接比較するpredicateに置き換えられる。867寸法/edge CPU条件と6実験mask×8/16/32 edgeでgradient supportの一致を確認。DXIL edge16静的IRは`fsub` 2→0、`fmul` 2→0、`fcmp` 3→3、textureLoad callsite 1→1、code size 5,360→5,340 byte。detailと再生成scriptは[shared-gradient-tile study](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#cullでgradientを算出せずsupportだけ判定する)。
 
 これは同一8-bit mask値を比較する静的コンパイラ出力。GPU速度/occupancyは未測定で、ALU削減が実時間へ反映されるかは実機timestampで確認する。
+
+実GPU測定向けにfull-screen対copy+cull+indirect compositeをpass別/end-to-end GPU timestampで比較するprotocolとCSV analyzerを追加した。adapter/driver/API、固定条件、warmup、randomized paired blocks、median/p95、bootstrap CI、image parityを記録する。現workspaceにはphysical GPU、`/dev/dri`、Vulkan ICD/D3D12 runtimeがないため、timing CSVや性能結論はまだない。[protocol](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/gpu-benchmark-protocol.md)
