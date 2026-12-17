@@ -64,6 +64,20 @@ $$
 
 **再利用前に確認すること**　数値バッファの形式だけでなく、RGB primaries/white point、伝達関数、レンジ、アルファ規約、メタデータを確認する。標準色空間への書き出しが目的なら、ルック/トーンマップの後に目的の出力符号化を明示的に適用する。独自ルック出力を維持するなら、プロジェクト設定とサイドカー等でその解釈を残す。
 
+## グラデーションの色補間は、目的で空間を選ぶ
+
+赤と青の中間色を作るだけでも、補間空間によって結果が変わる。赤 `(1,0,0)` と青 `(0,0,1)` を半分ずつ補間した例（sRGB 8 bit に丸める前）は次の通り。
+
+| 補間方法 | 中間色（sRGB符号値） | 8 bit の目安 |
+|---|---:|---:|
+| 符号化 sRGB 成分を直線補間 | `(0.500, 0.000, 0.500)` | `(128, 0, 128)` |
+| 線形光 RGB を直線補間してから sRGB 化 | `(0.735, 0.000, 0.735)` | `(188, 0, 188)` |
+| OKLab を直線補間して sRGB に戻す | `(0.550, 0.326, 0.637)` | `(140, 83, 162)` |
+
+光のエネルギーや発光を混ぜるなら線形光が自然。知覚上滑らかな色遷移を作りたいなら OKLab などの知覚空間が候補になる。符号化 sRGB の補間は手早く、従来との互換性が必要な箇所では有効だが、暗い中間色になりやすい。この例の差は用途上の好みを決める比較であり、いずれか一つがすべてのグラデーションで正解という意味ではない。
+
+半透明のカラーストップでは、RGB だけを補間して alpha を後から掛けない。選んだ補間空間で関連（premultiplied）色と alpha を一緒に補間し、alpha 0 の隠れた RGB が縁に混ざるのを避ける。色空間を変換する順序と、色相補間をどちら向きに回すかも補間仕様に含める。
+
 ## アルファは色空間変換と分けて考える
 
 アルファは光の色ではなく被覆率や合成重みを表すため、通常は RGB の伝達関数変換を適用しない。ストレートアルファでは RGB と alpha を別に持つ。プリマルチプライド（関連）アルファでは RGB が alpha 倍済みなので、線形化前後の順序を誤るとエッジに暗い縁が出る。
@@ -84,6 +98,7 @@ $$
 ## 参考資料
 
 - [W3C CSS Color Module Level 4 — sRGB transfer function](https://www.w3.org/TR/css-color-4/#color-conversion-code)
+- [W3C CSS Color Module Level 4 — interpolation](https://www.w3.org/TR/css-color-4/#interpolation)
 - [OpenColorIO — Configuration Overview](https://opencolorio.readthedocs.io/en/latest/guides/authoring/overview.html)
 - [OpenColorIO — Displays & Views](https://opencolorio.readthedocs.io/en/latest/guides/authoring/displays_views.html)
 - [ACES Documentation](https://docs.acescentral.com/)
