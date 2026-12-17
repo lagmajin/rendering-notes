@@ -430,3 +430,11 @@ roadのderive-before-reduce/1⁄8は各frame内のpixel変位誤差p95をframe�
 動くmask比較に縮小heatの保存形式を追加した。reduced base heatをfloat32のまま使う条件と、nearest 8-bit codeへ一度丸めてR8 UNORM保存する条件を対にし、bilinear translation/filter後はfloatとして扱った。3種類mask×3縮小率×2勾配順の31 frame比較で、R8の最大追加変位p95差はroad/1⁄2で0.0133px、temporal increment p95差0.000644px、中央画像MAE差0.000222/255だった。thin wavesとdispersed dotsはほぼ差なしで、こちらの二maskはおもに0/1値。縮小率やsupport形状の誤差はR8量子化差より大きかった。
 
 これは縮小heat maskの保存精度のみで、gradient textureのRG8量子化とは別の比較。毎frame R8書き込み、mipmap、GPU sampler精度、runtimeは未検証。単純な0/1中心maskならR8保存で目立つ追加誤差は予想されにくいが、smooth grayscale tailでは別途実素材で確認する。[paired deltaと再生成script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#縮小heat-textureのr8-unorm量子化影響)。
+
+## HLSL active tile listをlinear uintへ圧縮する
+
+active tile listの既定`uint2(x,y)`を、row-major linear index `y*ceil(width/tileEdge)+x`で保持する compile variantをcullとcompositeの両HLSL passに実装した。consumerはlinear indexを`% tileColumns`と`/ tileColumns`で座標へ戻す。960×540のworst-case list allocationは8/16/32px edgeで65,280/16,320/4,080 bytesから32,640/8,160/2,040 bytesへ半減する。
+
+DXC 1.10.2611でDXIL compile+validatorとVulkan 1.2 SPIR-V compileを実行した。binary size差（linear−uint2）はDXIL cull -8/-20/-12 B、composite -40/-52/-56 B、SPIR-V cull +80/+80/+80 B、composite +112/+112/+112 B（8/16/32px順）。SPIR-V側の増加はconsumerの除算/剰余など座標復元コードを含む。binary byte差から実行速度は予測できない。低いbuffer footprintと引き換えに、composite groupごとのinteger quotient/remainderを加えるため、選択はGPU timestampとmemory pressureを実機で測るまで保留する。
+
+API側で両passに`HEAT_TILE_LIST_LINEAR_INDEX=1`を揃え、structured buffer strideを4 bytesにする必要がある。既定uint2 variantは8-byte strideのまま。GPU device実行、resource binding、image parity、性能は未検証。[compile report/chart/script](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#active-tile-metadata-encodings)、HLSLは[active tile cull](https://github.com/lagmajin/heat-haze-2d/blob/main/shaders/heat_haze_tile_cull.hlsl)と[composite](https://github.com/lagmajin/heat-haze-2d/blob/main/shaders/heat_haze_tile_composite.hlsl)。
