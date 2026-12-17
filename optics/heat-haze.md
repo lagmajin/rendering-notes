@@ -6,6 +6,8 @@ GPUシェーダーへ移す際の最適化知見は[production rendering study](
 
 縮約区間で係数を最小最大誤差fitした周期sin近似は通常[-64,64] radiansの100万点で7次/9次最大誤差3.19e-6/2.66e-6、60fpsの2秒road画像では最終8-bit画素差が最大3/2画素だった。一方、[-1e6,1e6]ではrange reductionがfloat32精度を失い両近似とも最大誤差0.0588となった。入力位相の上限を管理し、compiler static sin除去をGPU高速化とみなさず実機timestampで比較する。
 
+HLSLのnoise advectionを`flowY=time*34*heat`から一様`time*34`へ変えると、per-active-pixelの式からheat乗算が1つなくなった。DXILは4 byte、SPIR-Vは20 byte縮んだが、静的intrinsic callsiteは同じでruntime速度は不明。6形状の出力画像差は最大MAE 0.0124 code/255、road動画のフレーム差分p95は最大0.026px。流れと局所熱量の関連が弱くなるので画質比較が必要。[画像と記録](https://github.com/lagmajin/heat-haze-2d/blob/main/docs/production-rendering.md#熱重み付き上昇流と一様上昇流)
+
 炎の向こう側の背景が、輪郭を揺らしながら歪んで見える。温度場はすでに計算で持っているので、描画の段階だけでこの揺れを足したい。流体の状態や観測値は変えない。
 
 ## 屈折を位相スクリーンとして扱う
