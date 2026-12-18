@@ -35,6 +35,12 @@ DX12/Vulkan の両方で同じシーンバッファを受け取り、オフラ�
   → Houdini/Blender のエクスポート/シミュレーション連携」。最初の段階で
   コード生成でシェーダーに埋めるのはプロトタイプのみで、本番はシーンバッファ
   （/BVH/SSBO）を使う方がホットリロード/動的シーン/インスタンシングに強い。
+- 31_generic_path.hlsl は scene_generated.hlsl（gen_scene.ps1 が
+  still_life.json から生成）を読み、sphere/box/plane + PBR + sun/point/ambient +
+  atmosphere + height fog のパストレース。DX12/Vulkan の 1103×641 は平均 0.532、
+  8 超 0.25%、最大 133。点光は inverse-square、ambient は一定の拡散項、太陽は
+  4 標本の円盤 NEE + フォグ transmittance。生成グローバルは DXC の
+  「Initializer of external global will be ignored」を避けるため static にした。
 
 ## 研究の重心と実験
 
