@@ -25,6 +25,7 @@
 | シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
 | シェーディング | [同じ HLSL を D3D12 と Vulkan で動かすとき、何がずれる？](shading/hlsl-cross-api.md) |
 | シェーディング | [CPU を GPU より先に進めるとき、何をフレームごとに分ける？](shading/frame-in-flight.md) |
+| シェーディング | [解析的な球と床で映り込みを描くとき、反射ベクトルの向きはどっち？](shading/analytic-reflections.md) |
 | シェーディング | [SEM 風の見た目を上げるとき、どの効果がどれだけ効く？](shading/sem-quality.md) |
 | シェーディング | [曲げた梁の曲がりを、色でどう読む？](shading/curvature-color.md) |
 | 色管理 | [値の種類に合わせて色のランプを選ぶには？](color/field-maps.md) |
