@@ -27,6 +27,7 @@
 | シェーディング | [CPU を GPU より先に進めるとき、何をフレームごとに分ける？](shading/frame-in-flight.md) |
 | シェーディング | [解析的な球と床で映り込みを描くとき、反射ベクトルの向きはどっち？](shading/analytic-reflections.md) |
 | シェーディング | [ソフトウェアパストレースで夕景をアップレーティングするとき、何を揃える？](shading/path-traced-cinematic.md) |
+| シェーディング | [シェーダーにシーンを直書きせず、Houdini/Blender クラスの CG を扱うには？](shading/generic-renderer-architecture.md) |
 | シェーディング | [SEM 風の見た目を上げるとき、どの効果がどれだけ効く？](shading/sem-quality.md) |
 | シェーディング | [曲げた梁の曲がりを、色でどう読む？](shading/curvature-color.md) |
 | 色管理 | [値の種類に合わせて色のランプを選ぶには？](color/field-maps.md) |
