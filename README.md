@@ -66,7 +66,7 @@
 | 物理計算 | [巻き波の断面に穴があれば、空気は閉じ込められているか](physics/breaker-cavity.md) |
 | 物理計算 | [遠景の波を局所的な砕波に伝えるには、海全体の履歴が要る？](physics/ocean-strip.md) |
 | 物理計算 | [波長で海面を分けると、どの逆FFTを省ける？](physics/ocean-bands.md) |
-| 物理計算 | [引き波で岩場の水が一枚の板に見えるのはなぜ？](physics/backwash.md) |
+| 物理計算 | [引き波で岩場の水が一枚の板に見えるのはなぜ？](physics/backwash.md)・[開いた滝の水量をどう検算するか](physics/backwash.md#開いた滝の水量をどう検算するか) |
 | 物理計算 | [流速がゼロの衝突点で、なぜ白波が立つ？](physics/foam-collision.md) |
 | 物理計算 | [白波の跡を長く残すには、過去の海面を全部保存する必要がある？](physics/foam-history.md) |
 | 物理計算 | [流体の壁で、隣のセルをゼロにしても水が通るのはなぜ？](physics/wall-potential.md) |
