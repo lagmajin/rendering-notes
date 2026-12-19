@@ -90,6 +90,29 @@ DX12/Vulkan の両方で同じシーンバッファを受け取り、オフラ�
   bgfx、Falcor）は最小ハーネスと HLSL/DXC の制約と重複するので、仕様と
   シェーダー断片を借りるに留める。
 
+## メッシュの取り込みはどこから始めるか
+
+プリミティブ（球/箱/平面）だけの汎用パストレースにメッシュを足すなら、まず
+JSON `.gltf` のサブセットをリーダーで解いてワールド空間の三角形配列へ展開し、
+総当たりの Möller–Trumbore 交差と重心補間法線で描くのが小さい。シーン JSON の
+`mesh` オブジェクトは `asset` で `.gltf` を参照し、材質はシーン側で指定する。
+
+- glTF 側で見るのは、external `.bin` と base64 data URI のバッファ、bufferView の
+  byteOffset/byteStride、accessor の componentType/type/count、scene/nodes の
+  階層、node の matrix（列優先）または TRS（クォータニオン回転）、mode=4 の
+  TRIANGLES、POSITION/NORMAL/indices。法線は逆転置行列で変換し、NORMAL が
+  無ければ面法線を全頂点へ入れる。Winding は (p1-p0)×(p2-p0) が法線と一致する
+  CCW を前提にする。
+- ジェネレータは `GenTriangle { p0,p1,p2,n0,n1,n2,material }` の配列と
+  `GEN_TRIANGLE_COUNT` を出し、三角形が 0 本でも配列長 1 のダミーを置くと
+  HLSL の静的配列宣言が通る。ヒットした三角形は `object` ではなく
+  `material` だけを持たせると、材質取得が配列外参照にならない。
+- 同じ形状の箱プリミティブと TRS 付き立方体 glTF を同じシーンで撮り比べると、
+  480×300 相当で最大差 3/255、平均 0.02/255 に収まる。差は交差式と法線補間の
+  丸めによるもので、形状・材質の対応が取れているかの回帰テストに使える。
+- 未対応は `.glb`、スパースアクセサ、スキニング、アニメーション、UV/テクスチャ、
+  glTF マテリアルの自動取り込み、BVH。三角形を増やす前に BVH が必要になる。
+
 ## 残る近似と限界
 
 - このノートとスキーマはレンダラそのものではない。メッシュ取り込み、UV/テクスチャ、
