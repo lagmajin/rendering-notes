@@ -48,6 +48,37 @@ DX12/Vulkan の両方で同じシーンバッファを受け取り、オフラ�
 
 実験の例: (1) 物理カメラの校正ターゲットで DOF/露出/EV100/FOV/シャッターを再現、(2) BSDF/光のサンプリングと MIS の収束・エネルギー/色、(3) ボリュームのステップ/アルベド/位相を解析/数値 transmittance と比較、(4) spp 収束と DX12/Vulkan パリティ/決定性/性能、(5) `scenes/still_life.json` のローダ+汎用パストレース（プリミティブ/三角形→BVH/メッシュ）。28/30 は物理カメラ/大気/フォグ/パスの参照、27 は DXR の参照。30 は高さフォグのカメラ in-scatter/光・バウンス transmittance までで、光経路の in-scatter/多重散乱、面積ライト、メッシュ/UV/テクスチャ、デノイズ/時間蓄積は未実装。
 
+## MaterialX と Filament はどこで参照するか
+
+汎用レンダラの材質・リアルタイム層は、既存のオープンな実装から仕様を借りられる。
+ただし役割を分けないと、中核のパストレース/ボリューム/物理カメラの設計まで
+引っ張られる。
+
+- **MaterialX = 材質データとシェーディングモデルの仕様**。JSON の材質に
+  `materialx` 参照を足し、`surfacematerial` → `surfaceshader` を辿って
+  `standard_surface` / `open_pbr_surface` / `gltf_pbr` の定数を
+  `albedo`/`metal`/`rough`/`emission` へ写す小さな importer から始められる。
+  `standard_surface` は `base * base_color`、金属度 `metalness`、粗さ
+  `specular_roughness`、発光 `emission * emission_color`。`open_pbr_surface` は
+  `base_weight * base_color`、`base_metalness`、`specular_roughness`、
+  `emission_luminance * emission_color`。表せない入力（IOR、transmission、
+  coat、sheen）は黙って捨てず警告にする。ノードグラフは定数評価のサブセット
+  （constant/input/output、multiply/add/mix/clamp/convert）なら XML の探索だけで
+  実装できる。標準のコード生成は GLSL/OSL/MDL 向けなので、HLSL は自前になる。
+  定数評価の結果がインライン JSON と同じ生成コード・同じレンダ画像になれば、
+  変換の回帰テストにできる。
+- **Filament = リアルタイム描画とマテリアルコンパイルの仕様**。GLSL 系
+  バックエンド中心で D3D12 は対象外なので、エンジンごとではなく規約を借りる。
+  すぐ揃えられるのは、誘電体 F0 を `0.16 * reflectance^2` とする規約
+  （reflectance=0.5 で 0.04）と、知覚的な roughness を内部で
+  `alpha = roughness^2` にすること。GGX の `a = roughness^2` を使う実装は
+  後者と一致する。`.mat` のテンプレート＋定数＋バリアント特化は、HLSL の
+  マテリアルテンプレート/パーミュテーションの設計参考になる。フレームグラフ、
+  クラスタライト、影、トーンマップ、TAA/SSAO はリアルタイム段階で効く。
+- どちらも**パストレースの積分、多重散乱ボリューム、薄レンズカメラ**の
+  参照にはならない。そこは既存の経路追跡実装と文献側に残す。ライセンスは
+  両方 Apache-2.0 系で、流用時は出典を明記する。
+
 ## 残る近似と限界
 
 - このノートとスキーマはレンダラそのものではない。メッシュ取り込み、UV/テクスチャ、
@@ -68,3 +99,9 @@ DX12/Vulkan の両方で同じシーンバッファを受け取り、オフラ�
   BLAS/TLAS/オフラインの経路追跡の骨子。
 - [30 のパストレース](../shaders/examples/30_path_cinematic.hlsl) — ソフトウェア
   パストレースと高さフォグのボリューム輸送の参照。
+- [MaterialX](https://materialx.org/) / [OpenPBR](https://openpbr.aswf.io/) —
+  材質ノード/シェーディングモデルの仕様。
+- [Google Filament](https://github.com/google/filament) —
+  リアルタイム PBR のマテリアル規約とレンダラ設計
+  （[Material Properties](https://google.github.io/filament/Materials.html)、
+  [Filament ドキュメント](https://google.github.io/filament/Filament.md.html)）。
