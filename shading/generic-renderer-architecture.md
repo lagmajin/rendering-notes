@@ -1014,7 +1014,7 @@ Apache-2.0 のみ）の候補。詳細な比較と出典は
 | 15 | Transmission | 透過・屈折の異常 |
 | 16 | Absorption（1 - 累積透過率） | 水中の色・減衰 |
 | 17 | Volume Scattering | 霧・空気感 |
-| 18 | Motion Vector | 履歴が無いオフラインでは未対応（0.5） |
+| 18 | Motion Vector | previousCamera への再投影オフセット |
 | 19 | 平均パス長 | サンプリング不足 |
 | 20 | NaN/Inf マスク | 数値破綻 |
 | 21 | Energy Error | throughput > 1 を赤で表示 |
@@ -1037,8 +1037,11 @@ Apache-2.0 のみ）の候補。詳細な比較と出典は
   10（Direct Specular）はこのシーンでは黒 - ガラスは誘電体分岐で directLighting を
   通らず、台座は拡散支配なので、分類ヒューリスティック上は正しい。
   14（Fresnel）と 15（Transmission）の最大値は両バックエンドで一致（255）。
-- Motion Vector は前フレームの履歴が必要で、オフライン静止画では原理的に出せない。
-  0.5 のプレースホルダを返すことを docs に明記した。
+- Motion Vector は `previousCamera`（省略時は camera と同じ）への再投影で実装した。
+  可視点を前フレームのカメラで投影し、prev - current のピクセル差を
+  0.5 + 0.5*offset/解像度でエンコードする。検証は床の解析的な再投影と比較し、
+  平均 48.5 px の動きに対して平均誤差 ~1 px（8bit 量子化で y は 1.5 px 刻み）。
+  欠落点（前フレームで見えていない点）の判定には前フレームの深度が必要で、まだ無い。
 
 ## プールの見た目を切り分ける
 
