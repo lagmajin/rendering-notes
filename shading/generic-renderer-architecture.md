@@ -160,6 +160,29 @@ JSON `.gltf` のサブセットをリーダーで解いてワールド空間の�
   スクリプトブロックではなく `[Array]::Sort($keys, $order)` を使うと高速（数千
   三角形で数十秒 → 1 秒未満）。
 
+## 水と大気の参照 OSS
+
+水面と空を追加するとき、ライセンス確認済み（2026-12-19、MIT / BSD-3-Clause /
+Apache-2.0 のみ）の候補。詳細な比較と出典は
+[GraphicsLab の参考ライブラリ一覧](https://github.com/lagmajin/GraphicsLab/blob/main/docs/reference-libraries.md)
+に置く。
+
+- 水面の機能一覧・最適化は **Ultra-Water**（MIT、three.js/GLSL）が読みやすい。
+  4 カスケード Tessendorf FFT、JONSWAP+うねり、ヤコビアン泡、平面反射、
+  深度付き屈折+Beer-Lambert、砕波、コースティクス、水中表示まで揃う。
+  実装の型を追うなら **Crest**（MIT、HLSL）や **WaterSurfaceRendering**
+  （MIT、C++/Vulkan、CPU FFT）を並べる。入門用の小さい実装は
+  **gasgiant/FFT-Ocean**（MIT）と **three.js Water**（MIT）。
+- 大気は既存の **Bruneton**（BSD-3-Clause、事前計算 LUT）と
+  **Hillaire / UnrealEngineSkyAtmosphere**（MIT、透過/多重散乱 LUT）が本命。
+  移植用の最小実装は **Fewes/MinimalAtmosphere**（MIT、Rayleigh/Mie 単散乱＋
+  オゾン吸収＋惑星影、Unity 固有 API なし）。GPU 事前計算の例は
+  **diharaw/bruneton-sky-model**（MIT、compute shader）、数値検証は
+  **ebruneton/clear-sky-models**（BSD-3-Clause、8 モデル比較）。
+- Unity/WebGL のコードは MIT でも、エンジン同梱アセット・デモ画像・
+  Shader Graph に別条件がありうる。HLSL 断片を DXC へ持ち込む場合も元の
+  著作権表示を残す。GPL 系はコード流用せず、出力・数式の比較に留める。
+
 ## 残る近似と限界
 
 - このノートとスキーマはレンダラそのものではない。メッシュ取り込み、UV/テクスチャ、
