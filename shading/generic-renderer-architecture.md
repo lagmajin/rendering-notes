@@ -78,6 +78,17 @@ DX12/Vulkan の両方で同じシーンバッファを受け取り、オフラ�
 - どちらも**パストレースの積分、多重散乱ボリューム、薄レンズカメラ**の
   参照にはならない。そこは既存の経路追跡実装と文献側に残す。ライセンスは
   両方 Apache-2.0 系で、流用時は出典を明記する。
+- その他の候補は用途で分ける。アセット取り込みは cgltf（MIT）と meshoptimizer
+  （MIT）、BVH は tinybvh（MIT）か Embree（Apache-2.0）、BSDF/ボリューム/
+  薄レンズカメラのオラクルは pbrt-v4（Apache-2.0）と Mitsuba 3（BSD-3）、
+  リアルタイムのデノイズ/ダウンサンプルは HLSL の FidelityFX Denoiser/SPD
+  （MIT）、DXR の構成参照は Falcor（BSD-3）、ボリュームデータは OpenVDB
+  （Apache-2.0）、HDR/色は OpenEXR と OpenColorIO（BSD-3）、オフラインの
+  デノイズは Open Image Denoise（Apache-2.0）。NRD/RTXGI/RTXDI は HLSL の
+  参考になるが NVIDIA RTX SDK ライセンスで、OSI ライセンスではないため
+  再配布条件を確認してから使う。エンジンごとの取り込み（Filament、Diligent、
+  bgfx、Falcor）は最小ハーネスと HLSL/DXC の制約と重複するので、仕様と
+  シェーダー断片を借りるに留める。
 
 ## 残る近似と限界
 
