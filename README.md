@@ -64,6 +64,7 @@
 | 物理計算 | [凝結の潜熱で積乱雲の塔と傘はどこまで伸びる？](physics/convective-cloud.md) |
 | 物理計算 | [竜巻の風向を高さで回すと、与えた角度のどこまでが残る？](physics/tornado-veer.md) |
 | 物理計算 | [飛散物が地面や障害物に当たったとき何を残す？](physics/debris-interaction.md) |
+| 物理計算 | [竜巻の渦を他の現象に重ねると何が変わる？](physics/generic-vortex.md) |
 | 物理計算 | [流体の計算と観測をどう分ける？](physics/shared-field.md) |
 | 物理計算 | [風が最も強い瞬間に、物体も最も大きく曲がる？](physics/wind-response.md) |
 | 物理計算 | [水面が水平なのに、川底の段差から波が出るのはなぜ？](physics/lake-at-rest.md) |
