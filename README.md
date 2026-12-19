@@ -43,6 +43,7 @@
 | 光輸送 | [露光中の画像を毎回 CPU に戻す必要はあるか？](transport/linear-exposure.md) |
 | 光輸送 | [水面の交点探索で飛沫の厚みも測れる？](transport/surface-mist.md) |
 | 光輸送 | [煙の中で発光するとき、奥の光と同じ透過率を掛けてよいか？](transport/emitting-slab.md) |
+| 光輸送 | [同じ気体量でも小さな気泡ほど水が白く見えるのはなぜ？](transport/bubble-size.md) |
 | 光輸送 | [煙のない区間を、輪郭を削らずに飛ばすには？](transport/ray-bounds.md) |
 | 光輸送 | [空の透過と逆光は、1回の走査にまとめられる？](transport/backlight-fusion.md) |
 | 光輸送 | [CPU の発生源を HLSL に移すと、どこで誤差が出る？](transport/source-port.md) |
