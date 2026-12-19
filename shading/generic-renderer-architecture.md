@@ -431,6 +431,17 @@ Apache-2.0 のみ）の候補。詳細な比較と出典は
   広い範囲を平滑化できる。各反復でタップ間隔を 2 倍にし、5x5 の B-spline 重みに
   カラー/法線/深度の重みを掛ける。5 反復・色 sigma 0.2 で、平坦な空の
   高周波は 0.44 → 0.13、木目のある台座は 2.45 → 0.76（単発は 0.87）。
+- OIDN は P/Invoke で呼べる（`oidnNewDevice(CPU)` → `oidnNewFilter(dev, "RT")`
+  → 各イメージを `oidnSetSharedFilterImage` でピン留めした float 配列に結び
+  → commit → execute）。DLL はカレントに無いことが多いので
+  `SetDllDirectory` で `bin` を検索パスに入れてから初回呼び出しする。
+  依存 DLL（core/tbb/device_cpu）も同じディレクトリに揃っている必要がある。
+- **RT フィルタは法線だけでは "unsupported combination of input features" で
+  失敗する**。アルベドとセットで渡す。カラーだけなら可。LDR 画像は
+  `oidnSetFilterBool(f, "srgb", true)` を付ける。
+- 高周波エネルギー（全体）の実測: raw 2.319 → 単発バイラテラル 1.120 →
+  à-trous 1.271 → OIDN 0.922。パッチ単位では à-trous の方が滑らかな場所もあるが、
+  エッジを残したままノイズを落とすのは OIDN が最も強い。
 - 評価は「画素 - 4 近傍平均」の絶対値の平均のような高周波エネルギーで行うと、
   木目や影のような構造とノイズを分けやすい（実測 2.32 → 1.12、半径 2）。
   標準偏差は構造を含むので指標としては鈍い。
