@@ -7,6 +7,7 @@
 | 分野 | ノート |
 |---|---|
 | 光輸送 | [海辺の霞を描くとき、何を重ねると二重に数える？](transport/atmosphere.md) |
+| 光学 | [雷光を画像の明部だけ明るくして近似してよいか？](optics/lightning-flash.md) |
 | 音響 | [岩場の波音に残響を足すとき、何を響かせる？](acoustics/rock-return.md)・[岩の形から反射経路を求めるには](acoustics/rock-return.md#岩の形から反射経路を求めるには) |
 | 音響 | [合成した波音の低音は強すぎるか？](acoustics/surf-spectrum.md)・[滝と波の音量とフレーム数](acoustics/surf-spectrum.md#滝と波で映像のフレーム数を変えても同じ強さで鳴らせるか) |
 | 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md) |
@@ -57,6 +58,10 @@
 | 物理計算 | [Curl Noise の速度場で、粒子を何 Hz で進めればよいか？](physics/curl-noise.md) |
 | 物理計算 | [竜巻のどこで凝結ノイズを省けるか？](physics/vortex-bounds.md) |
 | 物理計算 | [粒子の座標を半分の容量にすると、どれくらい位置がずれる？](physics/particle-storage.md)・[画面タイルの再計算](physics/particle-storage.md#画面タイルの範囲を粒子ごとに残すと得か) |
+| 物理計算 | [着地した火の粉の残熱で地面の燃料は燃える？](physics/ember-ground-heat.md) |
+| 物理計算 | [円環状の発生源を外接矩形で走査する必要はある？](physics/source-annulus.md) |
+| 物理計算 | [再開ファイルの設定キーに何を含める？](physics/restart-key.md) |
+| 物理計算 | [凝結の潜熱で積乱雲の塔と傘はどこまで伸びる？](physics/convective-cloud.md) |
 | 物理計算 | [流体の計算と観測をどう分ける？](physics/shared-field.md) |
 | 物理計算 | [風が最も強い瞬間に、物体も最も大きく曲がる？](physics/wind-response.md) |
 | 物理計算 | [水面が水平なのに、川底の段差から波が出るのはなぜ？](physics/lake-at-rest.md) |
