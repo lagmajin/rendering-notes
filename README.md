@@ -18,6 +18,7 @@
 | 光学 | [爆発の衝撃波は、なぜ輪になって見える？](optics/blast-ring.md) |
 | 光学 | [蒸気は、なぜ白く見える？](optics/steam.md) |
 | 光学 | [花火の玉は、なぜ輪に見える？](optics/firework-shell.md) |
+| シェーディング | [水面の凹凸を作るのに、立体ノイズを6回読む必要はある？](shading/noise-gradient.md) |
 | シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
 | シェーディング | [波打ち際のどこに環境遮蔽を掛けるとよいか](shading/shore-ao.md) |
 | シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md) |
