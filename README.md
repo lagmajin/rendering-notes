@@ -10,6 +10,7 @@
 | 光学 | [雷光を画像の明部だけ明るくして近似してよいか？](optics/lightning-flash.md) |
 | 音響 | [岩場の波音に残響を足すとき、何を響かせる？](acoustics/rock-return.md)・[岩の形から反射経路を求めるには](acoustics/rock-return.md#岩の形から反射経路を求めるには) |
 | 音響 | [合成した波音の低音は強すぎるか？](acoustics/surf-spectrum.md)・[滝と波の音量とフレーム数](acoustics/surf-spectrum.md#滝と波で映像のフレーム数を変えても同じ強さで鳴らせるか) |
+| 光学 | [火の粉の色は何で決まる？](optics/ember-color.md) |
 | 光学 | [温度から炎の色を決めるとき、赤はどこで飽和する？](optics/blackbody-flame.md) |
 | 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md) |
 | 光学 | [水底の光の網目を描くとき、光の総量をどう確かめる？](optics/bed-caustics.md) |
@@ -111,6 +112,7 @@
 | 光学 | [ピントの前後で、なぜボケを分ける？](optics/coc.md) |
 | シェーディング | [塗装の上に透明な膜を足すと、下地はどう見える？](shading/coat.md) |
 | 色と露出 | [白の基準を 4 にすると、明るさ 8 はどうなる？](color/reinhard.md) |
+| 画像処理 | [補助チャンネルを後のパスと共有するとき、何が壊れる？](image-processing/alpha-channel-contamination.md) |
 | 画像処理 | [縦横を半分にして描くと、どの計算が 75% 減る？](image-processing/guided-upscale.md) |
 | 画像処理 | [同じ出力サイズで、輪郭の階段を減らすには？](image-processing/supersample.md) |
 | 画像処理 | [ヘッドレスのキャプチャを両 API で比べるとき、何を揃える？](image-processing/headless-capture.md) |
