@@ -84,11 +84,19 @@ DX12/Vulkan の両方で同じシーンバッファを受け取り、オフラ�
   リアルタイムのデノイズ/ダウンサンプルは HLSL の FidelityFX Denoiser/SPD
   （MIT）、DXR の構成参照は Falcor（BSD-3）、ボリュームデータは OpenVDB
   （Apache-2.0）、HDR/色は OpenEXR と OpenColorIO（BSD-3）、オフラインの
-  デノイズは Open Image Denoise（Apache-2.0）。NRD/RTXGI/RTXDI は HLSL の
+  デノイズは Open Image Denoise（Apache-2.0）。産業向けレンダラの設計参照は
+  MoonRay（Apache-2.0）と LuxCore（Apache-2.0、旧版は GPL 系の時期あり）、
+  大気は Bruneton Atmospheric Scattering（BSD-3-Clause）と
+  UnrealEngineSkyAtmosphere/Hillaire（MIT）。NRD/RTXGI/RTXDI は HLSL の
   参考になるが NVIDIA RTX SDK ライセンスで、OSI ライセンスではないため
   再配布条件を確認してから使う。エンジンごとの取り込み（Filament、Diligent、
   bgfx、Falcor）は最小ハーネスと HLSL/DXC の制約と重複するので、仕様と
   シェーダー断片を借りるに留める。
+- ライセンス運用の原則: 他レンダラを**別プロセスの検証オラクル**として動かすのが
+  最も安全で、コードを移植する場合は MIT/BSD の著作権表示、Apache-2.0 の
+  LICENSE/NOTICE と変更告知を同梱する。Mitsuba 3 は BSD-3 本文＋enhancement
+  条項なので原文同梱、Hillaire はコードが MIT でもブログ/論文の図表は別扱い。
+  GPL 系と NVIDIA RTX SDK は出力比較・設計参照に留める。
 
 ## メッシュの取り込みはどこから始めるか
 
