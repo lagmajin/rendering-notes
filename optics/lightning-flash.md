@@ -49,5 +49,5 @@ $o = (0, 2, 6, 11, 15)$、$w = (1, 0.62, 0.38, 0.18, 0.08)$。最初の戻り雷
 
 ## 参考資料
 
-- [PyroLab の変更（7ada133）](https://github.com/lagmajin/PyroLab/commit/7ada133、経路は 24c17f4) — `volume/render.h` の `lightningPulse()` と `lightning()`
+- [PyroLab の変更（7ada133）](https://github.com/lagmajin/PyroLab/commit/7ada133) と [稲妻の経路（24c17f4）](https://github.com/lagmajin/PyroLab/commit/24c17f4) — `volume/render.h` の `lightningPulse()`、`boltPath()`、`lightning()`
 - [雷雨シーンの説明](https://github.com/lagmajin/PyroLab/blob/7ada133/README.md#雷雨入道雲の表現)
