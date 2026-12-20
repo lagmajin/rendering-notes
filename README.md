@@ -6,6 +6,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 光輸送 | [小さな発光球を直接狙うと、何回の空振りを省けるか？](transport/sphere-light-mis.md) |
 | 光輸送 | [フォトンの射出範囲を絞ると何を節約できるか](transport/photon-footprint.md) |
 | 光輸送 | [海辺の霞を描くとき、何を重ねると二重に数える？](transport/atmosphere.md) |
 | 光学 | [雷光を画像の明部だけ明るくして近似してよいか？](optics/lightning-flash.md) |
