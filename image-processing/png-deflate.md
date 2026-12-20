@@ -48,4 +48,4 @@ PyroLab の PNG 出力は、IHDR の後に IDAT を1つ置くだけの素朴な�
 
 ## 参考資料
 
-- [PyroLab の変更（f7b45a9）](https://github.com/lagmajin/PyroLab/commit/f7b45a9) — `volume/render.h` の `writePng()`
+- [PyroLab の変更（f7b45a9）](https://github.com/lagmajin/PyroLab/commit/f7b45a9)、[動的ハフマン（f301942）](https://github.com/lagmajin/PyroLab/commit/f301942) — `volume/render.h` の `writePng()`
