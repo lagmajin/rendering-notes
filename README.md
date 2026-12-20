@@ -27,6 +27,7 @@
 | シェーディング | [水面の凹凸を作るのに、立体ノイズを6回読む必要はある？](shading/noise-gradient.md) |
 | シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
 | シェーディング | [波打ち際のどこに環境遮蔽を掛けるとよいか](shading/shore-ao.md) |
+| シェーディング | [遮蔽・粗さ・金属度の画像は、いつ1回で読める？](shading/orm-texture.md) |
 | シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md) |
 | シェーディング | [横から見た水面で、奥行き方向のさざ波だけがちらつくのはなぜ？](shading/water-footprint.md)・[4点から2点へ](shading/water-footprint.md#4点から2点に減らすとき何を揃えるか) |
 | シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
