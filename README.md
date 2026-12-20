@@ -80,6 +80,7 @@
 | 物理計算 | [流体中の障害物を流れに追従させるとき、何を読む？](physics/moving-obstacle.md) |
 | 物理計算 | [火の粉が気流へ運動量を返すと何が保存される？](physics/particle-momentum.md) |
 | 物理計算 | [入れ替える2つの格子で、境界の状態はどちらが持つ？](physics/swap-boundary.md) |
+| 物理計算 | [煙の格子状の筋は、転送の対称性でどこまで減らせる？](physics/smoke-sharpen-symmetry.md) |
 | 物理計算 | [流体の計算と観測をどう分ける？](physics/shared-field.md) |
 | 物理計算 | [風が最も強い瞬間に、物体も最も大きく曲がる？](physics/wind-response.md) |
 | 物理計算 | [水面が水平なのに、川底の段差から波が出るのはなぜ？](physics/lake-at-rest.md) |
