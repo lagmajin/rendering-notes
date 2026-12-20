@@ -113,6 +113,7 @@
 | 光学 | [ピントの前後で、なぜボケを分ける？](optics/coc.md) |
 | シェーディング | [塗装の上に透明な膜を足すと、下地はどう見える？](shading/coat.md) |
 | 色と露出 | [白の基準を 4 にすると、明るさ 8 はどうなる？](color/reinhard.md) |
+| 画像処理 | [HDR の時間平均で、静かな絵と残像をどう見分ける？](image-processing/temporal-hdr.md) |
 | 画像処理 | [補助チャンネルを後のパスと共有するとき、何が壊れる？](image-processing/alpha-channel-contamination.md) |
 | 画像処理 | [縦横を半分にして描くと、どの計算が 75% 減る？](image-processing/guided-upscale.md) |
 | 画像処理 | [同じ出力サイズで、輪郭の階段を減らすには？](image-processing/supersample.md) |
