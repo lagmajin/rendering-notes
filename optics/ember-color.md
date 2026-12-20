@@ -48,6 +48,14 @@ $d$ はスプライト内の正規化距離、$t$ は尾に沿った位置。前
 
 幅を細め、色を赤へ寄せる。尾は頭より古いので、同じ粒子でも位置によって温度が違う。距離 $d$ は幅 `size × span` で正規化する。横64、50ステップのプレビューでは、前の版より尾の先が細く赤くなった。差は小さく、静止画では頭の白い点が主。
 
+## サブピクセル被覆
+
+半径は `rad = radius × emberSize × scale × N / 100`。横64、scale 3、半径 0.07〜0.2 では 0.13〜0.38 画素で、ほとんどが1画素未満。
+
+以前は `size = max(0.46, rad)` のガウスを画素中心で標本していた。カーネル `1.4 exp(−1.2d²) + 0.06 exp(−0.09d²)` の画素和を、画素内の49通りの位置で測ると 0.807〜1.863（平均 1.219、最大/最小で2.31倍）。同じ粒子でも画素のどこに落ちるかだけで明るさが変わり、動くとちらつく。
+
+現在は rad < 0.5 のとき、尾に沿って1画素以下の間隔で双一次スプラットし、総量を `1.219 × 区間長 × 尾の減衰` に固定する。重みの和が1なので位置に依らず総量が一定（回帰テストで差 < 1e-5）。連続カーネルの積分は 1.219 で、離散和の平均と一致した。広いハローはなくなり、光のにじみは `--bloom` で加える。
+
 ## 限界
 
 - 映像用の色で、测温や放射輝度の校正はしていない。
@@ -56,4 +64,4 @@ $d$ はスプライト内の正規化距離、$t$ は尾に沿った位置。前
 
 ## 参考資料
 
-- [PyroLab の変更（d27c8e2）](https://github.com/lagmajin/PyroLab/commit/d27c8e2) と [尾の冷却（ee870ec）](https://github.com/lagmajin/PyroLab/commit/ee870ec) — `volume/embers.h` の `splatEmbers()`
+- [PyroLab の変更（d27c8e2）](https://github.com/lagmajin/PyroLab/commit/d27c8e2)、[尾の冷却（ee870ec）](https://github.com/lagmajin/PyroLab/commit/ee870ec)、[サブピクセル被覆（2f0b7e5）](https://github.com/lagmajin/PyroLab/commit/2f0b7e5) — `volume/embers.h` の `splatEmbers()`
