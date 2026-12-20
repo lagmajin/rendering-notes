@@ -35,6 +35,21 @@ $\tau$ は透過率、$t$ は光線上の位置、$h$ はセルの熱。
 
 同じ実行の beauty は平均 34.76、最大 253。alpha、depth、heat はすべてグレースケールで、同じ設定の再実行はバイト一致する（テスト）。`--supersample 2` と併用しても出力寸法と生値が保たれる。
 
+## 統計データ
+
+各画像を書いた後、256ビンのヒストグラムから平均、標準偏差、最小・最大、p1・中央値・p99、非ゼロ率、飽和率を求め、`passes.csv` に1行ずつ書く。列は `frame, view, pass, mean, sd, min, max, p1, median, p99, nonzero, clipped`。ヒストグラムは O(画素数) で、画像を並べ替えない。
+
+横32、fire、40ステップでの例:
+
+| frame | view | pass | 平均 | 非ゼロ率 |
+|---:|---|---|---:|---:|
+| 20 | front | alpha | 5.79 | 9.3% |
+| 20 | front | depth | 15.69 | 12.3% |
+| 20 | front | heat | 6.69 | 9.7% |
+| 40 | front | beauty | 41.89 | 100% |
+
+beauty の最小値は18で、これは背景色の符号値。デバッグパスの p1 と中央値は背景が0なので0になる。
+
 ## 限界
 
 - depth と heat は視線方向の重み付き平均で、手前と奥に重なった構造を分けられない。
@@ -44,4 +59,4 @@ $\tau$ は透過率、$t$ は光線上の位置、$h$ はセルの熱。
 
 ## 参考資料
 
-- [PyroLab の変更（512b07d）](https://github.com/lagmajin/PyroLab/commit/512b07d) — `volume/render.h` の `pass` 分岐、`volume/main.cpp` の `--passes`
+- [PyroLab の変更（512b07d）](https://github.com/lagmajin/PyroLab/commit/512b07d) と [統計の追加（0b30fe5）](https://github.com/lagmajin/PyroLab/commit/0b30fe5) — `volume/render.h` の `measure()`、`volume/main.cpp` の `--passes`
