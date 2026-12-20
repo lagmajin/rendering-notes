@@ -45,4 +45,4 @@ $k$ はサンプルごとの光学厚みの増分（`density × 0.75 / N`）。$
 
 ## 参考資料
 
-- [PyroLab の変更（c1c7cbe）](https://github.com/lagmajin/PyroLab/commit/c1c7cbe) — `volume/render.h` の `spectralStep()`
+- [PyroLab の変更（ee71db2）](https://github.com/lagmajin/PyroLab/commit/ee71db2) — `volume/render.h` の `spectralStep()`

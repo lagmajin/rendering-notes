@@ -16,6 +16,7 @@
 | 光学 | [雷光を画像の明部だけ明るくして近似してよいか？](optics/lightning-flash.md) |
 | 音響 | [岩場の波音に残響を足すとき、何を響かせる？](acoustics/rock-return.md)・[岩の形から反射経路を求めるには](acoustics/rock-return.md#岩の形から反射経路を求めるには) |
 | 音響 | [合成した波音の低音は強すぎるか？](acoustics/surf-spectrum.md)・[滝と波の音量とフレーム数](acoustics/surf-spectrum.md#滝と波で映像のフレーム数を変えても同じ強さで鳴らせるか) |
+| 光学 | [煙を通した光は、なぜ赤くなる？](optics/spectral-smoke.md) |
 | 光学 | [火の粉の色は何で決まる？](optics/ember-color.md) |
 | 光学 | [温度から炎の色を決めるとき、赤はどこで飽和する？](optics/blackbody-flame.md) |
 | 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md) |
