@@ -55,7 +55,7 @@
 | 光輸送 | [間接光の経路を隣の画素につなぐと、なぜ距離の補正が要るのか？](transport/reconnect-gi.md) |
 | 光輸送 | [間接光を近くの点で共有すると、どこから損になる？](transport/surface-probes.md) |
 | 光輸送 | [ノイズを半分にするには何サンプル必要？](transport/sampling.md)・[時間平均とちらつき](transport/sampling.md#連続フレームを補完させるとちらつきも減るか) |
-| 光学 | [口径食と玉ぼけの面積重み](optics/pupil-clipping.md)・[二回反射ゴーストの抽選](optics/lens-ghosts.md)・[ゴーストの時間平均](optics/lens-ghosts.md#ゴーストの時間平均で何が減るか)・[小光源からの追跡](optics/lens-ghosts.md#小さな光源から逆向きにたどる利点)・[反射面別の履歴](optics/lens-ghosts.md#反射面ごとに履歴を分ける理由)・[絞りと入射瞳の半径](optics/pupil-clipping.md#写真レンズの絞り半径を-f2n-にしてよいか)・[色収差と瞳の標本配分](optics/chromatic-pupil.md)・[ピント送りと収差](optics/chromatic-pupil.md#ピントを送るときどの収差を更新するか) |
+| 光学 | [口径食と玉ぼけの面積重み](optics/pupil-clipping.md)・[二回反射ゴーストの抽選](optics/lens-ghosts.md)・[ゴーストの時間平均](optics/lens-ghosts.md#ゴーストの時間平均で何が減るか)・[小光源からの追跡](optics/lens-ghosts.md#小さな光源から逆向きにたどる利点)・[反射面別の履歴](optics/lens-ghosts.md#反射面ごとに履歴を分ける理由)・[光源別の履歴と半精度](optics/lens-ghosts.md#二つの光源が交差したら何を分けるか)・[絞りと入射瞳の半径](optics/pupil-clipping.md#写真レンズの絞り半径を-f2n-にしてよいか)・[色収差と瞳の標本配分](optics/chromatic-pupil.md)・[ピント送りと収差](optics/chromatic-pupil.md#ピントを送るときどの収差を更新するか) |
 | 光輸送 | [露光中の画像を毎回 CPU に戻す必要はあるか？](transport/linear-exposure.md)・[平行移動する薄レンズ](transport/linear-exposure.md#平行移動する薄レンズの光線はどこまで使い回せるか)・[ピント送りと逆距離](transport/linear-exposure.md#ピント送りを距離の逆数で補間する理由)・[EXR 連番の中間ファイル](transport/linear-exposure.md#exr-連番で中間ファイルを省くと何が減るか)・[HALF と転送量](transport/linear-exposure.md#exr-を-half-にすると転送も半分になるか) |
 | 光輸送 | [水面の交点探索で飛沫の厚みも測れる？](transport/surface-mist.md) |
 | 光輸送 | [煙の中で発光するとき、奥の光と同じ透過率を掛けてよいか？](transport/emitting-slab.md) |
