@@ -54,7 +54,7 @@
 | 光輸送 | [間接光の経路を隣の画素につなぐと、なぜ距離の補正が要るのか？](transport/reconnect-gi.md) |
 | 光輸送 | [間接光を近くの点で共有すると、どこから損になる？](transport/surface-probes.md) |
 | 光輸送 | [ノイズを半分にするには何サンプル必要？](transport/sampling.md)・[時間平均とちらつき](transport/sampling.md#連続フレームを補完させるとちらつきも減るか) |
-| 光学 | [口径食と玉ぼけの面積重み](optics/pupil-clipping.md) |
+| 光学 | [口径食と玉ぼけの面積重み](optics/pupil-clipping.md)・[色収差と瞳の標本配分](optics/chromatic-pupil.md) |
 | 光輸送 | [露光中の画像を毎回 CPU に戻す必要はあるか？](transport/linear-exposure.md)・[平行移動する薄レンズ](transport/linear-exposure.md#平行移動する薄レンズの光線はどこまで使い回せるか)・[ピント送りと逆距離](transport/linear-exposure.md#ピント送りを距離の逆数で補間する理由)・[EXR 連番の中間ファイル](transport/linear-exposure.md#exr-連番で中間ファイルを省くと何が減るか)・[HALF と転送量](transport/linear-exposure.md#exr-を-half-にすると転送も半分になるか) |
 | 光輸送 | [水面の交点探索で飛沫の厚みも測れる？](transport/surface-mist.md) |
 | 光輸送 | [煙の中で発光するとき、奥の光と同じ透過率を掛けてよいか？](transport/emitting-slab.md) |
