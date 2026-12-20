@@ -7,6 +7,7 @@
 | 分野 | ノート |
 |---|---|
 | 光輸送 | [三角形と環境マップを同じ立体角密度で比べるには？](transport/light-measures.md) |
+| 光輸送 | [多数の点光源から一本だけ影を調べてよい理由は？](transport/reservoir-di.md) |
 | 光輸送 | [小さな発光球を直接狙うと、何回の空振りを省けるか？](transport/sphere-light-mis.md) |
 | 光輸送 | [フォトンの射出範囲を絞ると何を節約できるか](transport/photon-footprint.md) |
 | 光輸送 | [海辺の霞を描くとき、何を重ねると二重に数える？](transport/atmosphere.md) |
