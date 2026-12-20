@@ -118,6 +118,7 @@
 | パーティクル | [SPH と PBF を同じ格子で比べると、何がどこまで一致する？](particles/sph-particle-fluid.md) |
 | パーティクル | [粒子の回転属性でスプラットを伸ばすと何が変わる？](particles/anisotropic-splats.md) |
 | パーティクル | [時間方向のサンプル再利用で、窓平均とリザーバはどう違う？](particles/temporal-reservoirs.md) |
+| パーティクル | [PIC/FLIP を粒子と格子の両方で持つと、何がうれしい？](particles/pic-flip-grid-fluid.md) |
 
 ## ArtifactStudio の公開資料から
 
