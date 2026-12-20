@@ -36,7 +36,7 @@ $$
 
 現在は打ち上げる玉も粒子として表す。id の 23 ビット目を玉の印にし、上位ビットに様式番号を入れる。玉は $N \times 0.12$ セル/ステップで上昇し、重力と抵抗を受け、寿命（9〜13ステップ）で炸裂する。玉も星も同じ粒子配列なので、再開ファイルの形式を変えずに打ち上げの途中経過も保存できる。
 
-炸裂点には半径 $0.05N$ のガウス状の煙と熱を入れ、そこから一様な球面方向へ星を飛ばす。星の数は様式により90〜180個。玉の上昇中は暖白色の尾として描く。
+炸裂点には半径 $0.05N$ のガウス状の煙と熱を入れ、そこから一様な球面方向へ星を飛ばす。星の数は様式により90〜180個。玉の上昇中は暖白色の尾として描く。4回に1回は3発を同時に打ち上げる斉射で、各玉の様式は $(index+k) \bmod 8$ と変える。
 
 描画の尾は、前の位置と現在の位置を結ぶ線分に沿って光を置いたもので、残像ではない。明るさは年齢とともに二乗で落ち、最後に少し瞬く。
 
@@ -73,4 +73,4 @@ $$
 ## 参考資料
 
 - [爆発の衝撃波は、なぜ輪になって見える？](blast-ring.md) — 同じく球面が輪として写る話。
-- [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/72888e8)、[打ち上げの追加（190cd0d）](https://github.com/lagmajin/PyroLab/commit/190cd0d)、[様式の差別化（b1d1117）](https://github.com/lagmajin/PyroLab/commit/b1d1117)、[閃光と大きさ（38d3fec）](https://github.com/lagmajin/PyroLab/commit/38d3fec)、[型物（4a86643）](https://github.com/lagmajin/PyroLab/commit/4a86643)、[星のばらつき（67e722a）](https://github.com/lagmajin/PyroLab/commit/67e722a) — `Embers::stepFireworks()`。
+- [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/72888e8)、[打ち上げの追加（190cd0d）](https://github.com/lagmajin/PyroLab/commit/190cd0d)、[様式の差別化（b1d1117）](https://github.com/lagmajin/PyroLab/commit/b1d1117)、[閃光と大きさ（38d3fec）](https://github.com/lagmajin/PyroLab/commit/38d3fec)、[型物（4a86643）](https://github.com/lagmajin/PyroLab/commit/4a86643)、[星のばらつき（67e722a）](https://github.com/lagmajin/PyroLab/commit/67e722a)、[斉射（fd35646）](https://github.com/lagmajin/PyroLab/commit/fd35646) — `Embers::stepFireworks()`。
