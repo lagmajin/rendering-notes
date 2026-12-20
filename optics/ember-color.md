@@ -38,6 +38,16 @@ $d$ はスプライト内の正規化距離、$t$ は尾に沿った位置。前
 - `tumble` は粒子ごと・年齢ごとの明滅で、同じ強度の発光が並ばないようにする。
 - 横64、50ステップの fire のプレビューでは、頭が白っぽく、尾が橙から赤へ移った。前の版は全体が同じ橙。
 
+## 尾に沿った冷却
+
+尾の位置 $t$（0が頭、1が尾）で、幅と色を変える。
+
+    span = max(0.3, 1 − 0.45 t)
+    cool = heat × (1 − 0.40 t)
+    color(t) = (1, 0.10 + 0.62 cool, 0.01 + 0.31 cool²)
+
+幅を細め、色を赤へ寄せる。尾は頭より古いので、同じ粒子でも位置によって温度が違う。距離 $d$ は幅 `size × span` で正規化する。横64、50ステップのプレビューでは、前の版より尾の先が細く赤くなった。差は小さく、静止画では頭の白い点が主。
+
 ## 限界
 
 - 映像用の色で、测温や放射輝度の校正はしていない。
@@ -46,4 +56,4 @@ $d$ はスプライト内の正規化距離、$t$ は尾に沿った位置。前
 
 ## 参考資料
 
-- [PyroLab の変更（d27c8e2）](https://github.com/lagmajin/PyroLab/commit/d27c8e2) — `volume/embers.h` の `splatEmbers()`
+- [PyroLab の変更（d27c8e2）](https://github.com/lagmajin/PyroLab/commit/d27c8e2) と [尾の冷却（ee870ec）](https://github.com/lagmajin/PyroLab/commit/ee870ec) — `volume/embers.h` の `splatEmbers()`
