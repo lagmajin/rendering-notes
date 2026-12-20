@@ -47,6 +47,7 @@
 | シェーディング | [亀裂の表示を、木から網へ広げるには？](shading/crack-network.md) |
 | シェーディング | [応力場を板の上に薄く重ねるには？](shading/stress-field-overlay.md) |
 | シェーディング | [イベントから粉塵や火花を出すとき、乱数は何に結びつける？](shading/event-particles.md) |
+| 光輸送 | [明るい方向にレイを増やすとき、なぜ学習値も確率で割るのか？](transport/path-guiding.md) |
 | 光輸送 | [間接光の経路を隣の画素につなぐと、なぜ距離の補正が要るのか？](transport/reconnect-gi.md) |
 | 光輸送 | [間接光を近くの点で共有すると、どこから損になる？](transport/surface-probes.md) |
 | 光輸送 | [ノイズを半分にするには何サンプル必要？](transport/sampling.md) |
