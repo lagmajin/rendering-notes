@@ -11,6 +11,7 @@
 | 光輸送 | [GPU で光源候補や経路キューを共有すると何が減る？](transport/wavefront.md) |
 | 光輸送 | [小さな発光球を直接狙うと、何回の空振りを省けるか？](transport/sphere-light-mis.md) |
 | 光輸送 | [フォトンの射出範囲を絞ると何を節約できるか](transport/photon-footprint.md) |
+| 光輸送 | [多重散乱のオクターブ近似を足すと、見た目はどれだけ変わる？](transport/multiple-scattering.md) |
 | 光輸送 | [海辺の霞を描くとき、何を重ねると二重に数える？](transport/atmosphere.md) |
 | 光学 | [雷光を画像の明部だけ明るくして近似してよいか？](optics/lightning-flash.md) |
 | 音響 | [岩場の波音に残響を足すとき、何を響かせる？](acoustics/rock-return.md)・[岩の形から反射経路を求めるには](acoustics/rock-return.md#岩の形から反射経路を求めるには) |
