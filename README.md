@@ -36,7 +36,7 @@
 | シェーディング | [横から見た水面で、奥行き方向のさざ波だけがちらつくのはなぜ？](shading/water-footprint.md)・[4点から2点へ](shading/water-footprint.md#4点から2点に減らすとき何を揃えるか) |
 | シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
 | シェーディング | [同じ HLSL を D3D12 と Vulkan で動かすとき、何がずれる？](shading/hlsl-cross-api.md) |
-| シェーディング | [CPU を GPU より先に進めるとき、何をフレームごとに分ける？](shading/frame-in-flight.md) |
+| シェーディング | [CPU を GPU より先に進めるとき、何をフレームごとに分ける？](shading/frame-in-flight.md)・[別キューへの読み戻し](shading/frame-in-flight.md#読み戻しを別キューへ移すと何が重なるか) |
 | シェーディング | [解析的な球と床で映り込みを描くとき、反射ベクトルの向きはどっち？](shading/analytic-reflections.md) |
 | シェーディング | [ソフトウェアパストレースで夕景をアップレーティングするとき、何を揃える？](shading/path-traced-cinematic.md) |
 | シェーディング | [シェーダーにシーンを直書きせず、Houdini/Blender クラスの CG を扱うには？](shading/generic-renderer-architecture.md) |
