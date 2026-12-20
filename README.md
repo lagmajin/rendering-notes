@@ -114,6 +114,7 @@
 | 物理計算 | [板の応力波は、どこまで損傷として残す？](physics/fracture-wave.md) |
 | 物理計算 | [破片の体数を減らすと、破砕はどれだけ速くなる？](physics/fragment-lod.md) |
 | 物理計算 | [ジェット火炎がノズルの根元から浮き上がるのはなぜ？](physics/combustion-regimes.md) |
+| 物理計算 | [SPH と PBF を同じ格子で比べると、何がどこまで一致する？](physics/sph-particle-fluid.md) |
 
 ## ArtifactStudio の公開資料から
 
