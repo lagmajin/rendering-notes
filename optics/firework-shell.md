@@ -64,10 +64,11 @@ $$
 | 柳 | 抵抗を小さく（0.995）し重力を強め、尾を長く（1.15）。寿命も長い |
 | 千輪 | 親の星は短命の小玉で、寿命の9割で子の星12個を二次的に開く |
 | 芯入り | 中心に速度の小さい芯の星を置く |
+| 型物（ハート・リング） | 縦の平面に沿った2次元の図形。速度を中心からの距離に比例させ、形の比率を保つ |
 
 粒子 id のビットは、23ビット目が玉、22ビット目が千輪の子、24〜26ビット目が様式番号、下位22ビットが通し番号。子の星は再び開かないよう22ビット目を立てる。
 
 ## 参考資料
 
 - [爆発の衝撃波は、なぜ輪になって見える？](blast-ring.md) — 同じく球面が輪として写る話。
-- [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/72888e8)、[打ち上げの追加（190cd0d）](https://github.com/lagmajin/PyroLab/commit/190cd0d)、[様式の差別化（b1d1117）](https://github.com/lagmajin/PyroLab/commit/b1d1117)、[閃光と大きさ（38d3fec）](https://github.com/lagmajin/PyroLab/commit/38d3fec) — `Embers::stepFireworks()`。
+- [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/72888e8)、[打ち上げの追加（190cd0d）](https://github.com/lagmajin/PyroLab/commit/190cd0d)、[様式の差別化（b1d1117）](https://github.com/lagmajin/PyroLab/commit/b1d1117)、[閃光と大きさ（38d3fec）](https://github.com/lagmajin/PyroLab/commit/38d3fec)、[型物（4a86643）](https://github.com/lagmajin/PyroLab/commit/4a86643) — `Embers::stepFireworks()`。
