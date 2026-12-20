@@ -115,6 +115,7 @@
 | 物理計算 | [破片の体数を減らすと、破砕はどれだけ速くなる？](physics/fragment-lod.md) |
 | 物理計算 | [ジェット火炎がノズルの根元から浮き上がるのはなぜ？](physics/combustion-regimes.md) |
 | パーティクル | [SPH と PBF を同じ格子で比べると、何がどこまで一致する？](particles/sph-particle-fluid.md) |
+| パーティクル | [粒子の回転属性でスプラットを伸ばすと何が変わる？](particles/anisotropic-splats.md) |
 
 ## ArtifactStudio の公開資料から
 
