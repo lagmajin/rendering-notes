@@ -70,4 +70,4 @@ $$
 ## 参考資料
 
 - [爆発の衝撃波は、なぜ輪になって見える？](blast-ring.md) — 同じく球面が輪として写る話。
-- [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/72888e8)、[打ち上げの追加（190cd0d）](https://github.com/lagmajin/PyroLab/commit/190cd0d)、[様式の差別化（b1d1117）](https://github.com/lagmajin/PyroLab/commit/b1d1117) — `Embers::stepFireworks()`。
+- [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/72888e8)、[打ち上げの追加（190cd0d）](https://github.com/lagmajin/PyroLab/commit/190cd0d)、[様式の差別化（b1d1117）](https://github.com/lagmajin/PyroLab/commit/b1d1117)、[閃光と大きさ（38d3fec）](https://github.com/lagmajin/PyroLab/commit/38d3fec) — `Embers::stepFireworks()`。
