@@ -66,9 +66,11 @@ $$
 | 芯入り | 中心に速度の小さい芯の星を置く |
 | 型物（ハート・リング） | 縦の平面に沿った2次元の図形。速度を中心からの距離に比例させ、形の比率を保つ |
 
-粒子 id のビットは、23ビット目が玉、22ビット目が千輪の子、24〜26ビット目が様式番号、下位22ビットが通し番号。子の星は再び開かないよう22ビット目を立てる。
+粒子 id のビットは、23ビット目が玉、22ビット目が千輪の子、24〜26ビット目が様式番号、20〜21ビット目が星ごとのばらつき（4段階）、下位20ビットが通し番号。子の星は再び開かないよう22ビット目を立てる。ばらつきは寿命を $0.80+0.15v$ 倍、描画の大きさを $0.82+0.12v$ 倍にする。
+
+星のスプライトは最小 1 画素の広がりを持つ。1画素未満の点だと、拡大時に点そのものに見えるため。寿命の最後の25%では明滅を強め、はじけるように消える。
 
 ## 参考資料
 
 - [爆発の衝撃波は、なぜ輪になって見える？](blast-ring.md) — 同じく球面が輪として写る話。
-- [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/72888e8)、[打ち上げの追加（190cd0d）](https://github.com/lagmajin/PyroLab/commit/190cd0d)、[様式の差別化（b1d1117）](https://github.com/lagmajin/PyroLab/commit/b1d1117)、[閃光と大きさ（38d3fec）](https://github.com/lagmajin/PyroLab/commit/38d3fec)、[型物（4a86643）](https://github.com/lagmajin/PyroLab/commit/4a86643) — `Embers::stepFireworks()`。
+- [PyroLab の実装と差分](https://github.com/lagmajin/PyroLab/commit/72888e8)、[打ち上げの追加（190cd0d）](https://github.com/lagmajin/PyroLab/commit/190cd0d)、[様式の差別化（b1d1117）](https://github.com/lagmajin/PyroLab/commit/b1d1117)、[閃光と大きさ（38d3fec）](https://github.com/lagmajin/PyroLab/commit/38d3fec)、[型物（4a86643）](https://github.com/lagmajin/PyroLab/commit/4a86643)、[星のばらつき（67e722a）](https://github.com/lagmajin/PyroLab/commit/67e722a) — `Embers::stepFireworks()`。
