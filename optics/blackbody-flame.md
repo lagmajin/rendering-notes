@@ -50,5 +50,5 @@ PyroLab の描画は、セルの熱 $h$ を
 
 ## 参考資料
 
-- [PyroLab の変更（36d032a）](https://github.com/lagmajin/PyroLab/commit/36d032a)、[Planck 軌跡への修正（f0b6d0a）](https://github.com/lagmajin/PyroLab/commit/f0b6d0a) — `volume/render.h` の `blackbody()`、`tools/volume.html`
+- [PyroLab の変更（36d032a）](https://github.com/lagmajin/PyroLab/commit/36d032a)、[Planck 軌跡への修正（6ac44d1）](https://github.com/lagmajin/PyroLab/commit/6ac44d1) — `volume/render.h` の `blackbody()`、`tools/volume.html`
 - Wyman, Sloan, Shirley, "Simple Analytic Approximations to the CIE XYZ Color Matching Functions", JCGT 2(2), 2013.
