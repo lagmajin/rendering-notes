@@ -136,6 +136,7 @@
 | 画像処理 | [HDR の時間平均で、静かな絵と残像をどう見分ける？](image-processing/temporal-hdr.md) |
 | 画像処理 | [新しい描画オプションを全シーンで組み合わせても壊れない？](image-processing/scene-sweep.md) |
 | 画像処理 | [PNG を無圧縮で書くと何を損する？](image-processing/png-deflate.md) |
+| 画像処理 | [8 ビットと 16 ビットの PPM で、どこまで差が残る？](image-processing/hdr-ppm-precision.md) |
 | 画像処理 | [デバッグパスを分けて出すとき、何を同じにする？](image-processing/debug-passes.md) |
 | 画像処理 | [指数トーンマップとフィルミック、どちらが映像向き？](image-processing/tone-curve.md) |
 | 画像処理 | [8ビットに丸めるとき、段差はどう散らす？](image-processing/dither.md) |
