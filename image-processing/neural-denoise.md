@@ -70,3 +70,52 @@ spp method   PSNR(dB) SSIM    render(s) filter(ms) total(s)
 OptiX の内部モデル構造は確認できておらず、CNN であることは検証していない。1つの単純な静止シーン・3 seed・小解像度であり、一般的な性能順位は言えない。参照にもノイズが残る。細い形状、火花、コースティクス、動き、HDR と異なる材質での破綻は未測定。従来フィルタの最適化や CPU/GPU 転送を含む実用パイプライン、純粋な GPU 時間、デノイザ単独の時間を今後測る。
 
 参考: [Blender 4.5 LTS](https://www.blender.org/releases/4-5/)、[Cycles denoising](https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/sampling.html#denoising)。
+
+
+## CNN デノイズは細線と時間変化を保てるか
+
+### 問い
+細い形状、屈折体、照明が動く連続フレームで、CNN と従来フィルタの誤差と転送を含む時間はどう違うか。
+
+### 前提
+Blender 4.5.15 Cycles + OptiX、RTX 4070 Ti、384×256、32 spp、8バウンス上限。25本の細い円柱と8個の球、4個のガラス球と8個の箱の2シーン。面光源をフレームごとに0.16移動した6フレームずつ。各フレームの独立seedの2048 spp無処理画像を参照とするが、参照にもノイズが残る。ガラスでは屈折・反射コースティクスを有効にする。
+
+CNN は Blender 同梱 Intel Open Image Denoise の RT HDR モデル、CUDA デバイス、RGB のみ（法線・アルベドなし）。公式文書はこのフィルタが CNN と明記する。従来法は GPU ガウシアン σ=0.7、前処理なしは raw。係数は固定で最適化していない。
+
+PSNR は線形 RGB・ピーク1・クリップなし、SSIM はクリップ後 1/2.2 乗の RGB。時間方向 RMSE は隣接フレームの (出力差−参照差) の RMS で、実際の照明変化を差し引く。ただし残留ノイズ、変化のぼけ、参照の誤差を含み、ちらつきだけの分離値ではない。
+
+### 証明
+時間方向差分誤差は (出力_t−参照_t)−(出力_{t−1}−参照_{t−1}) と等しい。従って出力と参照が両フレームで一致すればゼロ。一方、時間的に一定な誤差は消えるので、空間誤差の評価も要る。
+
+### 数値検証
+Blender と Python を使用。NumPy、OpenCV、scikit-image、CUDA 対応 CuPy が必要。画像指標は6フレーム平均、時間差分は5組の平均、時間は6フレームの中央値。seedは入力 100+frame、参照 10000+frame。
+
+```text
+scene method PSNR SSIM temporal_RMSE render_ms post_ms total_ms
+wires  raw       32.904 0.96889 0.032022 245.452 0.000 245.452
+wires  gaussian  29.781 0.95695 0.013877 245.452 0.902 246.354
+wires  oidn      37.168 0.99578 0.018330 245.452 1.212 246.664
+glass  raw       17.856 0.97159 0.186035 225.068 0.000 225.068
+glass  gaussian  22.538 0.98961 0.078149 225.068 1.095 226.163
+glass  oidn      22.466 0.99586 0.103631 225.068 1.263 226.331
+ROI wires pixels 9831 fraction 0.100006103515625
+ROI wires raw RMSE 0.048252
+ROI wires gaussian RMSE 0.095276
+ROI wires oidn RMSE 0.035579
+ROI glass pixels 21710 fraction 0.22084554036458334
+ROI glass raw RMSE 0.289706
+ROI glass gaussian RMSE 0.151362
+ROI glass oidn RMSE 0.131771
+```
+
+wires の ROI は参照の輝度勾配上位10%、細線以外の輪郭も入る。glass ROI は frame 0 のコースティクス有効・無効の両2048 spp参照の RGB 最大絶対差 >0.01。これはノイズとサンプリング差も含み、コースティクスを厳密に分離したマスクではない。コースティクスの画質の確定評価には、収束した独立参照と寄与分離が必要。
+
+### 省略の効果
+wires の CNN は raw より PSNR が 4.264 dB 高く、輪郭 ROI の RMSE は 0.048252→0.035579 (約26.3%減)。Gaussian は ROI 誤差を約97%増やし、時間差分誤差は下げても線をぼかす。glass では CNN は Gaussian より SSIM が高いが、線形 PSNR と時間差分 RMSE は低い。32 spp のみの比較で、等画質のサンプル削減量は測っていない。
+
+post 時間はウォームアップ後のホスト経過時間で、ホストから GPU への入力転送、フィルタ、GPU からホストへの出力転送を含む。OIDN は device バッファに同期 write/execute/read、Gaussian は CuPy 転送とフィルタと読み戻し。render は Blender の render 呼び出しの経過時間で GPU と CPU の準備・同期を含む。total は別々に計測した中央値の和であり、レンダリング出力の保存・読み込みや両プロセスの接続を含む一体パイプラインの実測でも、GPU 純処理時間でもない。初期化、EXR I/O、モデルの初回ロードは含まない。
+
+### 限界・次の問い
+6フレームは短く、2シーンはいずれも手続き的な単純シーンで、複雑な実制作シーンや十分な長さの動画での評価には至っていない。異なる spp、複数seed、エッジの残存率、動き補償後のちらつき、収束したコースティクス参照、統合パイプラインの転送を含む実測が必要。時系列誤差の小ささは細部保持を保証しない。
+
+参考: [Open Image Denoise 公式文書](https://www.openimagedenoise.org/documentation.html)、[Cycles デノイズ](https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/sampling.html#denoising)。
