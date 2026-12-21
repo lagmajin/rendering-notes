@@ -6,6 +6,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 画像処理 | [ガウスぼかしを横と縦に分けると何が減るか](image-processing/separable-gaussian.md) |
 | 光輸送 | [層の多重散乱を反射・透過の合成に移す](transport/layer-doubling.md) |
 | 光輸送 | [ボリューム散乱の角度積分は掛け算になるか](transport/hg-spherical-harmonics.md) |
 | 光輸送 | [媒質の透過率は平均密度から不偏に求まるか](transport/transmittance-jackknife.md) |
