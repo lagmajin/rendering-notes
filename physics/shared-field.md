@@ -194,3 +194,5 @@ fire の本番プリセット(横160、360ステップ、2サイクル、--swirl
 ## preset.py の全プリセット一括
 
 tools/preset.py のプレビュー設定で16本すべてを実行した(fire, burst, tornado, steam, fog, fireworks, cloud, mushroom, spread, volcano, jet, launch, lifted, whirl, pool, microgravity)。全16本が終了コード0で view.html を生成し、metrics.csv の非有限値は合計0だった。ピーク速度は 0.93(花火)から 6.35(火の池)の範囲。数は相対単位。
+
+tools/movie.py で build/sweep-fire/preview の128枚から movie-sweep.mp4(182 KB)を作り、tools/review.py で review-sweep.html(249 KB、30 fps)を生成した。どちらも成功した。
