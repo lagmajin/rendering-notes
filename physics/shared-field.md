@@ -196,3 +196,5 @@ fire の本番プリセット(横160、360ステップ、2サイクル、--swirl
 tools/preset.py のプレビュー設定で16本すべてを実行した(fire, burst, tornado, steam, fog, fireworks, cloud, mushroom, spread, volcano, jet, launch, lifted, whirl, pool, microgravity)。全16本が終了コード0で view.html を生成し、metrics.csv の非有限値は合計0だった。ピーク速度は 0.93(花火)から 6.35(火の池)の範囲。数は相対単位。
 
 tools/movie.py で build/sweep-fire/preview の128枚から movie-sweep.mp4(182 KB)を作り、tools/review.py で review-sweep.html(249 KB、30 fps)を生成した。どちらも成功した。
+
+tools/compare_fields.py を、機能的に同じ2つのビルド(保存済みバイナリと現行)で実行し、静的19ファイルと5条件×27ファイルの計154ファイルが全て一致した。tools/benchmark.py は既定モードだと「新ビルドで旧版の見た目を再現できるか」を比べる設計で、同一ビルドの組では不一致と正しく報告される。--same-output では両者の SHA-256 が一致(763267…2394)し、計測も完走した。
