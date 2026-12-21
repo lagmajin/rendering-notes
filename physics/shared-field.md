@@ -155,3 +155,7 @@ PyroLab の tools/test_outputs.py を build/pyro3d.exe に対して実行し、�
 ## プローブと USD の検証
 
 PyroLab の tools/test_probes.py は build/pyro3d.exe に対して合格した。tools/test_usd.py は引数を取らず、usd-core 26.11 を入れた一時 venv で実行して3テスト合格。USD の入出力は Python パッケージの有無に依存する。
+
+## シーンプリセットの一括検証
+
+README に載っている引数で mushroom(`--haze .5`)、volcano(`--wind .25 --debris 14`)、spread(`--wind .3`)、fireworks、jet、launch を横64・160ステップで実行した。全6シーンで metrics.csv に非有限値は無く、ピーク速度は 0.94〜5.65。mushroom の最終重心は 49.73 層で README の 49.7 と一致し、spread の火面半径と launch の場は別の検証と整合した。`run3d.bat` は mushroom などを preset.py ではなく pyro3d に直接渡すため、`--wind` などのソルバー引数がそのまま使える。
