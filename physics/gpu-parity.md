@@ -46,3 +46,7 @@ PyroLab の tools/test_tornado_gpu.py を Playwright + Chromium(SwiftShader)で�
 - first-sweep の一致を 1、2、32、8 回の反復で確認。
 - 微風と大災害のプリセットで最大絶対誤差は 6.69e-5 と 4.28e-4。README の記録(0.000067、0.000428)と一致する。
 - 日本語 Windows の cp932 コンソールでは、GL レンダラ名に含まれる中黒を出力できず UnicodeEncodeError で落ちた。sys.stdout.reconfigure(encoding='utf-8', errors='replace') で修正した。
+
+## Vulkan の無い環境での確認
+
+この環境には Vulkan SDK も DXC も無いため、tools/test_gpu_step.py は「SKIP: this build or machine has no Vulkan path」と表示して終わる。代わりに CTest の effects を実行し、圧力計画(横16〜192、1・2・8サイクル)とマルチグリッドの残留発散の検査が合格することを確認した。Vulkan SDK のある環境での手順(-DPYRO_VULKAN=ON で構成、test_gpu_step.py か gpu_step を実行)は PyroLab の README に追記した。
