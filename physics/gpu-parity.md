@@ -38,3 +38,11 @@ $10^{-5}$ の厳密な比較は、粒子や閾値を含む場では原理的に�
 ---
 
 参考　[ArtifactPhenomena](https://github.com/lagmajin/ArtifactPhenomena)（比較手順と数値の出所）
+
+## 竜巻ライブ版は CPU と一致するか?
+
+PyroLab の tools/test_tornado_gpu.py を Playwright + Chromium(SwiftShader)で実行した。
+
+- first-sweep の一致を 1、2、32、8 回の反復で確認。
+- 微風と大災害のプリセットで最大絶対誤差は 6.69e-5 と 4.28e-4。README の記録(0.000067、0.000428)と一致する。
+- 日本語 Windows の cp932 コンソールでは、GL レンダラ名に含まれる中黒を出力できず UnicodeEncodeError で落ちた。sys.stdout.reconfigure(encoding='utf-8', errors='replace') で修正した。
