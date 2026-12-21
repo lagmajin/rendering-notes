@@ -118,6 +118,8 @@
 | 物理計算 | [板の応力波は、どこまで損傷として残す？](physics/fracture-wave.md) |
 | 物理計算 | [破片の体数を減らすと、破砕はどれだけ速くなる？](physics/fragment-lod.md) |
 | 物理計算 | [ジェット火炎がノズルの根元から浮き上がるのはなぜ？](physics/combustion-regimes.md) |
+| 物理計算 | [風のある延焼は、予熱をどちらへ運ぶ?](physics/wildfire-spread.md) |
+| 物理計算 | [雲底はどこで決まる?](physics/cloud-condensation-level.md) |
 | パーティクル | [SPH と PBF を同じ格子で比べると、何がどこまで一致する？](particles/sph-particle-fluid.md) |
 | パーティクル | [粒子の回転属性でスプラットを伸ばすと何が変わる？](particles/anisotropic-splats.md) |
 | パーティクル | [時間方向のサンプル再利用で、窓平均とリザーバはどう違う？](particles/temporal-reservoirs.md) |
