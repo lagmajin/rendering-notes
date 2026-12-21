@@ -6,6 +6,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 物理計算 | [小さな値の累積を補償すると何が変わるか](physics/summation-precision.md) |
 | 光輸送 | [三線形セルの光学深さを2点で求めるには](transport/trilinear-optical-depth.md) |
 | 物理計算 | [小さな低ランク更新で線形系を解き直すには](physics/woodbury-update.md) |
 | 光輸送 | [中点則の外挿で積分の主誤差を消すには](transport/quadrature-extrapolation.md) |
