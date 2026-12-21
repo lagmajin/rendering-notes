@@ -42,3 +42,7 @@ severe・evolve・satellites 3・debris 16、横128・252ステップ・21フレ
 ## 嵐の比較ツールを通しで動かす
 
 tools/storm_controls.py を空の出力先で実行した(プレビュー設定)。controls.html(5.4 MB)と5段階の breeze/rope/classic/severe/disaster.mp4、統合の levels.mp4 が生成され、すべて成功した。FFmpeg は PATH にあった。
+
+## 観測点から負荷と USD まで
+
+tools/impact.py と tools/probes_usd.py を通した。竜巻・横32・40ステップ・観測点 edge,.12,.3,0 で samples.csv を作り、impact.py が impact.csv(40行・40列、非有限値0)を、probes_usd.py が probes.usda を生成した。最大は 37.57 m/s、86.45 N(34ステップ)、応答 1124.7 mm(27ステップ)。impact.py の --out はディレクトリで、ファイル名を渡すと同名のディレクトリができるので注意する。
