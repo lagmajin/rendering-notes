@@ -6,6 +6,8 @@
 
 | 分野 | ノート |
 |---|---|
+| 光輸送 | [三線形セルの光学深さを2点で求めるには](transport/trilinear-optical-depth.md) |
+| 物理計算 | [小さな低ランク更新で線形系を解き直すには](physics/woodbury-update.md) |
 | 光輸送 | [中点則の外挿で積分の主誤差を消すには](transport/quadrature-extrapolation.md) |
 | 画像処理 | [透明レイヤーは先にまとめてよいか](image-processing/alpha-associativity.md) |
 | 画像処理 | [ガウスぼかしを横と縦に分けると何が減るか](image-processing/separable-gaussian.md) |
