@@ -43,3 +43,7 @@
 [PyroLab の実装と比較手順](https://github.com/lagmajin/PyroLab/blob/b56f95f0103bd8509c0f450aa5fb3dd74b1bd550/docs/compute.md)
 
 [PyroLab の竜巻の移流と HLSL Compute](https://github.com/lagmajin/PyroLab/blob/d3a3dee39383aa0507a6c076244f02ae8eb829bd/docs/tornado-compute.md)
+
+## 描画占有の比較を再現
+
+tools/compare_tornado_gpu.py --size 48 を SwiftShader の Chromium で実行した。5段階×2画角の10条件で、画素の差分は0(スクリプト内の assert で確認)。密度サンプル数の削減は 45.9〜81.2% で、docs の記録と一致する。読み戻し込みの時間の中央値は 112.95 ms から 57.35 ms(この環境。docs は 319.0 から 172.8 ms)。日本語 Windows の cp932 コンソールでは GL 名の中黒で落ちたので、stdout を UTF-8 に直した。
