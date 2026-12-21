@@ -30,3 +30,7 @@ PyroLab の竜巻を幅 10 m、毎秒 30 ステップと仮定して換算した
 ---
 
 参考　[ばねの時間積分](integration.md) · [PyroLab の換算条件と再現手順](https://github.com/lagmajin/PyroLab/blob/d152f188cb3766d98d080fc89cabf62d4bf1da0e/docs/probes.md)
+
+## 竜巻プレビューの数値は再現するか
+
+PyroLab の tornado、severe、横48・240ステップ・20フレームで storm_stats を実行した。画面全体 60.0%、中央帯 47.8%、地表付近 72.4%、最終コマ 9.34%。docs/tornado.md の横96での記録(58.5%、47.0%、73.7%、9.08%)と1.5ポイント以内で一致する。最初の36コマの地表付近と左右端は0%で、記録された不変条件も保たれた。解像度が違っても傾向は再現し、修正すべき不一致は無かった。
