@@ -200,3 +200,5 @@ tools/movie.py で build/sweep-fire/preview の128枚から movie-sweep.mp4(182 
 tools/compare_fields.py を、機能的に同じ2つのビルド(保存済みバイナリと現行)で実行し、静的19ファイルと5条件×27ファイルの計154ファイルが全て一致した。tools/benchmark.py は既定モードだと「新ビルドで旧版の見た目を再現できるか」を比べる設計で、同一ビルドの組では不一致と正しく報告される。--same-output では両者の SHA-256 が一致(763267…2394)し、計測も完走した。
 
 CLI の出力経路を横16で確認した。--turn 90 は front00002/00004 と side、--views 3 は orbit000〜002、--supersample 2 は出力が 48×96 のまま(寸法不変)、--pipe 1 は front を残さず標準出力に PPM 連番(受け側のファイルは P6 48 96 255)、--rgba 1 は P7 WIDTH 48 HEIGHT 96 DEPTH 4 の PAM を出した。metrics.csv の非有限値は全経路で0。
+
+tools/compare_tornado.py を、機能的に同じ2つのビルドで実行した(--runs 1 --threads 4)。各102ファイルを出力し、20.854秒と21.281秒(差は同一コード同士の揺らぎ)。スカラー限定の予測子パスは、パス2が予測速度 a.v を無条件に使う(運動量減衰、風、浮力)ため成立しない。速度の別経路を持たせると節約が相殺される。
