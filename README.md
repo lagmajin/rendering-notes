@@ -6,6 +6,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 光輸送 | [媒質の透過率は平均密度から不偏に求まるか](transport/transmittance-jackknife.md) |
 | 画像処理 | [実画像の空間デノイズで学習はガウシアンに勝つか](image-processing/neural-denoise.md) |
 | 画像処理 | [フィルタ後のノイズ量を少ない作用回数で調べるには](image-processing/filter-trace.md) |
 | 画像処理 | [矩形の画素和を 4 点で求めるには](image-processing/integral-image.md) |
