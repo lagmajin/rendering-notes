@@ -567,3 +567,7 @@ float32 pairwiseとfour-indexの差はp95約0.046pxだが、同じFP32温度samp
 FP16温度保存誤差とpairwise演算を組み合わせた追加比較では、80Kで正規化したdelta-temperature binary16をKelvinへ戻し、same 31-frame plumeをFP32＋pairwise基準と比べた。delta FP16＋pairwiseは変位p95/p99/max=0.00491/0.00819/0.01459px、時間増分残差p99=0.01175px。delta FP16でもfour-indexを使うと変位p95=0.04621px、時間残差p99=0.07106pxに悪化。絶対Kelvin FP16＋pairwiseは0.09442px / 0.13958px。画像MAE p95はdelta FP16＋pairwise 0.000218/255、absolute FP16＋pairwise 0.00481/255。
 
 これはpairwise式がstorage quantizationを消すという意味ではない。FP16入力由来の誤差は残るが、`n≈1`同士を引くfour-index演算の追加丸めを避ける。16-bit温度fieldでは正規化delta-temperatureを保存し、sample後にambient Kelvinを足してpairwise差を計算する構成がこの合成条件で最も安定。CPU float32＋binary16 round-tripで、GPU texture filter/timestamp、時間変化する乱流、主観評価は未検証。[結果と画像・script](https://github.com/lagmajin/heat-haze-2d/blob/main/assets/thermal-fp16-pairwise-interaction-study.json)。
+
+## ビューア側の検証
+
+PyroLab の tools/test_view.py が合格した。揺らぎ・露出・周辺減光・グレアのスライダーが決定的で元に戻ること、熱のない場では揺らぎが画像を変えないこと、埋め込んだ障害物が中央に描かれることを確認する(出力は「PASS viewer lens and obstacle passes are deterministic」)。Playwright と Chromium が必要で、今回は一時 venv で実行した。
