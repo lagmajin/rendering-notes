@@ -157,5 +157,8 @@ PyroLab の tools/test_outputs.py を build/pyro3d.exe に対して実行し、�
 PyroLab の tools/test_probes.py は build/pyro3d.exe に対して合格した。tools/test_usd.py は引数を取らず、usd-core 26.11 を入れた一時 venv で実行して3テスト合格。USD の入出力は Python パッケージの有無に依存する。
 
 ## シーンプリセットの一括検証
-
 README に載っている引数で mushroom(`--haze .5`)、volcano(`--wind .25 --debris 14`)、spread(`--wind .3`)、fireworks、jet、launch を横64・160ステップで実行した。全6シーンで metrics.csv に非有限値は無く、ピーク速度は 0.94〜5.65。mushroom の最終重心は 49.73 層で README の 49.7 と一致し、spread の火面半径と launch の場は別の検証と整合した。`run3d.bat` は mushroom などを preset.py ではなく pyro3d に直接渡すため、`--wind` などのソルバー引数がそのまま使える。
+
+## launch の本番設定
+
+README の launch コマンド(横128、120ステップ、2サイクル、`--swirl .43 --disturbance 1.2 --buoyancy .09 --cooling .06 --smoke 1 --soot .22`)を実行した。metrics.csv の非有限値は0、ピーク速度は4.89。90ステップ目の下部64層で、煙密度の累積5〜95%の横幅は79セルで、README の記録79と一致した。120ステップ目の煙の合計は660,939、水蒸気は19,324。
