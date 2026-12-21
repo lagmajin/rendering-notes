@@ -190,3 +190,7 @@ README の launch コマンド(横128、120ステップ、2サイクル、`--swi
 spread は360ステップで煙がほぼ尽きており(燃料が燃え切る)、横64の400ステップの観察と整合する。数値は相対単位で、実際の火災や火山との一致を示すものではない。
 
 fire の本番プリセット(横160、360ステップ、2サイクル、--swirl .26 --dispersion .72 --embers 4.5 --core-dim .24 --scatter 1 --rim 1)も実行した。非有限値は0、ピーク速度は7.53。180ステップ目の煙は181,983、重心は126.3層(全320層)、最大密度は1.10。
+
+## preset.py の全プリセット一括
+
+tools/preset.py のプレビュー設定で16本すべてを実行した(fire, burst, tornado, steam, fog, fireworks, cloud, mushroom, spread, volcano, jet, launch, lifted, whirl, pool, microgravity)。全16本が終了コード0で view.html を生成し、metrics.csv の非有限値は合計0だった。ピーク速度は 0.93(花火)から 6.35(火の池)の範囲。数は相対単位。
