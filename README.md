@@ -6,6 +6,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 画像処理 | [矩形の画素和を 4 点で求めるには](image-processing/integral-image.md) |
 | 光輸送 | [三角形と環境マップを同じ立体角密度で比べるには？](transport/light-measures.md) |
 | 光輸送 | [多数の点光源から一本だけ影を調べてよい理由は？](transport/reservoir-di.md) |
 | 光輸送 | [GPU で光源候補や経路キューを共有すると何が減る？](transport/wavefront.md) |
