@@ -38,3 +38,7 @@ PyroLab の tornado、severe、横48・240ステップ・20フレームで storm
 ## 本番プリセット(横128)での竜巻
 
 severe・evolve・satellites 3・debris 16、横128・252ステップ・21フレームで実行した。非有限値は0、ピーク速度は5.19。storm_stats は画面全体57.8%、中央帯47.6%、地表付近72.1%、最終コマ8.58%で、最初の36コマの地表と左右端は0%。docs の横96の記録(58.5/47.0/73.7/9.08)と1ポイント前後で一致し、横48の計測とも整合する。3つの解像度で同じ傾向が再現した。
+
+## 嵐の比較ツールを通しで動かす
+
+tools/storm_controls.py を空の出力先で実行した(プレビュー設定)。controls.html(5.4 MB)と5段階の breeze/rope/classic/severe/disaster.mp4、統合の levels.mp4 が生成され、すべて成功した。FFmpeg は PATH にあった。
