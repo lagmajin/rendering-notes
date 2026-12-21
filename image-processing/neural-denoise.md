@@ -67,6 +67,6 @@ spp method   PSNR(dB) SSIM    render(s) filter(ms) total(s)
 32 spp OptiX は 128 spp raw に比べ、サンプル数が 128→32 (75%減)、PSNR は 40.600→42.622 dB、SSIM は 0.9914→0.9971、処理時間は 0.2203→0.1810 秒 (約17.8%減)。この条件で指標が両方高い比較であり、等画質の厳密な測定ではない。光線数と時間削減率は一致しない。128 spp では Gaussian の PSNR が raw より低く、平滑化による誤差が残る。補助パスの生成やモデル実行は追加負担。
 
 ### 限界・次の問い
-1つの単純な静止シーン・3 seed・小解像度であり、一般的な性能順位は言えない。参照にもノイズが残る。細い形状、火花、コースティクス、動き、HDR と異なる材質での破綻は未測定。従来フィルタの最適化や CPU/GPU 転送を含む実用パイプライン、純粋な GPU 時間、デノイザ単独の時間を今後測る。
+OptiX の内部モデル構造は確認できておらず、CNN であることは検証していない。1つの単純な静止シーン・3 seed・小解像度であり、一般的な性能順位は言えない。参照にもノイズが残る。細い形状、火花、コースティクス、動き、HDR と異なる材質での破綻は未測定。従来フィルタの最適化や CPU/GPU 転送を含む実用パイプライン、純粋な GPU 時間、デノイザ単独の時間を今後測る。
 
 参考: [Blender 4.5 LTS](https://www.blender.org/releases/4-5/)、[Cycles denoising](https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/sampling.html#denoising)。
