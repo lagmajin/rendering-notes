@@ -22,6 +22,7 @@
 | 光輸送 | [三角形と環境マップを同じ立体角密度で比べるには？](transport/light-measures.md) |
 | 光輸送 | [多数の点光源から一本だけ影を調べてよい理由は？](transport/reservoir-di.md) |
 | 光輸送 | [GPU で光源候補や経路キューを共有すると何が減る？](transport/wavefront.md) |
+| 光輸送 | [同じ陰影のレイを並べ替えれば、描画は必ず速くなるか？](transport/shader-reordering.md) |
 | 光輸送 | [小さな発光球を直接狙うと、何回の空振りを省けるか？](transport/sphere-light-mis.md) |
 | 光輸送 | [フォトンの射出範囲を絞ると何を節約できるか](transport/photon-footprint.md) |
 | 光輸送 | [多重散乱のオクターブ近似を足すと、見た目はどれだけ変わる？](transport/multiple-scattering.md) |
