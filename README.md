@@ -8,6 +8,8 @@
 
 | 分野 | ノート |
 |---|---|
+| 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md) |
+| 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md) |
 | 光輸送 | [影を調べる前に、直接光の寄与をどこまで抑えられる？](transport/shadow-contribution-bound.md) |
 | 光輸送 | [BVH の箱を量子化するとき、交差を取りこぼさないには？](transport/quantized-bvh.md) |
 | 光輸送 | [クラスタ化した加速構造は何回使うと得か](transport/clustered-as-cost.md) |
