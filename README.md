@@ -27,7 +27,7 @@
 | 画像処理 | [透明レイヤーは先にまとめてよいか](image-processing/alpha-associativity.md) |
 | 画像処理 | [ガウスぼかしを横と縦に分けると何が減るか](image-processing/separable-gaussian.md) |
 | 光輸送 | [層の多重散乱を反射・透過の合成に移す](transport/layer-doubling.md) |
-| 光輸送 | [鏡を動かしていないのに映り込みが滑るのはなぜか](transport/mirror-reprojection.md) |
+| 光輸送 | [鏡を動かしていないのに映り込みが滑るのはなぜか](transport/mirror-reprojection.md)・[履歴重みの集計容量](transport/mirror-reprojection.md#履歴の重みを選ぶのに何色分の記憶が要るか) |
 | 光輸送 | [ボリューム散乱の角度積分は掛け算になるか](transport/hg-spherical-harmonics.md) |
 | 光輸送 | [媒質の透過率は平均密度から不偏に求まるか](transport/transmittance-jackknife.md) |
 | 画像処理 | [実画像の空間デノイズで学習はガウシアンに勝つか](image-processing/neural-denoise.md) |
