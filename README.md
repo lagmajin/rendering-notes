@@ -36,7 +36,7 @@
 | 光輸送 | [三角形と環境マップを同じ立体角密度で比べるには？](transport/light-measures.md) |
 | 光輸送 | [光源の選択を精密にすると、同じ時間で画像の誤差は減る？](transport/light-selection-cost.md) |
 | 光輸送 | [多数の点光源から一本だけ影を調べてよい理由は？](transport/reservoir-di.md) |
-| 光輸送 | [GPU で光源候補や経路キューを共有すると何が減る？](transport/wavefront.md)・[画素内の標本を分担する](transport/wavefront.md#同じ画素の標本を複数スレッドに分けると何が減るか) |
+| 光輸送 | [GPU で光源候補や経路キューを共有すると何が減る？](transport/wavefront.md)・[画素内の標本を分担する](transport/wavefront.md#同じ画素の標本を複数スレッドに分けると何が減るか)・[影レイの空き枠](transport/wavefront.md#影レイを画素ごとにまとめると何枠余るか) |
 | 光輸送 | [同じ陰影のレイを並べ替えれば、描画は必ず速くなるか？](transport/shader-reordering.md) |
 | 光輸送 | [小さな発光球を直接狙うと、何回の空振りを省けるか？](transport/sphere-light-mis.md) |
 | 光輸送 | [フォトンの射出範囲を絞ると何を節約できるか](transport/photon-footprint.md) |
