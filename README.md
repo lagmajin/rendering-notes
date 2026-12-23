@@ -10,6 +10,7 @@
 |---|---|
 | 光輸送 | [影を調べる前に、直接光の寄与をどこまで抑えられる？](transport/shadow-contribution-bound.md) |
 | 光輸送 | [BVH の箱を量子化するとき、交差を取りこぼさないには？](transport/quantized-bvh.md) |
+| 光輸送 | [ガウス積分に可視性の段差があるとき、境界で分けられるか](transport/gaussian-visibility-quadrature.md) |
 | 物理計算 | [Ozaki II の整数積は何個の法で復元できるか](physics/ozaki-reconstruction.md) |
 | 物理計算 | [低精度の解を高精度残差で改良できるか](physics/mixed-precision-refinement.md) |
 | 物理計算 | [小さな値の累積を補償すると何が変わるか](physics/summation-precision.md) |
