@@ -4,10 +4,11 @@
 
 ## 疑問から探す
 
-| 物理計算 | [Ozaki II の整数積は何個の法で復元できるか](physics/ozaki-reconstruction.md) |
+
 
 | 分野 | ノート |
 |---|---|
+| 物理計算 | [Ozaki II の整数積は何個の法で復元できるか](physics/ozaki-reconstruction.md) |
 | 物理計算 | [低精度の解を高精度残差で改良できるか](physics/mixed-precision-refinement.md) |
 | 物理計算 | [小さな値の累積を補償すると何が変わるか](physics/summation-precision.md) |
 | 光輸送 | [三線形セルの光学深さを2点で求めるには](transport/trilinear-optical-depth.md) |
@@ -153,6 +154,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 物理計算 | [Ozaki II の整数積は何個の法で復元できるか](physics/ozaki-reconstruction.md) |
 | 光学 | [ピントの前後で、なぜボケを分ける？](optics/coc.md) |
 | シェーディング | [塗装の上に透明な膜を足すと、下地はどう見える？](shading/coat.md) |
 | 色と露出 | [白の基準を 4 にすると、明るさ 8 はどうなる？](color/reinhard.md) |
@@ -178,7 +180,8 @@
 ## 計算の節約量から探す
 
 | 題材 | 何がどれだけ減る？ | 根拠 |
-|---|---|---|
+|---|---|
+| 物理計算 | [Ozaki II の整数積は何個の法で復元できるか](physics/ozaki-reconstruction.md) |---|
 | [粒子の座標の量子化](physics/particle-storage.md) | 100 万点の座標は 12 MB から 6 MB に半減。識別子と整列を含む例では 25% 減 | 記録形式と丸め誤差の試算 |
 | [投影画像への直接描画](physics/shared-field.md#投影画像が必要な場合もコピーを減らせる) | 画像用の容量を 64 MiB から 32 MiB に削減。コピーの読み書きも計 64 MiB 減 | 仮の画像寸法と形式による試算 |
 | [観測する面だけ送る](physics/shared-field.md#観測する面だけ送ると何が減る) | 1 枚あたり 17 MiB から 1 MiB に減少（約 94.1% 減） | 仮の画像寸法と画素形式による試算 |
