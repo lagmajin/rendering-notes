@@ -8,6 +8,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 光輸送 | [多重散乱のトレース推定で既知のバウンスを省けるか](transport/trace-control-variate.md) |
 | 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md) |
 | 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md) |
 | 画像処理 | [GPU ベンチマークの誤差表示をどう確かめる？](image-processing/gpu-metric-reporting.md) |
