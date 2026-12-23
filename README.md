@@ -11,7 +11,7 @@
 | 光輸送 | [多重散乱のトレース推定で既知のバウンスを省けるか](transport/trace-control-variate.md) |
 | 光輸送 | [可視性マスクの余裕は何フレーム使えるか](transport/temporal-visibility-margin.md) |
 | 光輸送 | [零初期化した誘導場はいつ全方向を選べるか](transport/jacobi-guide-support.md) |
-| 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md)・[終端と空領域でのレイ省略](transport/shadow-roulette.md#最後の反射レイは光源の抽選で代用できるか) |
+| 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md)・[光源と影レイの終点誤差](transport/shadow-roulette.md#影レイの終点を少し縮めても光源に当たるのはなぜか)・[終端と空領域でのレイ省略](transport/shadow-roulette.md#最後の反射レイは光源の抽選で代用できるか) |
 | 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md) |
 | 画像処理 | [GPU ベンチマークの誤差表示をどう確かめる？](image-processing/gpu-metric-reporting.md) |
 | 光輸送 | [影を調べる前に、直接光の寄与をどこまで抑えられる？](transport/shadow-contribution-bound.md) |
