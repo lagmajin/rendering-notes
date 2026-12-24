@@ -70,6 +70,19 @@ v は影判定前には未知の場合がある。上界 B だけを使うか、
 
 高さの違う発光面があれば手前の発光面が奥の光源を遮り得る。カメラや反射のレイにもこの除外は適用できない。検証には同じ線分を再生し、遮蔽が変わったレイの最初の交点が発光面か、他の遮蔽物かを分けて記録するとよい。
 
+## DXRの同一時間pilotとholdout
+
+RTX 4070 Ti、DXR 1.1 inline、Cornell 64²・depth 8・τ=.1で、ゼロ寄与省略基準と確率発射を同じ64 sppに揃えた。pilot 5 seedで、32/40/48/56/64/72/80 sppから基準64 sppのdispatch時間中央値に最も近いroulette sppを選ぶと64 sppだった。holdout 12 seedsは各方式11 resident GPU dispatchを計測し、実行順をseedごとに入れ替えた。
+
+|条件|dispatch時間中央値|cross-reference MSE平均|影レイ中央値|
+|---|---:|---:|---:|
+|ゼロ省略 64 spp|2.1612 ms|0.00478649|768,038|
+|確率発射 τ=.1, 64 spp|2.0982 ms|0.00480448|445,523|
+
+同seedの時間比（roulette/zero）中央値は0.9717、seed bootstrap 95%区間は[0.9674,0.9750]。影rayは42.0%減ったが、時間短縮は2.8%。MSE差（roulette−zero）は+0.0000180、seed bootstrap 95%区間は[+0.0000152,+0.0000208]で、推定誤差は小さく増加した。これは知覚上の画質評価ではない。8枚の独立Mitsuba 4096 spp参照に対する全ペア差積の平均を使い、noise floor推定は1.059e-5。全holdout seedでバウンス数は一致した。
+
+固定64 sppの結果では影rayを省いた時間利益と分散増加が同時に見えたが、完全な同一時間比較ではroulette側が数%短い。処理時間差が小さい範囲で両方式を測り、追加sampleがMSEを改善するかまで見る必要がある。[pilot/holdout全標本と再現コード](https://github.com/lagmajin/raytracing-research/blob/main/docs/shadow-roulette.md#dxr-11-の同一時間追試8参照holdout-12-seeds)・[8参照の全測定](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/dxr-shadow-equal-time-cornell.json)。
+
 
 ## 空占有の省略率は密度だけで決まるか
 
