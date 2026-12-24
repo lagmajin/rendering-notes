@@ -120,3 +120,11 @@ RTX 4070 Ti / driver 621.47、512²、3 scene × 3 seed、各31 resident標本�
 一次hit後にqueue1、次のscatter後にqueue2を作る4段実装を加え、inlineの決定的probeと同じ2散乱・終端emitter寄与を比較。queue stateは44 B/rayで、512²時には2領域で22 MiBが必要。RTX 4070 Ti / driver 621.47、512²、3 scene × 3 seed、各31 resident標本。RGB・terminal hit mask・distance AOVは9組すべて一致した。更新したresident試行のinline/wavefront ms は Cornell 0.09626/0.15462、many_lights 0.07066/0.11162、specular 0.09114/0.14746。inline/wavefront比中央値0.623でwavefrontは約1.61倍の時間。many_lightsのqueue2は97,377 ray（37.2%）まで減ったが、二つのqueue、barrier、4段dispatchを回収できない。path depthが増えるだけではwavefrontが得とは限らず、材質計算の重さやindirect dispatchと合わせて評価する必要がある。直接照明/MIS、glass/rough、以後のbounceは未評価。[条件・全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/wavefront-transport-2bounce.json)
 
 queue2の `count/64` だけをconsumerのdispatch group数にする `ExecuteIndirect` 版も実装し、引数生成用compute dispatch、UAV barrier、引数bufferの状態遷移を含めて同じ9条件を再測定した。直接/間接dispatch時間比の中央値は1.000で、間接版が短い組4、直接版が短い組2、中央値同値3。queue2が37.2%のmany_lightsでも両者0.111616 ms。出力は全9組で完全一致した。余剰laneを省くgroup数は最大でも約63%減るが、consumer自体が軽いため、GPU上でdispatch引数を作って同期する負担を回収できなかった。間接dispatchは有効な手段でも、queue countだけで採用を決めず、consumerの仕事量と引数生成費を同じ計時範囲で比べる必要がある。[実装・条件・標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/wavefront-primary.md#二つの-compact-queue-で-depth-3-の終端-emitter-まで進む)
+
+## sppの端数と影ray queueでSIMD fillはどう変わるか
+
+Embreeを使うフルrenderで、64²の36灯sceneをspp 5/8/9、6 seed、各7 resident回で比較した。一次rayはpixel内sppを束ねるので、算術lane fillはwidth4/8で5 sppなら62.5/62.5%、8 sppなら100/100%、9 sppなら75/56.25%。しかしscalar plane経路に対する一次packet時間比は区間が広く、9 spp width8で中央値1.041でもpaired-bootstrap 95%は0.863–1.119。fillだけでは時間差を決められない。
+
+影rayはpixel単位queueをflushする。width8のpacket lane fillは5/8/9 spp条件で73.1/79.8/81.5%。9 sppではscalar比1.082 [95%: 1.070–1.191]で速かった。tailを4未満/8未満ならscalarへ戻す方式も1.093 [1.038–1.159] / 1.086 [1.048–1.130]。ただし5/8 sppでは区間が1をまたぐ条件が多く、閾値が常に得とは言えない。tail<8はpacket fillを100%へ上げる代わりに約1.06–1.18万rayをscalarへ戻すため、packet稼働率単体で費用を表せない。
+
+bounce rayは同じ実装で単発のまま。CPU packetとray classごとのqueueは、同一レンダーでも仕事の集め方が異なる。これは1 scene・単一worker・Embree APIの測定で、自作BVHに複数ray traversalを足した結果や他sceneへの一般則ではない。[全trial、lane count、再現コード](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/embree/packet-spp-tail.json)
