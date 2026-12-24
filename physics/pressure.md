@@ -217,3 +217,10 @@ A=GᵀCG、A₀=GᵀG、m≤Cᵢ≤M なら mA₀≤A≤MA₀。A₀⁻¹ で前
 零 Dirichlet の2D差分で、水平面係数が行ごと、垂直面係数が行境界ごとに一定なら、水平 DST-I は各モードを独立にする。モード j の縦方向の対角は cˣᵢλⱼ+cʸᵢ+cʸᵢ₊₁、隣接成分は −cʸᵢ₊₁。正の係数なら三重対角系を Thomas 法で解き、逆変換すれば CG の反復を省ける。
 
 変換は O(n² log n)、三重対角求解と因子保存は O(n²)。固定係数では因子を右辺間で再利用できる。合成127²、対比1000の CPU 例では直接法と FFT 前処理CGを比較し、直接法の残差は約1e−14以下。横方向にも係数が変わる場合はモードが結合するため、この分離は使えない。[実験322](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/322-layered-direct-solve)に条件と時間を記録した。
+
+
+## 層状系に少数の面変更がある場合
+
+基準の層状作用素 A₀ に対し、正の面係数変更を列にまとめて A=A₀+VVᵀ と書く。Z=A₀⁻¹V、H=I+VᵀZ を準備すれば、各右辺の解は A₀⁻¹b−ZH⁻¹VᵀA₀⁻¹b。前処理 CG でも正確な算術なら、恒等行列への階数 k の更新なので高々 k+1 反復となる。
+
+63²、4面変更、3右辺の例では Woodbury は基準解法7回、PCGは15回。64面では67対42回だった。Z は k n² 要素を保存し、H の分解と補正積も必要。右辺が多いほど準備を償却しやすい。正の変更に限る例で、時間は未測定。[実験323](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/323-layered-low-rank-update)。
