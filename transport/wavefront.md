@@ -68,6 +68,12 @@
 
 実装を比較するなら、一次・間接・影を分け、同じレイ列の再生と画素への加算を含む描画全体の両方を測る。可視性が後続の経路選択に影響する場合は判定を先送りできない。独立な直接照明項でも、加算順が変われば有限精度で端数が変わり得る。
 
+### row queue では端数fallbackの機会が減る
+
+画素ごとのpacketは各画素の末尾で幅未満になりやすい。画素をまたぐrow queueはその端数を後続画素で埋められるため、rowの終端に残るtailだけをscalarへ戻しても対象数が小さくなる。Core i5-13600KF、MSVC Release、64²・8 spp・深度6・単一worker、幅8、36灯と224×224セルの三角形床、6 seed・各11 resident回で、row packet8とtail閾値4/8を比較した。中央値のscalar復帰は閾値4で36/41レイ、閾値8で176/206レイで、影レイ全体のそれぞれ約0.08/0.09%と0.38/0.44%。全画像はrow packet基準と一致した。
+
+基準時間 / fallback時間のseed比中央値は、36灯で閾値4が1.004（4/6 seedで速い）、閾値8が0.987（3/6）、床で1.009（3/6）と0.995（3/6）。seedの5–95%範囲は0.80前後から1.20台まで広く、測定揺らぎを越える改善は確認できない。tailが少ないという機構上の予想は支持するが、row queueでscalar復帰が速いとは結論できず、採用根拠もない。[条件・seed別測定](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/embree/shadow-row-fallback.json)
+
 ## CPU のパケットと GPU のキューは同じ最適化ではない
 
 Embree は 1・4・8・16 本のレイ問い合わせを用意し、シーンに coherent / incoherent の最適化ヒントを渡せる。これは「SIMD 幅を埋めれば常に速い」という約束ではなく、レイの近さや走査の性質を実装に伝える仕組みである。OSPRay は Embree を加速構造の基盤に使い、CPU側のカーネルを ISPC で SSE4・AVX・AVX2・AVX-512・NEON へ展開し、tasking と組み合わせる。レイの束ね方、命令幅、スレッド分配を一緒に設計している。
