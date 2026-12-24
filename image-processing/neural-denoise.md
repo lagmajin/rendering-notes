@@ -241,3 +241,5 @@ NRD v4.18.0 の NRI integration は、既存の D3D12 device と command queue �
 RTX 4070 Tiで64×64の一様な合成テクスチャを入力にし、`RELAX_DIFFUSE_SPECULAR` のdispatchを同一device / direct queueへ記録してGPU完了まで待ったところ、プローブは成功した。これはAPIとキュー接続の確認であり、合成normalはNRD frontend形式にpackしておらず、出力比較もない。したがって画質、速度、AOV適合性を示さない。次に実レンダラーの信号を接続する場合も、AOV符号化と時間再投影を別途検証する必要がある。
 
 実装例と外部依存の固定条件は[研究リポジトリのNRDメモ](https://github.com/lagmajin/raytracing-research/blob/main/docs/nrd.md)を参照。
+
+実際のDXR `--probe 7` raw（64²）を同じwrapperへ渡す経路も追加した。NRDの `Shaders/NRD.hlsli` をビルド時に外部includeし、RELAX radiance/hit-distanceとnormal/roughnessのfrontend pack関数でtyped textureへ変換してからdispatchする。SDKソース自体はアプリ側リポジトリへ複製しない。RTX 4070 Tiではdiffuse/specularの2出力、計32,768個のRGBA half値がすべて有限で、18,460値が非ゼロだった。これは実AOVを通したdispatch出力の確認であり、参照画質や収束の検証ではない。raw AOVの一次材質分類はローブの診断近似、motionは0、行列も整合していないため、NRDの時間比較には使えない。
