@@ -104,6 +104,8 @@ any-hitでは遮蔽がわかったlaneのstackを捨てて、次rayへ即時refi
 
 光源幾何のキャッシュが増えたlight working setで得かを、36個の面光源を同じ総面積の小面へ分割して確認した。i7-13700KF / Clang 20.1.8 Release、64²・4 spp・深さ5、8 seeds×3 process pair、各process内7 resident draw。36/144/576灯で base/cache時間比は1.006 [階層bootstrap中央値95%: 0.937–1.449]、1.010 [0.795–1.471]、0.995 [0.770–1.059]。全ての区間が1を含み、576灯でも差はほぼない。各pairのPFMとray/BVH countersは一致。cacheは光源1個につき32 Bで、576灯では18,432 Bを追加する。光源数を増やすことは一回のNEEが参照する光源幾何のworking setを広げるが、キャッシュによる安定した描画短縮は示さなかった。[比較条件・全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/limits.md#同じ発光面積を36-144-576灯へ分割)
 
+DXRのshadow stageは通常のGPU timestampだけでは交差、any-hit、後段shadeを直接分離できないので、shadow traversalをcompile-timeで外し全shadowをvisibleにする診断ablationを使った。RTX 4070 Ti、DXR 1.1 inline、Cornell/36灯×64²/256²/512²、32 spp・深さ6、5 seeds×11 resident timestampで、ablation/static-no-stats dispatch比は0.720–0.743。shadow stageと周辺制御をなくす上限推定として約26–28%短いが、交差命令単独の費用ではなく、無遮蔽を仮定するため非物理な出力差もある。shader/分岐/occupancyが変わるので、この短縮を不偏な最適化の予測値としない。dynamic/static no-statsのPFMは全条件で一致した。Nsight countersがない場合でもtimestamp A/Bから上限を得られる一方、内部の命令やspillの説明は未確定のままにする。[条件・全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-shadow-stage-ablation.md#rtx-4070-ti-での再測定)
+
 参考資料:
 - [Embree API: packet interfaces と coherent / incoherent flags](https://github.com/RenderKit/embree)・[ライセンス](https://github.com/RenderKit/embree/blob/master/LICENSE.txt)
 - [OSPRay README: ISPC、Embree、tasking と対応 ISA](https://github.com/RenderKit/ospray)・[ライセンス](https://github.com/RenderKit/ospray/blob/master/LICENSE.txt)
