@@ -92,6 +92,8 @@ mirrorだけでなくdiffuse一次hitも二次ray queueへcompactした。mirror
 
 次はthroughputと乱数状態をqueueへ持ち、二次散乱の寄与まで含む画素誤差と全dispatch費用を比較する。GPUのキュー方式は速度に加え、キュー容量、空き枠、同期、メモリ往復を記録する。パケット幅やキュー方式の採用は、理論上のレーン数で決めず実機の処理全体で決める。
 
+CPUの4-ray AVX2 binary-BVH traversalでも、stackが残るray laneが3未満になったら残りをscalar traversalへ渡すfallbackを調べた。Core i5-13600KF、3 scene×camera/random、各30 process pairでは、threshold 3 / scalar binaryの時間比中央値がCornell random 0.914 [paired-bootstrap 95%: 0.895–0.943]、36灯 random 0.996 [0.984–1.018]、terrain random 0.939 [0.929–0.963]。random rayのlane不足が大きいsceneでは一部のscalar binary処理を置き換える価値があったが、threshold 2はCornell randomで1.028、threshold 4はterrain randomでthreshold 3より遅く、固定値は安定しない。cameraはfallbackの無い束もあり、切替判定の存在自体も処理費になる。全条件で既存BVH8が速く、threshold 3でもfallback/BVH8は中央値1.285〜1.806。laneが減った後のscalar退避はbinary packetの局所改善であり、BVH8に代わる一般最適化とは言えない。[全条件と再現コード](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md#生存-lane-が減ったら-scalar-traversal-へ切り替える)
+
 参考資料:
 - [Embree API: packet interfaces と coherent / incoherent flags](https://github.com/RenderKit/embree)・[ライセンス](https://github.com/RenderKit/embree/blob/master/LICENSE.txt)
 - [OSPRay README: ISPC、Embree、tasking と対応 ISA](https://github.com/RenderKit/ospray)・[ライセンス](https://github.com/RenderKit/ospray/blob/master/LICENSE.txt)
