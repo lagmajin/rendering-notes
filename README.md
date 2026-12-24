@@ -10,6 +10,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 光輸送 | [深い反射のパイロットで寄与が出なかったら](transport/mlmc-pilot-zero.md) |
 | 光輸送 | [Sobol列とブラウン運動の順序](transport/sobol-bridge.md) |
 | 光輸送 | [多重散乱のトレース推定で既知のバウンスを省けるか](transport/trace-control-variate.md) |
 | 光輸送 | [可視性マスクの余裕は何フレーム使えるか](transport/temporal-visibility-margin.md) |
