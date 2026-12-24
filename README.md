@@ -31,7 +31,7 @@
 | 光輸送 | [鏡を動かしていないのに映り込みが滑るのはなぜか](transport/mirror-reprojection.md)・[履歴重みの集計容量](transport/mirror-reprojection.md#履歴の重みを選ぶのに何色分の記憶が要るか)・[光量変化と再利用](transport/mirror-reprojection.md#光量が半分になったとき過去を何枚使えるか)・[中心レイと細線の見落とし](transport/mirror-reprojection.md#鏡に映る細線を中心レイだけで見つけられるか)・[予備レイの損益分岐](transport/mirror-reprojection.md#細線を探す予備レイが割に合う条件) |
 | 光輸送 | [ボリューム散乱の角度積分は掛け算になるか](transport/hg-spherical-harmonics.md) |
 | 光輸送 | [媒質の透過率は平均密度から不偏に求まるか](transport/transmittance-jackknife.md) |
-| 画像処理 | [実画像の空間デノイズで学習はガウシアンに勝つか](image-processing/neural-denoise.md)・[色差の重みと輪郭](image-processing/neural-denoise.md#色差の重みをラプラス型にすると常に輪郭を守れるか)・[近傍の共有と読み出し](image-processing/neural-denoise.md#近傍を共有すると読み出し回数はどう変わるか)・[縦横の順序と平均](image-processing/neural-denoise.md#横と縦の処理順を両方試して平均すると得か)・[片軸の平滑化](image-processing/neural-denoise.md#片方の軸だけで平滑化してよいか) |
+| 画像処理 | [実画像の空間デノイズで学習はガウシアンに勝つか](image-processing/neural-denoise.md)・[色差の重みと輪郭](image-processing/neural-denoise.md#色差の重みをラプラス型にすると常に輪郭を守れるか)・[近傍の共有と読み出し](image-processing/neural-denoise.md#近傍を共有すると読み出し回数はどう変わるか)・[縦横の順序と平均](image-processing/neural-denoise.md#横と縦の処理順を両方試して平均すると得か)・[片軸の平滑化](image-processing/neural-denoise.md#片方の軸だけで平滑化してよいか)・[軸の自動選択](image-processing/neural-denoise.md#平滑化する軸を画素ごとに選べるか) |
 | 画像処理 | [フィルタ後のノイズ量を少ない作用回数で調べるには](image-processing/filter-trace.md) |
 | 画像処理 | [矩形の画素和を 4 点で求めるには](image-processing/integral-image.md) |
 | 光輸送 | [三角形と環境マップを同じ立体角密度で比べるには？](transport/light-measures.md) |
