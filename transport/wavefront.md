@@ -76,6 +76,8 @@ GPU の pbrt-v4 WavefrontPathIntegrator は別の問題を扱う。反射や交�
 
 手元の Windows x64 / Core i7-13700KF の同一レイ再生では、900 球シーンの Embree 8-wide は独自 BVH8 と比べて一次 coherent で 1.36 倍、間接 incoherent で 1.31 倍、影 incoherent で 1.41 倍だった。同じ間接レイを coherent ヒントで渡すと 0.72 倍、影を coherent とすると 0.92 倍だった。ここでの比はパケット詰め替えと結果書き戻しを含む再生計測で、描画全体の速度比ではない。近接する一次レイと散らばりやすい後続レイを同じ扱いにしない価値は示すが、他の CPU やシーンにその倍率を外挿できない。[測定条件と全シーン](https://github.com/lagmajin/raytracing-research/blob/main/docs/embree.md#4%E6%9C%AC%E3%83%BB8%E6%9C%AC%E3%82%92%E3%81%BE%E3%81%A8%E3%82%81%E3%82%8B%E3%81%A8%E3%81%A9%E3%81%AE%E3%83%AC%E3%82%A4%E3%81%AB%E5%8A%B9%E3%81%8F%E3%81%8B)
 
+GPU の最初の段階分割として、512² の一次レイ生成と交差・normal/roughness 出力を2 dispatchに分けた。RTX 4070 Ti の3シーン×3 seed、各31回のresident dispatchで、inline probe比の速度中央値は 0.434 倍（分割版は2.30倍の時間）。PFM全成分は9組で一致した。分割版は32 byte/レイ、合計8 MiBのバッファと UAV barrier を追加し、この単純な固定レイ workload では速くならなかった。経路長や材質が混在する完全な wavefront path tracing の効果を測った結果ではない。[条件と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/wavefront-primary.md)
+
 次の比較では、レイの生成・分類・パケット充填・交差・結果の戻しを同じ計測範囲に入れる。GPU のキュー方式は全体 dispatch 時間に加え、キュー容量、空き枠、同期、メモリ往復を記録する。パケット幅やキュー方式の採用は、理論上のレーン数で決めず実機の処理全体で決める。
 
 参考資料:
