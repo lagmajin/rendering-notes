@@ -25,3 +25,9 @@
 倍率2では全3回で近傍5本が最良だった。倍率を下げると履歴平均の分散も $g^2$ 倍に縮むので、誤差が小さくても残像が消えたとは限らない。実映像では[光が去った領域の残差](temporal-hdr.md)も別に測りたい。この1画素の結果から切り替えの閾値は決められない。
 
 [実験コード](https://github.com/lagmajin/computational-finance-cg/blob/781729e3ca38fb6900a272d89970be30f282dccf/experiments/history_step_budget.jl) · [全配分の測定結果](https://github.com/lagmajin/computational-finance-cg/blob/781729e3ca38fb6900a272d89970be30f282dccf/docs/research-notes.md)
+
+## 10シードを追加すると
+
+同じ条件で独立した10シードを追加すると、倍率1で履歴5本固定の平均誤差は 76.65、訓練で6通りから選ぶ方法は 102.93（いずれも 10⁻⁶）だった。選択では履歴5本が4回、近傍5本が2回選ばれた。倍率2では10回とも近傍5本を選んだ。この1画素の実験では、定常条件付近の配分選択にばらつきが残る。
+
+条件と再現コマンドは [研究ノート](https://github.com/lagmajin/computational-finance-cg/blob/main/docs/research-notes.md) に記録した。

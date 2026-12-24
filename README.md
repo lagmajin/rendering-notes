@@ -4,7 +4,7 @@
 
 ## 疑問から探す
 
-
+### 光輸送
 
 | 分野 | ノート |
 |---|---|
@@ -13,28 +13,16 @@
 | 光輸送 | [零初期化した誘導場はいつ全方向を選べるか](transport/jacobi-guide-support.md) |
 | 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md)・[光源と影レイの終点誤差](transport/shadow-roulette.md#影レイの終点を少し縮めても光源に当たるのはなぜか)・[終端と空領域でのレイ省略](transport/shadow-roulette.md#最後の反射レイは光源の抽選で代用できるか) |
 | 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md) |
-| 画像処理 | [追加5本を近傍と履歴にどう分ける？](image-processing/history-budget.md) |
-| 画像処理 | [GPU ベンチマークの誤差表示をどう確かめる？](image-processing/gpu-metric-reporting.md) |
-| 画像処理 | [ウェーブレットの基底を選ぶ点数を、そのまま画質比較に使えるか](image-processing/wavelet-distortion.md) |
 | 光輸送 | [影を調べる前に、直接光の寄与をどこまで抑えられる？](transport/shadow-contribution-bound.md) |
 | 光輸送 | [BVH の箱を量子化するとき、交差を取りこぼさないには？](transport/quantized-bvh.md)・[最近の候補だけ再交差する落とし穴](transport/quantized-bvh.md#最も近い候補だけ倍精度で調べ直せば十分か) |
 | 光輸送 | [クラスタ化した加速構造は何回使うと得か](transport/clustered-as-cost.md) |
 | 光輸送 | [ガウス積分に可視性の段差があるとき、境界で分けられるか](transport/gaussian-visibility-quadrature.md) |
-| 物理計算 | [Ozaki II の整数積は何個の法で復元できるか](physics/ozaki-reconstruction.md) |
-| 物理計算 | [低精度の解を高精度残差で改良できるか](physics/mixed-precision-refinement.md) |
-| 物理計算 | [小さな値の累積を補償すると何が変わるか](physics/summation-precision.md) |
 | 光輸送 | [三線形セルの光学深さを2点で求めるには](transport/trilinear-optical-depth.md) |
-| 物理計算 | [小さな低ランク更新で線形系を解き直すには](physics/woodbury-update.md) |
 | 光輸送 | [中点則の外挿で積分の主誤差を消すには](transport/quadrature-extrapolation.md) |
-| 画像処理 | [透明レイヤーは先にまとめてよいか](image-processing/alpha-associativity.md) |
-| 画像処理 | [ガウスぼかしを横と縦に分けると何が減るか](image-processing/separable-gaussian.md) |
 | 光輸送 | [層の多重散乱を反射・透過の合成に移す](transport/layer-doubling.md) |
 | 光輸送 | [鏡を動かしていないのに映り込みが滑るのはなぜか](transport/mirror-reprojection.md)・[履歴重みの集計容量](transport/mirror-reprojection.md#履歴の重みを選ぶのに何色分の記憶が要るか)・[光量変化と再利用](transport/mirror-reprojection.md#光量が半分になったとき過去を何枚使えるか)・[中心レイと細線の見落とし](transport/mirror-reprojection.md#鏡に映る細線を中心レイだけで見つけられるか)・[予備レイの損益分岐](transport/mirror-reprojection.md#細線を探す予備レイが割に合う条件) |
 | 光輸送 | [ボリューム散乱の角度積分は掛け算になるか](transport/hg-spherical-harmonics.md) |
 | 光輸送 | [媒質の透過率は平均密度から不偏に求まるか](transport/transmittance-jackknife.md) |
-| 画像処理 | [実画像の空間デノイズで学習はガウシアンに勝つか](image-processing/neural-denoise.md)・[色差の重みと輪郭](image-processing/neural-denoise.md#色差の重みをラプラス型にすると常に輪郭を守れるか)・[近傍の共有と読み出し](image-processing/neural-denoise.md#近傍を共有すると読み出し回数はどう変わるか)・[縦横の順序と平均](image-processing/neural-denoise.md#横と縦の処理順を両方試して平均すると得か)・[片軸の平滑化](image-processing/neural-denoise.md#片方の軸だけで平滑化してよいか)・[軸の自動選択](image-processing/neural-denoise.md#平滑化する軸を画素ごとに選べるか) |
-| 画像処理 | [フィルタ後のノイズ量を少ない作用回数で調べるには](image-processing/filter-trace.md) |
-| 画像処理 | [矩形の画素和を 4 点で求めるには](image-processing/integral-image.md) |
 | 光輸送 | [三角形と環境マップを同じ立体角密度で比べるには？](transport/light-measures.md) |
 | 光輸送 | [光源の選択を精密にすると、同じ時間で画像の誤差は減る？](transport/light-selection-cost.md) |
 | 光輸送 | [多数の点光源から一本だけ影を調べてよい理由は？](transport/reservoir-di.md) |
@@ -44,52 +32,10 @@
 | 光輸送 | [フォトンの射出範囲を絞ると何を節約できるか](transport/photon-footprint.md) |
 | 光輸送 | [多重散乱のオクターブ近似を足すと、見た目はどれだけ変わる？](transport/multiple-scattering.md) |
 | 光輸送 | [海辺の霞を描くとき、何を重ねると二重に数える？](transport/atmosphere.md) |
-| 光学 | [雷光を画像の明部だけ明るくして近似してよいか？](optics/lightning-flash.md) |
-| 音響 | [岩場の波音に残響を足すとき、何を響かせる？](acoustics/rock-return.md)・[岩の形から反射経路を求めるには](acoustics/rock-return.md#岩の形から反射経路を求めるには) |
-| 音響 | [合成した波音の低音は強すぎるか？](acoustics/surf-spectrum.md)・[滝と波の音量とフレーム数](acoustics/surf-spectrum.md#滝と波で映像のフレーム数を変えても同じ強さで鳴らせるか) |
-| 音響 | [流体の場から作った音は、映像の炎の明るさに追従するか？](acoustics/fire-loudness-sync.md) |
-| 音響 | [フィールド駆動の音合成に、波動方程式を解く価値はあるか？](acoustics/wave-equation-or-source-model.md) |
-| 光学 | [煙を通した光は、なぜ赤くなる？](optics/spectral-smoke.md) |
-| 光学 | [火の粉の色は何で決まる？](optics/ember-color.md) |
-| 光学 | [温度から炎の色を決めるとき、赤はどこで飽和する？](optics/blackbody-flame.md) |
-| 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md) |
-| 光学 | [水底の光の網目を描くとき、光の総量をどう確かめる？](optics/bed-caustics.md) |
-| 光学 | [光源を倍の距離に置くと何が 1/4 になる？](optics/radiometry.md) |
-| 光学 | [水滴が通った跡は、なぜ光るのに向こうがよく見える？](optics/wet-trails.md) |
-| 光学 | [NA と波長から回折限界のぼけを画素に落とすには？](optics/diffraction-psf.md) |
-| 光学 | [熱いガスを通すと、なぜ背景がゆらぐ？](optics/heat-haze.md)・[出力解像度とfield解像度の比較](optics/heat-haze.md#出力解像度と内部field解像度の誤差評価点数) |
-| 光学 | [爆発の衝撃波は、なぜ輪になって見える？](optics/blast-ring.md) |
-| 光学 | [蒸気は、なぜ白く見える？](optics/steam.md) |
-| 光学 | [花火の玉は、なぜ輪に見える？](optics/firework-shell.md) |
-| シェーディング | [水面の凹凸を作るのに、立体ノイズを6回読む必要はある？](shading/noise-gradient.md) |
-| シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
-| シェーディング | [白色炉で粗い金属が暗くなるのはなぜか？](shading/ggx-furnace.md) |
-| シェーディング | [一面で 4% 反射するガラス板は、二面で 8% になるか？](shading/dielectric-layers.md) |
-| シェーディング | [波打ち際のどこに環境遮蔽を掛けるとよいか](shading/shore-ao.md) |
-| シェーディング | [遮蔽・粗さ・金属度の画像は、いつ1回で読める？](shading/orm-texture.md) |
-| シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md) |
-| シェーディング | [横から見た水面で、奥行き方向のさざ波だけがちらつくのはなぜ？](shading/water-footprint.md)・[4点から2点へ](shading/water-footprint.md#4点から2点に減らすとき何を揃えるか) |
-| シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
-| シェーディング | [同じ HLSL を D3D12 と Vulkan で動かすとき、何がずれる？](shading/hlsl-cross-api.md) |
-| シェーディング | [CPU を GPU より先に進めるとき、何をフレームごとに分ける？](shading/frame-in-flight.md)・[別キューへの読み戻し](shading/frame-in-flight.md#読み戻しを別キューへ移すと何が重なるか)・[先行枠と保存待ち](shading/frame-in-flight.md#先行する枠を増やすと保存待ちは消えるか)・[並列保存と画像の複製](shading/frame-in-flight.md#並列保存で画像の複製を省くには)・[画面提示の省略](shading/frame-in-flight.md#オフライン出力で画面提示を省く条件) |
-| シェーディング | [解析的な球と床で映り込みを描くとき、反射ベクトルの向きはどっち？](shading/analytic-reflections.md) |
-| シェーディング | [ソフトウェアパストレースで夕景をアップレーティングするとき、何を揃える？](shading/path-traced-cinematic.md) |
-| シェーディング | [シェーダーにシーンを直書きせず、Houdini/Blender クラスの CG を扱うには？](shading/generic-renderer-architecture.md) |
-| シェーディング | [SEM 風の見た目を上げるとき、どの効果がどれだけ効く？](shading/sem-quality.md) |
-| シェーディング | [曲げた梁の曲がりを、色でどう読む？](shading/curvature-color.md) |
-| 色管理 | [値の種類に合わせて色のランプを選ぶには？](color/field-maps.md) |
-| 色管理 | [SDR 動画の RGB を、どの信号へ変換する？](color/video-signals.md) |
-| 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md) |
-| 色管理 | [HDR の RGB を SDR の色域へ収めるとき、何を保つ？](color/output-gamut.md) |
-| シェーディング | [岩の割れ目が黒い線に見えるのはなぜ？](shading/rock-seams.md) |
-| シェーディング | [亀裂の表示を、木から網へ広げるには？](shading/crack-network.md) |
-| シェーディング | [応力場を板の上に薄く重ねるには？](shading/stress-field-overlay.md) |
-| シェーディング | [イベントから粉塵や火花を出すとき、乱数は何に結びつける？](shading/event-particles.md) |
 | 光輸送 | [明るい方向にレイを増やすとき、なぜ学習値も確率で割るのか？](transport/path-guiding.md) |
 | 光輸送 | [間接光の経路を隣の画素につなぐと、なぜ距離の補正が要るのか？](transport/reconnect-gi.md) |
 | 光輸送 | [間接光を近くの点で共有すると、どこから損になる？](transport/surface-probes.md) |
 | 光輸送 | [ノイズを半分にするには何サンプル必要？](transport/sampling.md)・[深い反射だけ半数にする](transport/sampling.md#深い反射だけ標本数を半分にできるか)・[タイル間の標本配分](transport/sampling.md#同じ標本予算でタイルを交換する条件)・[発光面の輪郭と遮蔽](transport/sampling.md#発光面の輪郭を面積で補正できるか)・[時間平均とちらつき](transport/sampling.md#連続フレームを補完させるとちらつきも減るか) |
-| 光学 | [口径食と玉ぼけの面積重み](optics/pupil-clipping.md)・[二回反射ゴーストの抽選](optics/lens-ghosts.md)・[ゴーストの時間平均](optics/lens-ghosts.md#ゴーストの時間平均で何が減るか)・[小光源からの追跡](optics/lens-ghosts.md#小さな光源から逆向きにたどる利点)・[反射面別の履歴](optics/lens-ghosts.md#反射面ごとに履歴を分ける理由)・[光源別の履歴と半精度](optics/lens-ghosts.md#二つの光源が交差したら何を分けるか)・[疎な履歴タイル](optics/lens-ghosts.md#空のタイルを省くときの境界と容量)・[未到達光路の探索](optics/lens-ghosts.md#前のフレームで届かなかった光路をどこまで省けるか)・[可変解像度の計算量](optics/lens-ghosts.md#可変解像度で何回の履歴判定を省けるか)・[絞りと入射瞳の半径](optics/pupil-clipping.md#写真レンズの絞り半径を-f2n-にしてよいか)・[色収差と瞳の標本配分](optics/chromatic-pupil.md)・[ピント送りと収差](optics/chromatic-pupil.md#ピントを送るときどの収差を更新するか) |
 | 光輸送 | [露光中の画像を毎回 CPU に戻す必要はあるか？](transport/linear-exposure.md)・[静止背景と露光](transport/linear-exposure.md#静止背景は露光中に何回描くか)・[画素内の位置と露光時刻](transport/linear-exposure.md#画素内の4点に別々の時刻を割り当てると何が変わるか)・[平行移動する薄レンズ](transport/linear-exposure.md#平行移動する薄レンズの光線はどこまで使い回せるか)・[ピント送りと逆距離](transport/linear-exposure.md#ピント送りを距離の逆数で補間する理由)・[EXR 連番の中間ファイル](transport/linear-exposure.md#exr-連番で中間ファイルを省くと何が減るか)・[同期出力の待ち時間](transport/linear-exposure.md#同期出力で遅いフレームはどこで待ったか)・[HALF と転送量](transport/linear-exposure.md#exr-を-half-にすると転送も半分になるか) |
 | 光輸送 | [水面の交点探索で飛沫の厚みも測れる？](transport/surface-mist.md)・[水膜の縁と背景](transport/surface-mist.md#薄い水膜の縁だけ空の色になるのはなぜか) |
 | 光輸送 | [煙の中で発光するとき、奥の光と同じ透過率を掛けてよいか？](transport/emitting-slab.md) |
@@ -98,6 +44,28 @@
 | 光輸送 | [一様な箱の媒質を、倍精度の光線参照でどこまで確かめられる？](transport/medium-reference-check.md) |
 | 光輸送 | [空の透過と逆光は、1回の走査にまとめられる？](transport/backlight-fusion.md) |
 | 光輸送 | [CPU の発生源を HLSL に移すと、どこで誤差が出る？](transport/source-port.md) |
+
+### 画像処理
+
+| 分野 | ノート |
+|---|---|
+| 画像処理 | [追加5本を近傍と履歴にどう分ける？](image-processing/history-budget.md) |
+| 画像処理 | [GPU ベンチマークの誤差表示をどう確かめる？](image-processing/gpu-metric-reporting.md) |
+| 画像処理 | [ウェーブレットの基底を選ぶ点数を、そのまま画質比較に使えるか](image-processing/wavelet-distortion.md) |
+| 画像処理 | [透明レイヤーは先にまとめてよいか](image-processing/alpha-associativity.md) |
+| 画像処理 | [ガウスぼかしを横と縦に分けると何が減るか](image-processing/separable-gaussian.md) |
+| 画像処理 | [実画像の空間デノイズで学習はガウシアンに勝つか](image-processing/neural-denoise.md)・[色差の重みと輪郭](image-processing/neural-denoise.md#色差の重みをラプラス型にすると常に輪郭を守れるか)・[近傍の共有と読み出し](image-processing/neural-denoise.md#近傍を共有すると読み出し回数はどう変わるか)・[縦横の順序と平均](image-processing/neural-denoise.md#横と縦の処理順を両方試して平均すると得か)・[片軸の平滑化](image-processing/neural-denoise.md#片方の軸だけで平滑化してよいか)・[軸の自動選択](image-processing/neural-denoise.md#平滑化する軸を画素ごとに選べるか) |
+| 画像処理 | [フィルタ後のノイズ量を少ない作用回数で調べるには](image-processing/filter-trace.md) |
+| 画像処理 | [矩形の画素和を 4 点で求めるには](image-processing/integral-image.md) |
+
+### 物理計算
+
+| 分野 | ノート |
+|---|---|
+| 物理計算 | [Ozaki II の整数積は何個の法で復元できるか](physics/ozaki-reconstruction.md) |
+| 物理計算 | [低精度の解を高精度残差で改良できるか](physics/mixed-precision-refinement.md) |
+| 物理計算 | [小さな値の累積を補償すると何が変わるか](physics/summation-precision.md) |
+| 物理計算 | [小さな低ランク更新で線形系を解き直すには](physics/woodbury-update.md) |
 | 物理計算 | [噴水の水柱は、頂点に近づくと細くなる？](physics/jet-area.md) |
 | 物理計算 | [ばねが勝手に激しく揺れ始めるのはなぜ？](physics/integration.md) |
 | 物理計算 | [流体の圧力を解くとき、なぜ最初の近傍参照を省ける？](physics/pressure.md) |
@@ -157,6 +125,73 @@
 | 物理計算 | [帽子の位置を煙の場から測ると、上昇は何で決まる?](physics/cap-tracking.md) |
 | 物理計算 | [移流補正の上下限を3成分まとめて求めると速くなるか?](physics/donor-clamp.md) |
 | 物理計算 | [炎の中で、すすはどこまで残る?](physics/soot-oxidation.md) |
+
+### 光学
+
+| 分野 | ノート |
+|---|---|
+| 光学 | [雷光を画像の明部だけ明るくして近似してよいか？](optics/lightning-flash.md) |
+| 光学 | [煙を通した光は、なぜ赤くなる？](optics/spectral-smoke.md) |
+| 光学 | [火の粉の色は何で決まる？](optics/ember-color.md) |
+| 光学 | [温度から炎の色を決めるとき、赤はどこで飽和する？](optics/blackbody-flame.md) |
+| 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md) |
+| 光学 | [水底の光の網目を描くとき、光の総量をどう確かめる？](optics/bed-caustics.md) |
+| 光学 | [光源を倍の距離に置くと何が 1/4 になる？](optics/radiometry.md) |
+| 光学 | [水滴が通った跡は、なぜ光るのに向こうがよく見える？](optics/wet-trails.md) |
+| 光学 | [NA と波長から回折限界のぼけを画素に落とすには？](optics/diffraction-psf.md) |
+| 光学 | [熱いガスを通すと、なぜ背景がゆらぐ？](optics/heat-haze.md)・[出力解像度とfield解像度の比較](optics/heat-haze.md#出力解像度と内部field解像度の誤差評価点数) |
+| 光学 | [爆発の衝撃波は、なぜ輪になって見える？](optics/blast-ring.md) |
+| 光学 | [蒸気は、なぜ白く見える？](optics/steam.md) |
+| 光学 | [花火の玉は、なぜ輪に見える？](optics/firework-shell.md) |
+| 光学 | [口径食と玉ぼけの面積重み](optics/pupil-clipping.md)・[二回反射ゴーストの抽選](optics/lens-ghosts.md)・[ゴーストの時間平均](optics/lens-ghosts.md#ゴーストの時間平均で何が減るか)・[小光源からの追跡](optics/lens-ghosts.md#小さな光源から逆向きにたどる利点)・[反射面別の履歴](optics/lens-ghosts.md#反射面ごとに履歴を分ける理由)・[光源別の履歴と半精度](optics/lens-ghosts.md#二つの光源が交差したら何を分けるか)・[疎な履歴タイル](optics/lens-ghosts.md#空のタイルを省くときの境界と容量)・[未到達光路の探索](optics/lens-ghosts.md#前のフレームで届かなかった光路をどこまで省けるか)・[可変解像度の計算量](optics/lens-ghosts.md#可変解像度で何回の履歴判定を省けるか)・[絞りと入射瞳の半径](optics/pupil-clipping.md#写真レンズの絞り半径を-f2n-にしてよいか)・[色収差と瞳の標本配分](optics/chromatic-pupil.md)・[ピント送りと収差](optics/chromatic-pupil.md#ピントを送るときどの収差を更新するか) |
+
+### 音響
+
+| 分野 | ノート |
+|---|---|
+| 音響 | [岩場の波音に残響を足すとき、何を響かせる？](acoustics/rock-return.md)・[岩の形から反射経路を求めるには](acoustics/rock-return.md#岩の形から反射経路を求めるには) |
+| 音響 | [合成した波音の低音は強すぎるか？](acoustics/surf-spectrum.md)・[滝と波の音量とフレーム数](acoustics/surf-spectrum.md#滝と波で映像のフレーム数を変えても同じ強さで鳴らせるか) |
+| 音響 | [流体の場から作った音は、映像の炎の明るさに追従するか？](acoustics/fire-loudness-sync.md) |
+| 音響 | [フィールド駆動の音合成に、波動方程式を解く価値はあるか？](acoustics/wave-equation-or-source-model.md) |
+
+### シェーディング
+
+| 分野 | ノート |
+|---|---|
+| シェーディング | [水面の凹凸を作るのに、立体ノイズを6回読む必要はある？](shading/noise-gradient.md) |
+| シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
+| シェーディング | [白色炉で粗い金属が暗くなるのはなぜか？](shading/ggx-furnace.md) |
+| シェーディング | [一面で 4% 反射するガラス板は、二面で 8% になるか？](shading/dielectric-layers.md) |
+| シェーディング | [波打ち際のどこに環境遮蔽を掛けるとよいか](shading/shore-ao.md) |
+| シェーディング | [遮蔽・粗さ・金属度の画像は、いつ1回で読める？](shading/orm-texture.md) |
+| シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md) |
+| シェーディング | [横から見た水面で、奥行き方向のさざ波だけがちらつくのはなぜ？](shading/water-footprint.md)・[4点から2点へ](shading/water-footprint.md#4点から2点に減らすとき何を揃えるか) |
+| シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
+| シェーディング | [同じ HLSL を D3D12 と Vulkan で動かすとき、何がずれる？](shading/hlsl-cross-api.md) |
+| シェーディング | [CPU を GPU より先に進めるとき、何をフレームごとに分ける？](shading/frame-in-flight.md)・[別キューへの読み戻し](shading/frame-in-flight.md#読み戻しを別キューへ移すと何が重なるか)・[先行枠と保存待ち](shading/frame-in-flight.md#先行する枠を増やすと保存待ちは消えるか)・[並列保存と画像の複製](shading/frame-in-flight.md#並列保存で画像の複製を省くには)・[画面提示の省略](shading/frame-in-flight.md#オフライン出力で画面提示を省く条件) |
+| シェーディング | [解析的な球と床で映り込みを描くとき、反射ベクトルの向きはどっち？](shading/analytic-reflections.md) |
+| シェーディング | [ソフトウェアパストレースで夕景をアップレーティングするとき、何を揃える？](shading/path-traced-cinematic.md) |
+| シェーディング | [シェーダーにシーンを直書きせず、Houdini/Blender クラスの CG を扱うには？](shading/generic-renderer-architecture.md) |
+| シェーディング | [SEM 風の見た目を上げるとき、どの効果がどれだけ効く？](shading/sem-quality.md) |
+| シェーディング | [曲げた梁の曲がりを、色でどう読む？](shading/curvature-color.md) |
+| シェーディング | [岩の割れ目が黒い線に見えるのはなぜ？](shading/rock-seams.md) |
+| シェーディング | [亀裂の表示を、木から網へ広げるには？](shading/crack-network.md) |
+| シェーディング | [応力場を板の上に薄く重ねるには？](shading/stress-field-overlay.md) |
+| シェーディング | [イベントから粉塵や火花を出すとき、乱数は何に結びつける？](shading/event-particles.md) |
+
+### 色管理
+
+| 分野 | ノート |
+|---|---|
+| 色管理 | [値の種類に合わせて色のランプを選ぶには？](color/field-maps.md) |
+| 色管理 | [SDR 動画の RGB を、どの信号へ変換する？](color/video-signals.md) |
+| 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md) |
+| 色管理 | [HDR の RGB を SDR の色域へ収めるとき、何を保つ？](color/output-gamut.md) |
+
+### パーティクル
+
+| 分野 | ノート |
+|---|---|
 | パーティクル | [SPH と PBF を同じ格子で比べると、何がどこまで一致する？](particles/sph-particle-fluid.md) |
 | パーティクル | [粒子の回転属性でスプラットを伸ばすと何が変わる？](particles/anisotropic-splats.md) |
 | パーティクル | [時間方向のサンプル再利用で、窓平均とリザーバはどう違う？](particles/temporal-reservoirs.md) |
