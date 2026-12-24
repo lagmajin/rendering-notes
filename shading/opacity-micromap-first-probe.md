@@ -68,3 +68,9 @@ UV 対応、アルファ画像、閾値、フィルタ条件が同じ三角形�
 
 三角形を覆う矩形を使えば範囲は保守的になるが、三角形の外側の値で unknown が増えることがある。UV の両端を先に fract すると、境界をまたぐ範囲を失う。閾値近傍は unknown に残し、同じサンプル位置の非 OMM GPU 判定と比較する。可変 mip や異方性フィルタでは参照範囲を別途定義する必要がある。
 
+## AnyHit の費用は RayQuery の候補費用と同じか
+
+RayQuery 内の候補分岐は実際の AnyHit shader invocation ではない。AnyHit の費用を測るには、同じ cutout と ray を使う raytracing pipeline に AnyHit shader を結び、透明候補を `IgnoreHit()` で続行する。両経路の hit mask が一致したことを確かめてから GPU 時間を比べる。
+
+OMM の構築が高くても traversal が短い場合、GPU 構築だけの回収回数は `(C_OMM - C_AnyHit) / (T_AnyHit - T_OMM)` で見積もれる。分母が正であることが前提で、CPU ベイク、入力転送、PSO 作成、動的更新を含めると総回収回数は変わる。候補数の減少や shader invocation の削減を、そのまま同じ比率の高速化とは扱わない。
+
