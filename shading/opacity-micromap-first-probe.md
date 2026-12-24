@@ -89,3 +89,11 @@ UV の wrap / clamp は同じ画像でも三角形上のアルファ領域を変
 
 
 アルファ値が cutout 閾値の安全幅内で揺れるセルは unknown に残すため、保守的な分類は候補削減を保証しない。評価では hit mask の一致と候補数をまず確認し、unknown のままでも traversal 経路差で時間が変わりうることを分けて記録する。
+
+## renderer の RayQuery へつなぐ最初の段階
+
+OMM array と BLAS を単独プローブで検証した後、通常の compute renderer にも明示オプション付きの固定マスクデモを結線できる。実行には Agility runtime、Tier 1.2 adapter、OMMを許す RayQuery shader variant が要る。三角形ごとの micromap index を与え、通常経路は既定のまま残す。未対応adapterや標準runtimeではオプションを拒否する。
+
+固定 level 1 マスク `0x05` を Cornell の全 quad 三角形に適用した64×64、1 sppの一回描画では、通常画像と2,560画素で差が出た。これは透明サブ三角形を traversal が除外した結線確認で、アルファテクスチャの正しさや画質向上を示さない。面光源も同じ固定マスクで切れるため、最終の材質・UV対応に使う設定ではない。RTX 4070 TiではOMM array resource widthは640 Bだった。単発GPU時間は性能比較に使っていない。
+
+この足場の次は頂点UV、texture/sampler条件とcutoffを定義し、CPUベイクとRayQuery結果を同じalpha判定へ照合すること。未知セルはAnyHitへ送るか、別のnon-opaque処理で確定する。固定マスクデモを実用のalpha cutoutとして扱わない。
