@@ -100,3 +100,9 @@ AVX2倍精度packetでは、`s` と `q` の2回のベクトル除算を、逆数
 一次・固定二次レイ、1面tail、頂点/辺/内部面上/平行の24,704照合では、元のdoubleスカラー交差とID・距離・法線が完全一致した。さらに長さ尺度1e-3〜1e6、細長さ比1e-2〜1e-6のparser受理11条件でも、各24,584照合でID・距離が完全一致した。これはBVH込みの速度倍率ではなく、レイから全三角形を走査するkernel区間だけの測定である。[全試行と実装条件](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#共有-determinant-の除算を一度にまとめる)・[条件probe JSON](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/triangle-packet-conditioning.json)
 
 BVH traversal込みでも同じ候補が得か確認するため、規則的な床4条件で逆数determinant packetを通常packetとpaired比較した。Core i7-13700KF、AVX2、30 process、同じ24,576 ray。比（逆数版/通常版）の中央値はgrid 16²/32²/64²/128²で1.003/1.003/1.022/1.016、各95% bootstrap区間は[0.980,1.041]/[0.943,1.039]/[0.981,1.068]/[1.000,1.070]だった。hit IDと距離はcoreと全rayで一致したが、kernel単独の短縮はtraversal込みでは観測できなかった。SIMD演算を減らしても枝判定や呼び出しの費用が残るため、局所kernelの短縮を描画全体へ外挿できない例である。[条件と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#逆数-determinant-をbvh葉へ入れる)
+
+### 葉packetの低稼働fallbackはsceneで変わる
+
+4-wide triangle packetで、純三角形BVH葉のサイズが閾値未満ならscalarへ戻した。不規則320三角形sceneはthreshold1でlane利用率0.748〜0.777、混在scene（320 triangles + 160 spheres + 160 quads）は三角形candidateのcoverageが0.247〜0.266、lane利用率0.705〜0.708だった。threshold4でlane枠は満杯になるが、packet対象は不規則sceneで120〜140件、混在sceneで16〜24件まで減り、残りをscalarで調べる。
+
+30 paired process×3 scene seedのthreshold/all-packet時間比中央値は、不規則sceneのthreshold2/3/4で0.999/1.017/1.007、混在sceneで0.997/0.980/1.004。run間の範囲は広く、seedによって有利な閾値も揃わない。thresholdを上げてlane効率だけを良くしても、仕事をscalarへ移す費用を回収するとは限らず、この範囲では汎用閾値を選べなかった。全閾値で24,576 rayのhit ID・距離・法線はbaselineと一致。[条件・全データ](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#葉の低稼働時にスカラーへ戻す)
