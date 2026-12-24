@@ -83,3 +83,6 @@ OMM の構築が高くても traversal が短い場合、GPU 構築だけの回�
 
 
 一様な opaque / transparent 領域が保守的に確定できれば、AnyHit へ進む候補そのものを省ける。したがって比較では、hit 数、候補数、shader invocation 数を分けて数える。候補を0にできても、mixed cutout の境界領域で同じ削減が得られるとは限らない。
+
+
+UV の wrap / clamp は同じ画像でも三角形上のアルファ領域を変え、unknown セルを通るレイ数も変える。比較では画像だけでなく sampler addressing と UV 範囲も固定し、別々の条件として扱う。
