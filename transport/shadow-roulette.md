@@ -83,3 +83,10 @@ v は影判定前には未知の場合がある。上界 B だけを使うか、
 高さで切った影線分の XZ 投影が触れる全セルは、包囲矩形のセルの部分集合。格子線との交点で線分を区切り、各区間と端点で触れるセルを列挙すれば、辺や角の接触も拾える。遮蔽物を保守的に登録した表で全セルが空なら追跡を省ける。浮動小数点で境界の側を確定できなければ両側を含めるか追跡に戻す。
 
 8×8の合成格子、253線分、占有確率0.1の例では、矩形で67本、通過セルで124本を省けた。矩形の累積和照会は4参照で済む一方、線分では横断セルに応じた処理が要る。平均セル数は矩形16.7826、線分7.9130。これは全列挙数であり、早期終了や GPU 時間は未測定。[実験111](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/111-closed-cell-supercover)では有理数の全セル交差と照合した。
+
+
+## 動く遮蔽物で累積和を更新する
+
+二次元累積和は1セルの変化で右下の全要素を更新する。Fenwick 木なら点更新と矩形照会はそれぞれ O(log²N)、累積和の矩形照会は4参照。128²で64反転、1024照会の例では累積和の更新238699要素に対し木1277要素、照会は4096対50050参照だった。整数の読み書き数の比較で、時間比ではない。
+
+途中に照会がなければ、同じセルの偶数回の反転を相殺できる。最終格子からの再構築は2N(N−1)加算。128²で4096回の全域反転では逐次16655427加算、再構築32512加算だった。NumPy CPU でコピーと更新を含めた計時では、256²の1024反転で再構築が逐次法より短かった。少数更新では逐次法も候補になる。GPU の並列走査や競合は未測定。複数物体が同じセルを覆う場合は被覆数の管理も必要。[更新比較](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/112-dynamic-occupancy-index)・[バッチ](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/113-batched-occupancy-updates)・[時間計測](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/114-occupancy-update-timing)。
