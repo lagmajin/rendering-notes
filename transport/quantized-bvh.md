@@ -135,4 +135,6 @@ BVH orderでtriangle属性を一度だけSoA配列へ並べ、leafのprefix inde
 
 Core i7-13700KF / MSVC Release、規則床4サイズ、各30 paired process、同じ24,576 rays。SoA/leaf packet時間比の中央値は512/2,048/8,192/32,768面で1.112/1.094/1.067/1.083、paired-bootstrap 95%区間は全て1を上回った。scene-wide SoAはleaf専用storageを17.5%減らし、BVH後のpacking時間も短かったが、query loopでは6.7〜11.2%遅かった。つまり連続属性配列の容量や変換効率が良くても、unaligned loadとindex復元込みの実走査が速いとは限らない。
 
-これは規則gridのCPU leaf loopに限る。mixed scene、別CPU、複数worker、全renderは未測定。[条件とpaired全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#per-leaf-aosoa4とscene-wide-soa)
+320 triangleの不規則sceneを3 seedで調べるとSoA/packet時間比中央値は1.122〜1.174で、全seedの95%区間が1より上だった。160 sphereと160 quadを加えたmixed sceneでは中央値1.016〜1.025、区間は1を含み速度差を確定できない。storage削減率は不規則sceneで32.9〜35.0%、mixedで56.6〜58.1%。build時間は6 sceneすべてSoA側が短かった。leaf traversalのSoA遅れは単純な格子だけではなく不規則triangleでも再現し、mixedではscalar workと低packet coverageのため差が小さくなる。
+
+これらは1 CPUのleaf loopであり、複数workerや全renderへの外挿はしていない。[条件とpaired全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#不規則・mixed-sceneでglobal-soaを確認)・[規則grid](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#per-leaf-aosoa4とscene-wide-soa)
