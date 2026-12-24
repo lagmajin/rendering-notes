@@ -69,3 +69,9 @@ DXR で影判定をすべて除く診断用 shader も試した。d=0.76/0.77で
 方向 n を単位ベクトルとすると、高さを n·p、上界を全箱頂点の内積最大値へ置き換えられる。線分を n·p≤H の半空間に切り、残りを n に直交する平面へ保守的に投影する。投影矩形の占有が空なら交差はない。40箱・1200線分の合成例で7方向とも誤省略0。+x では全射影409本からクリップ後748本へ増えた。方向ごとに索引が必要で、厳密な浮動小数点誤差とGPU費用は別途検証が必要。
 
 [局所高さの検証](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/330-local-height-max)・[任意方向の検証](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/331-directional-height-bound)。
+
+## 複数方向の局所高さを併用する
+
+各方向の射影セルに高さ上界を持たせ、線分を区間に分けて全区間が空か調べる。どれか一方向で全区間の非交差が証明できれば、残る方向の照会を省ける。方向順序は実数上の判定集合を変えず、早期終了までの照会数を変える。
+
+42箱、800線分の合成例では +y のみで204本、4方向で409本を空と判定し、直接交差の誤省略は0。順序を変えると表参照18844回が19436回になった。索引構築と方向ごとの保存量が増え、GPU時間や丸めを含む厳密保証は未評価。[検証](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/332-combined-height-directions)。
