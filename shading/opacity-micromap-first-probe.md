@@ -29,3 +29,12 @@ level 1 の4セルに透明と不透明を割り当て、境界を避けたレ�
 - ここで使った1 bit/セルは形式上の符号量であり、実際のGPUメモリ削減量や性能比ではない。
 
 参照: [Microsoft DirectX Raytracing Functional Spec: Opacity micromaps](https://microsoft.github.io/DirectX-Specs/d3d/Raytracing.html#opacity-micromaps)、[Opacity micromap encoding](https://microsoft.github.io/DirectX-Specs/d3d/Raytracing.html#opacity-micromap-encoding)。
+
+## 双線形アルファの内部をどう保証するか
+
+線形補間のテクスチャでは、三角形の頂点だけを調べても内部の閾値越えを見落としうる。mip 0、clamp、双線形補間を固定する場合、セルの UV を覆う矩形を作り、texel center の境界で矩形を分けられる。各小矩形ではアルファは u、v の双線形関数になる。片方を固定すると他方に対して線形なので、最小・最大は四隅のいずれかにある。三角形の外側も含めるため、分類が余分に unknown になる場合がある。
+
+閾値より十分上なら不透明、十分下なら透明とし、残りは元のアルファ判定に回す。例えば2×2画像で値が行順に 1, 0, 0.25, 0.85、閾値0.35なら、UVを重心座標の後ろ二成分とする level 1 の4セルのうち2セルを不透明に分類できる。面積一様な256レイを全セル unknown と比較すると、候補判定は256回から128回へ減る試算になる。境界と数値精度の扱いを別途確認する必要がある。
+
+候補の半減は走査時間の半減を意味しない。ベイク、構築、配列の保存、残った候補のテクスチャ読み出しが費用になる。wrap、異方性フィルタ、可変 mip を使う場合は参照領域を再定義する。補間精度の余裕も対象機器で検証する。
+
