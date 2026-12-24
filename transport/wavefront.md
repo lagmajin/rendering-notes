@@ -100,6 +100,8 @@ AVX2の箱判定でrayごとの逆方向を先に計算して除算を乗算へ�
 
 any-hitでは遮蔽がわかったlaneのstackを捨てて、次rayへ即時refillする。random originからのfinite segment 8192本、Core i5-13600KF、3 scene×30 process pairで、遮蔽率はCornell 29.8%、36灯/terrain 52.6%。fixed/refill lane fillは56.8/100%、63.5/100%、57.9/100%。refill/fixed時間比中央値は0.746 [95%: 0.741–0.755]、0.740 [0.733–0.744]、0.717 [0.713–0.733]。BVH8比はCornell 0.949 [0.943–0.961]と約5%短いが、36灯1.186、terrain1.134と遅い。これは面上からlightへ向かう実shadow ray streamではないため、Cornellの逆転は限定したany-hit分布に限る。[条件と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md#traversal終了laneへstreamの次rayを補充する)
 
+実際に`trace`が作るshadow streamをseed123・2 spp・depth6・power light selectionでcaptureし、3 scene・各30 process pairで再生した。blocked率はCornell/36灯/terrainで8.1/8.8/8.7%、fixed packet fillは97.2/74.7/58.1%。refill/fixed時間比は1.091 [95%: 1.068–1.104]、0.928 [0.908–0.957]、0.762 [0.762–0.780]で、実rayでも低lane fillのsceneは短縮したがfillの高いCornellは遅くなった。全sceneでBVH8より1.61〜1.88倍かかるため採用根拠ではない。これはcapture ray replayのintersection loopで、full renderの速度比ではない。[capture条件と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md#path-tracingからcaptureした実shadow-stream)
+
 参考資料:
 - [Embree API: packet interfaces と coherent / incoherent flags](https://github.com/RenderKit/embree)・[ライセンス](https://github.com/RenderKit/embree/blob/master/LICENSE.txt)
 - [OSPRay README: ISPC、Embree、tasking と対応 ISA](https://github.com/RenderKit/ospray)・[ライセンス](https://github.com/RenderKit/ospray/blob/master/LICENSE.txt)
