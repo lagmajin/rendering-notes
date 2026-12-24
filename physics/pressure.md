@@ -198,3 +198,10 @@ bᵀA⁻¹b は任意の y について 2bᵀy−yᵀAy 以上。y₀=(GᵀG)⁻
 零 Dirichlet の定係数差分では、正規直交 DST-I でラプラシアンを対角化できる。長さ n の列を長さ 2(n+1) に奇拡張し、DFT の虚部に −1/√(2(n+1)) を掛けると同じ変換になる。2D の密な正弦行列積は O(n³)、FFT 経由は O(n² log n) が目安。密な正弦行列の保存を省けるが、奇拡張と複素作業領域が要る。
 
 単一スレッド BLAS の NumPy 比較では、両解の相対差は約1e−15。FFT 長512と514では因数分解が異なり、特に514は遅かった。測定サイズでは密変換より速い求解は確認できなかった。格子を変えると差分問題も変わるので、FFT 長だけで格子を変更できない。専用 DST や GPU は未測定。[実験319](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/319-fft-dirichlet-inverse)に時間と残差を記録した。
+
+
+## 定係数逆作用を可変係数の前処理に使う
+
+A=GᵀCG、A₀=GᵀG、m≤Cᵢ≤M なら mA₀≤A≤MA₀。A₀⁻¹ で前処理した対称作用素の固有値は [m,M] に入り、条件数は M/m 以下となる。定係数の逆作用は零 Dirichlet 差分なら正弦変換で適用できる。
+
+127²、係数対比100、相対残差1e−6の合成例では Jacobi 360反復に対し FFT 前処理29反復。FFT は1回の費用が大きく、反復数だけでは総時間を決められない。CPU NumPy の構築・最終検査込み時間を[実験320](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/320-fft-preconditioner-cost)に記録した。係数の層構造や GPU は未測定。
