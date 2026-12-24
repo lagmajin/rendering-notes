@@ -18,6 +18,7 @@
 | 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md)・[光源と影レイの終点誤差](transport/shadow-roulette.md#影レイの終点を少し縮めても光源に当たるのはなぜか)・[終端と空領域でのレイ省略](transport/shadow-roulette.md#最後の反射レイは光源の抽選で代用できるか) |
 | 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md) |
 | 光輸送 | [影を調べる前に、直接光の寄与をどこまで抑えられる？](transport/shadow-contribution-bound.md) |
+| 光輸送 | [高さ上界と空の XZ 格子で影判定を省ける条件](transport/shadow-empty-prefix.md) |
 | 光輸送 | [BVH の箱を量子化するとき、交差を取りこぼさないには？](transport/quantized-bvh.md)・[最近の候補だけ再交差する落とし穴](transport/quantized-bvh.md#最も近い候補だけ倍精度で調べ直せば十分か) |
 | 光輸送 | [クラスタ化した加速構造は何回使うと得か](transport/clustered-as-cost.md) |
 | 光輸送 | [ガウス積分に可視性の段差があるとき、境界で分けられるか](transport/gaussian-visibility-quadrature.md) |
