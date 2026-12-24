@@ -128,3 +128,9 @@ Embreeを使うフルrenderで、64²の36灯sceneをspp 5/8/9、6 seed、各7 r
 影rayはpixel単位queueをflushする。width8のpacket lane fillは5/8/9 spp条件で73.1/79.8/81.5%。9 sppではscalar比1.082 [95%: 1.070–1.191]で速かった。tailを4未満/8未満ならscalarへ戻す方式も1.093 [1.038–1.159] / 1.086 [1.048–1.130]。ただし5/8 sppでは区間が1をまたぐ条件が多く、閾値が常に得とは言えない。tail<8はpacket fillを100%へ上げる代わりに約1.06–1.18万rayをscalarへ戻すため、packet稼働率単体で費用を表せない。
 
 bounce rayは同じ実装で単発のまま。CPU packetとray classごとのqueueは、同一レンダーでも仕事の集め方が異なる。これは1 scene・単一worker・Embree APIの測定で、自作BVHに複数ray traversalを足した結果や他sceneへの一般則ではない。[全trial、lane count、再現コード](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/embree/packet-spp-tail.json)
+
+## AVX2で4 rayの現在nodeを束ねてもBVH8を置き換えられるか
+
+自作BVHのbinary nodeを4 ray laneが別々に辿り、各roundで4つのnode boundsをgatherしてAVX2比較するprobeを作った。Cornell、36灯、294,912 triangle地形でcamera ray 16,384本とrandom ray 8,192本を別々に30 process pair。active node-lane fillはcamera 86.6〜100%、random 58.7〜81.6%。4-ray packetはbinary scalar traversalよりcameraで6〜24%短い条件があったが、既存のAVX2 BVH8 traversalより全6条件で50〜88%長かった。幅8がnode fanoutを2段まとめる効果と、rayごとのstack/bounds gatherの費用が、lane利用率だけで決められないことを示す。
+
+全generated rayでhit ID・距離・法線がbinary scalar、4-ray packet、BVH8の三方式一致し、軸parallel rayと1〜12 rayの端数も照合した。測定はleaf intersection loopで、ray streamの再配置・shade・全renderは含めない。[条件、全標本、probe](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md)
