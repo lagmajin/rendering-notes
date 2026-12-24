@@ -24,6 +24,7 @@
 | 光輸送 | [ガウス積分に可視性の段差があるとき、境界で分けられるか](transport/gaussian-visibility-quadrature.md) |
 | 光輸送 | [三線形セルの光学深さを2点で求めるには](transport/trilinear-optical-depth.md)・[疎格子の保存量](transport/trilinear-optical-depth.md#疎な密度場なら格子の保存量も減るか)・[列積分の共有と可変終点](transport/trilinear-optical-depth.md#平行な光線の列積分を隣の画素と共有できるか) |
 | 光輸送 | [中点則の外挿で積分の主誤差を消すには](transport/quadrature-extrapolation.md) |
+| 光輸送 | [周期位相は三角関数の前に剰余へ縮約できるか](transport/periodic-phase-fp32.md) |
 | 光輸送 | [層の多重散乱を反射・透過の合成に移す](transport/layer-doubling.md) |
 | 光輸送 | [鏡を動かしていないのに映り込みが滑るのはなぜか](transport/mirror-reprojection.md)・[履歴重みの集計容量](transport/mirror-reprojection.md#履歴の重みを選ぶのに何色分の記憶が要るか)・[光量変化と再利用](transport/mirror-reprojection.md#光量が半分になったとき過去を何枚使えるか)・[中心レイと細線の見落とし](transport/mirror-reprojection.md#鏡に映る細線を中心レイだけで見つけられるか)・[予備レイの損益分岐](transport/mirror-reprojection.md#細線を探す予備レイが割に合う条件) |
 | 光輸送 | [ボリューム散乱の角度積分は掛け算になるか](transport/hg-spherical-harmonics.md) |
