@@ -78,7 +78,9 @@ GPU の pbrt-v4 WavefrontPathIntegrator は別の問題を扱う。反射や交�
 
 GPU の最初の段階分割として、512² の一次レイ生成と交差・normal/roughness 出力を2 dispatchに分けた。RTX 4070 Ti の3シーン×3 seed、各31回のresident dispatchで、inline probe比の速度中央値は 0.434 倍（分割版は2.30倍の時間）。PFM全成分は9組で一致した。分割版は32 byte/レイ、合計8 MiBのバッファと UAV barrier を追加し、この単純な固定レイ workload では速くならなかった。経路長や材質が混在する完全な wavefront path tracing の効果を測った結果ではない。[条件と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/wavefront-primary.md)
 
-次の比較では、レイの生成・分類・パケット充填・交差・結果の戻しを同じ計測範囲に入れる。GPU のキュー方式は全体 dispatch 時間に加え、キュー容量、空き枠、同期、メモリ往復を記録する。パケット幅やキュー方式の採用は、理論上のレーン数で決めず実機の処理全体で決める。
+この段階分割にhit画素IDのatomic compactionを加えたproducerも測った。各hitが `InterlockedAdd` で32-bit ID列の位置を予約する。512²では最大1 MiBを確保し、many_lights の一次hitは 220,310 / 262,144（84.0%）だった。Cornellとspecularは全画素hit。AOVは元のinlineと9組すべてで全成分一致した。GPU dispatch中央値は非圧縮段階版 0.07782 ms に対し、compaction producerは 0.06246 ms（比 1.258）で、追加atomicを含む版がこの計測では短かった。ただしこれは予想外の測定結果であり、atomicが一般に速いとは言えない。queueを後段で消費せず、最大容量を確保したままのproducerだけなので、実用的なメモリ削減やpath tracing全体の利益はまだ示していない。consumer dispatch、キュー走査、bounceごとの経路状態を含めて再測定する必要がある。[条件と標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/wavefront-primary.md)
+
+次の比較では、compact queueをshade段で消費し、レイの生成・分類・キュー充填・交差・結果の戻しを同じ計測範囲に入れる。GPU のキュー方式は全体 dispatch 時間に加え、キュー容量、空き枠、同期、メモリ往復を記録する。パケット幅やキュー方式の採用は、理論上のレーン数で決めず実機の処理全体で決める。
 
 参考資料:
 - [Embree API: packet interfaces と coherent / incoherent flags](https://github.com/RenderKit/embree)・[ライセンス](https://github.com/RenderKit/embree/blob/master/LICENSE.txt)
