@@ -81,3 +81,9 @@ DXR で影判定をすべて除く診断用 shader も試した。d=0.76/0.77で
 セル最大の四分木では、変化した葉とその祖先を更新すれば全木の再構築を省ける。削除時に真の最大が分からないなら古い値を残して上界として使い、定期的に再構築する方法もある。古い値は真値以上なので誤省略を生まず、空と証明できる件数を減らし得る。
 
 32²格子、80箱、40移動の例で全木再構築54600書込に対し正確な点更新571書込。遅延上界では5725書込、空と証明できた照会は324から319へ減った。変更セル検出費はこの比較に含まない。別の64²例ではセルごとの箱辞書も比較し、更新と照会を含むCPU時間を[検証](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/334-height-index-update-cost)した。辞書保持費とGPU競合は別途評価が必要。[木の検証](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/333-dynamic-height-tree)。
+
+## 整数格子で方向別判定を検証する
+
+座標と方向ベクトルが整数なら、内積と高さ上界を整数で計算できる。直交射影基底の正規化は空判定には不要。線分と高さ平面の交点は有理数で表し、閉セル境界を両側に登録すれば、丸めのない参照判定を作れる。整数積のビット幅と座標変換の外向き丸めは実装時に確認する。
+
+36箱、700線分で有理数スラブ法と照合し、3方向の誤省略は0。軸方向では全射影の空判定0本、クリップ後23本だった。任意のFP32入力とGPU交差器の一致はこの検証では保証されない。[検証](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/335-integer-directional-bound)。
