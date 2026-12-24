@@ -238,3 +238,9 @@ Woodbury で Z=A₀⁻¹V を保存すると、階数 k の更新に対して基
 正定値 A₀ から vvᵀ を引くと、A=A₀¹ᐟ²(I−wwᵀ)A₀¹ᐟ²、w=A₀⁻¹ᐟ²v。従って h=vᵀA₀⁻¹v<1 が正定値の必要十分条件。逆作用の補正には 1−h で割る項があり、h が1に近いと丸めが増幅する。合成例では 1−h≈1e−12 で相対残差が数e−6になった。小さな正の計算値だけでは認証できない。
 
 複数列 V の減算では H=VᵀA₀⁻¹V の最大固有値が1未満なら、かつそのときに限り正定値。半正定値 H の上界には trace(H) と最大絶対行和を使える。各対角が1未満でも列が重複すれば最大固有値は1を超え得る。上界が1以上でも不定とは限らないので、小行列の分解へ進む。逆作用と内積の丸めを含む厳密な判定には別の誤差境界が要る。[一面](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/325-downdate-stability)・[複数面](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/326-downdate-rank-certificate)。
+
+## 近似逆作用の残差で減算を判定する
+
+A₀ が正定値で λmin(A₀)≥a>0、R=V−A₀Z とする。H=VᵀA₀⁻¹V は L+RᵀA₀⁻¹R と等しく、L=VᵀZ+ZᵀV−ZᵀA₀Z。従って H≤L+RᵀR/a。右辺の最大固有値が1未満なら A₀−VVᵀ は正定値となる。逆作用を完全に解く前でも、残差の二次項で上界を作れる。
+
+合成例では真の最大固有値0.95、15²の層状系で16反復後の二次上界が0.983620、残差に線形なノルム上界が8.147589だった。上界が1以上なら不定とは断定できない。丸め誤差を含む認証には作用素と内積の誤差境界も必要。[数値検証](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/327-inexact-gram-certificate)。
