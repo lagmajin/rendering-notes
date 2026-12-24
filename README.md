@@ -165,6 +165,7 @@
 
 | 分野 | ノート |
 |---|---|
+| シェーディング | [斜めの床ではレイの幅をそのまま mip に使えるか](shading/ray-cone-footprint.md) |
 | シェーディング | [水面の凹凸を作るのに、立体ノイズを6回読む必要はある？](shading/noise-gradient.md) |
 | シェーディング | [透明な三角形の細部を、レイごとの AnyHit なしで判定できる？](shading/opacity-micromap-first-probe.md) |
 | シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
