@@ -106,3 +106,9 @@ BVH traversal込みでも同じ候補が得か確認するため、規則的な�
 4-wide triangle packetで、純三角形BVH葉のサイズが閾値未満ならscalarへ戻した。不規則320三角形sceneはthreshold1でlane利用率0.748〜0.777、混在scene（320 triangles + 160 spheres + 160 quads）は三角形candidateのcoverageが0.247〜0.266、lane利用率0.705〜0.708だった。threshold4でlane枠は満杯になるが、packet対象は不規則sceneで120〜140件、混在sceneで16〜24件まで減り、残りをscalarで調べる。
 
 30 paired process×3 scene seedのthreshold/all-packet時間比中央値は、不規則sceneのthreshold2/3/4で0.999/1.017/1.007、混在sceneで0.997/0.980/1.004。run間の範囲は広く、seedによって有利な閾値も揃わない。thresholdを上げてlane効率だけを良くしても、仕事をscalarへ移す費用を回収するとは限らず、この範囲では汎用閾値を選べなかった。全閾値で24,576 rayのhit ID・距離・法線はbaselineと一致。[条件・全データ](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#葉の低稼働時にスカラーへ戻す)
+
+### AVX2 aligned load は packet の型で保証する
+
+AVX2 の `_mm256_load_pd` は読み出し元の32-byte alignmentを要求する。配列の実アドレスが偶然揃うことに頼らず、packet型へ `alignas(32)` を付け、`alignof(Packet)` と `sizeof(Packet)` の32-byte整合を `static_assert` で固定する。C++17以降の標準アロケータを使う `std::vector<Packet>` は over-aligned な要素型のalignmentを扱えるが、probeでは先頭アドレスも実行時確認すると契約違反を早く検出できる。
+
+三角形4面packetでは型alignmentを32-byteにしても要素サイズは512 bytes（4面あたり128 bytes）のまま。MSVC Releaseのfocused probeでalignment 32を確認し、24,704交差がdouble scalar基準と一致した。BVH混在probeも24,576 rayで一致した。これは不正なaligned loadを防ぐための正しさ・移植性の確認で、速度向上の測定ではない。[実装条件](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#avx2-load-の-alignment)
