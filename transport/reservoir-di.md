@@ -132,7 +132,7 @@ CPU の倍精度で正の寄与が残っていても、GPU用の単精度 buffer
 
 実際の画像では一次レイ、材質評価、影、履歴共有などが混在する。画素被覆の誤差が支配的なら直接光の分散を下げても全体の MSE はあまり変わらない。候補数ごとに spp を振り、GPU 時間と同期込み時間を別々に記録する。独立した高 spp 参照を二枚用意すると、画像 X の誤差を (X−A)(X−B) で評価できる。A と B が独立で不偏、X とも独立なら期待値は真の画像に対する二乗誤差になる。有限標本では負の値も生じる。
 
-RTX 4070 Ti、64²、深度4、NEE 16 spp と RIS M=8 10 sppをseed 101〜112で比較した。seedで実行順を入れ替え、12 seed中6 seedずつ各方式が先になるようにした。各画像は7 resident GPU timestampの中央値。両方式のGPU時間比 RIS/NEE は Cornell 1.011 [seed比5–95%: 0.994, 1.025]、36灯0.993 [0.986, 1.005]で近かった。2048 spp参照画像2枚とのnormalized cross-MSEは Cornell 0.01008→0.01479、36灯0.02633→0.03731。seed単位paired bootstrapのRIS/NEE比95%区間はそれぞれ[1.328,1.620]、[1.335,1.506]だった。この2 sceneでは固定sppでM=8の分散が下がっても、同程度のGPU時間ではNEEより誤差が大きい。候補評価費が出力sppを減らす効果を無視できない例だが、12 seedと静的な2 sceneに限る。比較条件と全標本は[公開研究記録](https://github.com/lagmajin/raytracing-research/blob/main/docs/restir-di.md#gpu%E6%99%82%E9%96%93%E3%82%92%E3%81%9D%E3%82%8D%E3%81%88%E3%81%9Fm8-ris-%E3%81%A8-nee)を参照。
+RTX 4070 Ti、64²、深度4、NEE 16 spp と RIS M=8 10 sppをseed 101〜112で比較した。seedで実行順を入れ替え、12 seed中6 seedずつ各方式が先になるようにした。各画像は7 resident GPU timestampの中央値。GPU時間比 RIS/NEE は Cornell 1.011 [seed比5–95%: 0.997, 1.025]、36灯0.995 [0.984, 1.005]。wall時間比はそれぞれ0.973 [0.841, 1.179]、0.993 [0.909, 1.106]でseed間の幅が広く、同期・読戻し込み時間の優劣は決められない。2048 spp参照画像2枚とのnormalized cross-MSEは Cornell 0.01008→0.01479、36灯0.02633→0.03731。seed単位paired bootstrapのRIS/NEE比95%区間はそれぞれ[1.328,1.620]、[1.335,1.506]だった。この2 sceneでは固定sppでM=8の分散が下がっても、同程度のGPU時間ではNEEより誤差が大きい。候補評価費が出力sppを減らす効果を無視できない例だが、12 seedと静的な2 sceneに限る。比較条件と全標本は[公開研究記録](https://github.com/lagmajin/raytracing-research/blob/main/docs/restir-di.md#gpu%E6%99%82%E9%96%93%E3%82%92%E3%81%9D%E3%82%8D%E3%81%88%E3%81%9Fm8-ris-%E3%81%A8-nee)を参照。
 
 ## 同じ局所代表を選んだとき影をもう一度調べる必要はあるか
 
