@@ -205,3 +205,8 @@ bᵀA⁻¹b は任意の y について 2bᵀy−yᵀAy 以上。y₀=(GᵀG)⁻
 A=GᵀCG、A₀=GᵀG、m≤Cᵢ≤M なら mA₀≤A≤MA₀。A₀⁻¹ で前処理した対称作用素の固有値は [m,M] に入り、条件数は M/m 以下となる。定係数の逆作用は零 Dirichlet 差分なら正弦変換で適用できる。
 
 127²、係数対比100、相対残差1e−6の合成例では Jacobi 360反復に対し FFT 前処理29反復。FFT は1回の費用が大きく、反復数だけでは総時間を決められない。CPU NumPy の構築・最終検査込み時間を[実験320](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/320-fft-preconditioner-cost)に記録した。係数の層構造や GPU は未測定。
+
+
+## 係数配置で前処理の利得は変わる
+
+定係数逆作用の前処理に対する固有値範囲 [m,M] は、面係数の配置に依存しない。反復数は固有値分布と右辺にも依存する。同じ係数集合を並べ替えた63²の例では、対比1000の無作為配置で Jacobi 360、FFT 147反復。層配置では Jacobi 178、FFT 228反復となった。両方で真残差1e−6を確認した。実時間はこの実験では測っていない。[実験321](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/321-coefficient-topology)。
