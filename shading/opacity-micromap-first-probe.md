@@ -97,3 +97,11 @@ OMM array と BLAS を単独プローブで検証した後、通常の compute r
 固定 level 1 マスク `0x05` を Cornell の全 quad 三角形に適用した64×64、1 sppの一回描画では、通常画像と2,560画素で差が出た。これは透明サブ三角形を traversal が除外した結線確認で、アルファテクスチャの正しさや画質向上を示さない。面光源も同じ固定マスクで切れるため、最終の材質・UV対応に使う設定ではない。RTX 4070 TiではOMM array resource widthは640 Bだった。単発GPU時間は性能比較に使っていない。
 
 この足場の次は頂点UV、texture/sampler条件とcutoffを定義し、CPUベイクとRayQuery結果を同じalpha判定へ照合すること。未知セルはAnyHitへ送るか、別のnon-opaque処理で確定する。固定マスクデモを実用のalpha cutoutとして扱わない。
+
+## 合成 alpha texture まで同じ判定にする
+
+2×2のR32_FLOAT画像を線形clampで読み、level 1の各セルを保守的に透明・不透明・unknownへ分けると、unknownだけRayQuery candidateで同じalpha判定に回せる。64×64画像を同一seedで描いたOMM付き経路と通常のalpha-cutout経路が全成分一致すれば、ベイク分類がcutoff判定を変えていないことを確認できる。
+
+固定2×2画像・barycentric UVでは独立GPU probeの256 rayでhit数186を保ち、ベイク候補128件だった。全unknown OMMと通常の非OMM候補は256件。ここでは候補通知を半減できたが、画像一致や候補削減だけから全レンダラーの時間短縮は言えない。実測renderのGPU時間は単発値で、性能比較はしていない。これは合成textureと固定UVに限る結果で、任意mesh UV、mip、アドレス方式、材質ごとの共有を検証していない。
+
+[実行条件・画像差・測定JSON](https://github.com/lagmajin/raytracing-research/blob/main/docs/omm-probe.md#dxr-renderer-への-traversal-結線デモ)
