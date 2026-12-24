@@ -96,7 +96,7 @@ OMM array と BLAS を単独プローブで検証した後、通常の compute r
 
 固定 level 1 マスク `0x05` を Cornell の全 quad 三角形に適用した64×64、1 sppの一回描画では、通常画像と2,560画素で差が出た。これは透明サブ三角形を traversal が除外した結線確認で、アルファテクスチャの正しさや画質向上を示さない。面光源も同じ固定マスクで切れるため、最終の材質・UV対応に使う設定ではない。RTX 4070 TiではOMM array resource widthは640 Bだった。単発GPU時間は性能比較に使っていない。
 
-この足場の次は頂点UV、texture/sampler条件とcutoffを定義し、CPUベイクとRayQuery結果を同じalpha判定へ照合すること。未知セルはAnyHitへ送るか、別のnon-opaque処理で確定する。固定マスクデモを実用のalpha cutoutとして扱わない。
+固定マスクの後段では合成2×2 textureをRayQueryへ結線し、unknownを同じalpha判定で確定するところまで確認した。未知セルはAnyHitへ送るか、別のnon-opaque処理で確定する。現在の合成例を実用のalpha cutoutとして扱わず、次はmaterialごとのtexture・mesh UV・mipと更新費用をつなぐ。
 
 ## 合成 alpha texture まで同じ判定にする
 
