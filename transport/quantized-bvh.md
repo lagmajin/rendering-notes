@@ -111,13 +111,13 @@ BVH traversal込みでも同じ候補が得か確認するため、規則的な�
 
 AVX2 の `_mm256_load_pd` は読み出し元の32-byte alignmentを要求する。配列の実アドレスが偶然揃うことに頼らず、packet型へ `alignas(32)` を付け、`alignof(Packet)` と `sizeof(Packet)` の32-byte整合を `static_assert` で固定する。C++17以降の標準アロケータを使う `std::vector<Packet>` は over-aligned な要素型のalignmentを扱えるが、probeでは先頭アドレスも実行時確認すると契約違反を早く検出できる。
 
-三角形4面packetでは型alignmentを32-byteにしても要素サイズは512 bytes（4面あたり128 bytes）のまま。MSVC Releaseのfocused probeでalignment 32を確認し、24,704交差がdouble scalar基準と一致した。BVH混在probeも24,576 rayで一致した。これは不正なaligned loadを防ぐための正しさ・移植性の確認で、速度向上の測定ではない。[実装条件](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#avx2-load-の-alignment)
+三角形4面packetでは型alignmentを32-byteにしても要素サイズは512 bytes（4面あたり128 bytes）のまま。MSVC Releaseのfocused probeでalignment 32を確認し、24,704交差がdouble scalar基準と一致した。BVH混在probeも24,576 rayで一致した。葉の端数packetは`faces.size()`由来のactive-lane maskでmetadata参照を制限し、padding値に依存しない。これは不正なaligned loadと無効lane参照を防ぐ正しさ・移植性の確認で、速度向上の測定ではない。[実装条件](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#avx2-load-の-alignment)
 
 ### BVH葉の交差metadataをpacketと重複して持たない
 
 4-wide triangle packetが交差に使う幾何情報を保持しているなら、同じ葉にscalar fallback用の全 `FaceData` を重ねて保存する必要があるか確認したい。IDとhit normalだけを別metadataにすれば、AVX2 packetを維持したまま葉の追加配列を減らせる。今回の型では full record はID+`FaceData`で88 B/triangle、compact recordはID+normalで32 B/triangle。packetの128 B/triangleを含めると葉専用配列は216から160 B/triangleとなり、56 B（25.9%）減る。32,768面では1,835,008 B（1.75 MiB）を節約した。
 
-Core i7-13700KF / MSVC Releaseの固定床gridでは、packet4 traversal時間のcompact/full比中央値は512/2,048/8,192/32,768面で1.025/0.979/0.991/0.951。bootstrap区間は最後のサイズだけ[0.923, 0.992]と1未満だったが、同サイズのpaired比も0.689〜1.147に散った。小さい3条件の区間は1を含む。したがってこの測定から安定した速度利得は主張できず、観測があるのはleaf専用メモリの削減である。
+Core i7-13700KF / MSVC Releaseの固定床gridで、active-lane maskを明示したkernelを再測定した。packet4 traversal時間のcompact/full比中央値は512/2,048/8,192/32,768面で0.978/0.997/0.974/1.010。4サイズともbootstrap 95%区間が1を含み、32k面で前回見えた速度短縮は再現しなかった。leaf専用メモリの25.9%削減は同じままなので、速度ではなく容量差を結果として残す。
 
 build時間の差は配置だけの効果ではない。full版はleafへ `FaceData` を再計算・複製し、compact版はBVH構築済みscene配列のnormalを再利用した。変形後の再build費、全render時間、複数threadは未測定。比較条件とpaired全標本: https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#葉packetの重複facedataを省く
 
@@ -125,6 +125,6 @@ build時間の差は配置だけの効果ではない。full版はleafへ `FaceD
 
 三角形のGram determinant `det = uu*vv - uv*uv` は幾何形状が固定なら事前計算できる。4-wide packetへdoubleを1 laneあたり1つ持つと32 B/packetを使うため、交差時のSIMD乗算2回と減算1回で置き換える案を測った。packet本体は512 Bから480 B、compact leaf全体では160 B/triangleから152 B/triangleになり、leaf専用storageを5%削減した。32,768三角形で256 KiBの差だった。
 
-Core i7-13700KF、MSVC Release、規則床4サイズ、各30 paired process・同一24,576 raysのleaf traversal計測では、再計算/保存時間比の中央値は0.989〜1.008。全サイズのpaired-bootstrap 95%区間が1を含み、速度短縮は確認できなかった。一方、固定条件内の全rayでhit ID・距離・法線は完全一致した。従ってこの条件では「小さいpacketが速い」とは言えず、確かな差は保存容量だけ。
+Core i7-13700KF、MSVC Release、規則床4サイズ、各30 paired process・同一24,576 raysのleaf traversal計測をactive-lane mask追加後に再実行した。再計算/保存時間比の中央値は1.021/1.000/0.996/1.014で、4サイズすべてのpaired-bootstrap 95%区間が1を含む。保存量は減るが速度短縮は確認できなかった。固定条件内の全rayでhit ID・距離・法線は完全一致した。
 
 これはAVX2 doubleと固定規則格子の測定で、別CPU、複数worker、全render、動的形状更新は未評価。再計算値とpaired全標本: https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#determinantを保存せず葉走査で再計算する
