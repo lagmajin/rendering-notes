@@ -96,6 +96,8 @@ CPUの4-ray AVX2 binary-BVH traversalでも、stackが残るray laneが3未満�
 
 AVX2の箱判定でrayごとの逆方向を先に計算して除算を乗算へ置き換える案を4-ray packetで比較した。公平な30 process pairでinverse packet/divide packet中央値はCornell camera/random 1.439/1.460、36灯 camera/random 1.284/1.136、terrain camera/random 1.037/1.028。各paired-bootstrap 95%区間が1を超え、全6条件で逆数版は遅かった。packet側ではnodeごとに6つのt値と保守幅を計算し、その費用がAVX2除算を外す利点を上回った。BVH8内のinverse/divideは全条件で区間が1を含み、差は未確定。bound差の減算・逆数・乗算の丸めを包む区間幅が要るため、演算数だけでは速度を予測できない。[条件と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md#レイ逆数の先計算はray-packetで得か)
 
+固定4-ray packetでstackが尽きたlaneへ次のrayを補充すると、random streamのlane fillは58.7〜81.6%から約100%へ上がった。固定packetに対する時間比中央値はCornell 0.861 [95%: 0.846–0.874]、36灯0.949 [0.930–0.973]、terrain0.804 [0.797–0.819]。一方cameraはCornell 0.961、terrain0.925まで短縮したが、36灯は1.013 [0.997–1.032]で差を判別できない。rayの進む組が変わることでcache/localityなどlane fill以外も変化するため、fillの上昇だけを速度に読み替えない。refillでもBVH8より1.33〜1.85倍の時間を要し、低稼働laneを使い切る方法の利点はbinary packet内に限られた。[条件と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md#traversal終了laneへstreamの次rayを補充する)
+
 参考資料:
 - [Embree API: packet interfaces と coherent / incoherent flags](https://github.com/RenderKit/embree)・[ライセンス](https://github.com/RenderKit/embree/blob/master/LICENSE.txt)
 - [OSPRay README: ISPC、Embree、tasking と対応 ISA](https://github.com/RenderKit/ospray)・[ライセンス](https://github.com/RenderKit/ospray/blob/master/LICENSE.txt)
