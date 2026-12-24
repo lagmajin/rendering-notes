@@ -224,3 +224,10 @@ A=GᵀCG、A₀=GᵀG、m≤Cᵢ≤M なら mA₀≤A≤MA₀。A₀⁻¹ で前
 基準の層状作用素 A₀ に対し、正の面係数変更を列にまとめて A=A₀+VVᵀ と書く。Z=A₀⁻¹V、H=I+VᵀZ を準備すれば、各右辺の解は A₀⁻¹b−ZH⁻¹VᵀA₀⁻¹b。前処理 CG でも正確な算術なら、恒等行列への階数 k の更新なので高々 k+1 反復となる。
 
 63²、4面変更、3右辺の例では Woodbury は基準解法7回、PCGは15回。64面では67対42回だった。Z は k n² 要素を保存し、H の分解と補正積も必要。右辺が多いほど準備を償却しやすい。正の変更に限る例で、時間は未測定。[実験323](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/323-layered-low-rank-update)。
+
+
+## 低ランク補正の準備費を償却する
+
+Woodbury で Z=A₀⁻¹V を保存すると、階数 k の更新に対して基準逆作用を準備時に k 回、右辺ごとに1回使う。Z の保存は k n²、補正積は各右辺 O(k n²)、小行列の分解は O(k³)。基準系を前処理とする CG は準備を省く代わりに右辺ごとに反復する。
+
+63²、64面変更の CPU 例では、1右辺では準備費込みの Woodbury が遅く、32右辺では速かった。解の真残差は両方式で1e−8以下。係数の更新ごとに Z の再構築が必要で、GPU やブロック右辺では境界が変わり得る。[実験324](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/324-woodbury-amortization)。
