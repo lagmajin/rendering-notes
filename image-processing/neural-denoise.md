@@ -243,3 +243,13 @@ RTX 4070 Tiで64×64の一様な合成テクスチャを入力にし、`RELAX_DI
 実装例と外部依存の固定条件は[研究リポジトリのNRDメモ](https://github.com/lagmajin/raytracing-research/blob/main/docs/nrd.md)を参照。
 
 実際のDXR `--probe 7` raw（64²）を同じwrapperへ渡す経路も追加した。NRDの `Shaders/NRD.hlsli` をビルド時に外部includeし、RELAX radiance/hit-distanceとnormal/roughnessのfrontend pack関数でtyped textureへ変換してからdispatchする。SDKソース自体はアプリ側リポジトリへ複製しない。RTX 4070 Tiではdiffuse/specularの2出力、計32,768個のRGBA half値がすべて有限で、18,460値が非ゼロだった。これは実AOVを通したdispatch出力の確認であり、参照画質や収束の検証ではない。raw AOVの一次材質分類はローブの診断近似、motionは0、行列も整合していないため、NRDの時間比較には使えない。
+
+### NRD の履歴を続けるだけで誤差は下がるか
+
+時間履歴の有効性は、NRDを複数フレーム呼べたことや出力が有限だったことだけでは判断できない。RTX 4070 Tiで64×64、`specular.rt` の4 spp入力を3枚用意し、静止カメラ、同一投影行列、motion=0でRELAX diffuse/specularを実行した。入力はseed 42000〜42002、参照は独立seedの1024 sppである。各画像の線形RGB相対RMSE `||x-r||₂/||r||₂` は、未処理で0.1742、0.1666、0.1565。NRD出力は履歴を続けた系列で0.5834、0.5505、0.3764、各フレームで履歴を再開した系列で0.5834、0.5101、0.5762だった。この条件ではNRD出力の誤差が未処理より大きく、履歴継続にも一貫した改善は見られない。
+
+これはNRD一般の品質を否定する結果ではない。一次材質種別によるradiance分割は正式なlobe分離でなく、motionはゼロ、ガイドやhit distanceにも近似がある。静止カメラでも4 spp間のノイズ標本は独立で、時間相関を作っていないため、履歴が有益な入力系列になっていない。実際の動的系列を評価する前に、同じ noisy input と正しいmotion、NRD規約に沿うAOVを用意し、SVGF・RELAX・REBLURを独立高spp参照と比較する必要がある。
+
+補助ガイドをサンプルパターンから独立させるため、probe用に画素中央の一次レイを別に1本追跡してnormal・depth・materialを取った。通常の4 spp出力とは同seedでbit一致したが、単発dispatchは通常0.101376 ms、probe 7は0.106496 msだった（この単発値だけなら+5.05%）。以前の9回測定の中央値は+1.06%であり、計時量子化や測定条件により差がある。したがって追加1レイの実時間費用をこの単発比から一般化できず、中央値・p95と解像度別の再測定が要る。データ量は4枚のfloat4 rawで64 bytes/画素、64²では256 KiB。
+
+実装と再現条件は[NRD研究メモ](https://github.com/lagmajin/raytracing-research/blob/main/docs/nrd.md)を参照。
