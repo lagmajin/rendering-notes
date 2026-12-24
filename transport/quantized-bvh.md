@@ -138,3 +138,9 @@ Core i7-13700KF / MSVC Release、規則床4サイズ、各30 paired process、�
 320 triangleの不規則sceneを3 seedで調べるとSoA/packet時間比中央値は1.122〜1.174で、全seedの95%区間が1より上だった。160 sphereと160 quadを加えたmixed sceneでは中央値1.016〜1.025、区間は1を含み速度差を確定できない。storage削減率は不規則sceneで32.9〜35.0%、mixedで56.6〜58.1%。build時間は6 sceneすべてSoA側が短かった。leaf traversalのSoA遅れは単純な格子だけではなく不規則triangleでも再現し、mixedではscalar workと低packet coverageのため差が小さくなる。
 
 これらは1 CPUのleaf loopであり、複数workerや全renderへの外挿はしていない。[条件とpaired全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#不規則・mixed-sceneでglobal-soaを確認)・[規則grid](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#per-leaf-aosoa4とscene-wide-soa)
+
+### BVH葉のAoSoA幅を増やすと隣接leaf共有で速くなるか
+
+4 triangle単位のAVX2交差kernelを保ったまま、leafごとの4-lane groupをAoSoA4/8/16 blockへ詰めた。幅8/16なら隣り合うleaf groupを同じblockにできるが、1 rayが読む範囲は各leafの4 laneのまま。Core i7-13700KF / MSVC Release / AVX2 double、512〜32,768 triangleの規則grid、同じ24,576 rays、各30 paired processで比べると、幅8/4時間比は1.020/1.029/1.012/1.024、幅16/4は1.003/0.992/0.965/1.000。全paired-bootstrap 95%区間が1を含み、安定した速度差は確認できなかった。
+
+storageは全幅で同じだった。block幅を広げるとblock個数が減る一方、triangle payloadの総bytesは変わらず、leafからblock/offsetを引く参照表が必要だからである。つまり隣接leafを同一cache blockへ並べる配置だけでは、この単一ray traversalの局所性改善を実測できなかった。複数rayを束ねた走査、別CPU、全描画では未評価。[全標本・実装](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#per-leaf-aosoa4816-blockを比較する)
