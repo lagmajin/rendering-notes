@@ -75,3 +75,9 @@ DXR で影判定をすべて除く診断用 shader も試した。d=0.76/0.77で
 各方向の射影セルに高さ上界を持たせ、線分を区間に分けて全区間が空か調べる。どれか一方向で全区間の非交差が証明できれば、残る方向の照会を省ける。方向順序は実数上の判定集合を変えず、早期終了までの照会数を変える。
 
 42箱、800線分の合成例では +y のみで204本、4方向で409本を空と判定し、直接交差の誤省略は0。順序を変えると表参照18844回が19436回になった。索引構築と方向ごとの保存量が増え、GPU時間や丸めを含む厳密保証は未評価。[検証](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/332-combined-height-directions)。
+
+## 動く箱の高さ上界
+
+セル最大の四分木では、変化した葉とその祖先を更新すれば全木の再構築を省ける。削除時に真の最大が分からないなら古い値を残して上界として使い、定期的に再構築する方法もある。古い値は真値以上なので誤省略を生まず、空と証明できる件数を減らし得る。
+
+32²格子、80箱、40移動の例で全木再構築54600書込に対し正確な点更新571書込。遅延上界では5725書込、空と証明できた照会は324から319へ減った。変更セル検出費はこの比較に含まない。別の64²例ではセルごとの箱辞書も比較し、更新と照会を含むCPU時間を[検証](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/334-height-index-update-cost)した。辞書保持費とGPU競合は別途評価が必要。[木の検証](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/333-dynamic-height-tree)。
