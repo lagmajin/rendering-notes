@@ -104,3 +104,10 @@ v は影判定前には未知の場合がある。上界 B だけを使うか、
 端点と高さが単位1/Sの整数で、座標が±8以内なら、d=b_y−a_y>0、u=clamp(H−a_y,0,d) として、128格子の x セル座標は ((a_x+8S)d+u(b_x−a_x))×128/(16Sd) となる。整数の床・天井で閉セル範囲を求められる。S=65536 では中間積と和は符号付き64ビットに収まる。
 
 10004例を有理数参照と照合して一致した。任意のFP32端点を最近接の固定小数点へ丸めると線分自体が変わる。格子外入力には別途誤差の囲い込みが必要。64ビット除算や変換のGPU時間は未測定。[実験116](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/116-integer-clipped-occupancy)。
+
+
+## 固定小数点区間と二段の占有索引
+
+格子外の FP32 入力を単位 1/S の整数区間 [floor(Sx),ceil(Sx)] に囲めば、端点の不確かさを保って高さクリップできる。高さ差の下限が正なら比の上限を使い、下限が非正なら全線分を使う。各軸は始点と上限比での補間の両端を囲む。S=65536 の5000例で最近接丸めは1例範囲不足、区間法は0例だった。1001例では全線分を使った。[実験117](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/117-quantized-interval-occupancy)。
+
+占有表を b×b タイルへ分け、局所累積和とタイル総和の累積和を保存すると、点更新は O(b²+(N/b)²)。矩形照会は完全なタイルを粗い表の4参照で処理し、境界タイルを個別に調べる。128²、b=16、64反転の例では全域表297164要素に対し二段6289要素を更新。100照会は小矩形で400→544参照、大矩形で400→3652参照。時間は未測定で、照会形状と更新頻度に応じて選ぶ。[実験118](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/118-tiled-occupancy-index)。
