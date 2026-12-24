@@ -98,6 +98,8 @@ AVX2の箱判定でrayごとの逆方向を先に計算して除算を乗算へ�
 
 固定4-ray packetでstackが尽きたlaneへ次のrayを補充すると、random streamのlane fillは58.7〜81.6%から約100%へ上がった。固定packetに対する時間比中央値はCornell 0.861 [95%: 0.846–0.874]、36灯0.949 [0.930–0.973]、terrain0.804 [0.797–0.819]。一方cameraはCornell 0.961、terrain0.925まで短縮したが、36灯は1.013 [0.997–1.032]で差を判別できない。rayの進む組が変わることでcache/localityなどlane fill以外も変化するため、fillの上昇だけを速度に読み替えない。refillでもBVH8より1.33〜1.85倍の時間を要し、低稼働laneを使い切る方法の利点はbinary packet内に限られた。[条件と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md#traversal終了laneへstreamの次rayを補充する)
 
+any-hitでは遮蔽がわかったlaneのstackを捨てて、次rayへ即時refillする。random originからのfinite segment 8192本、Core i5-13600KF、3 scene×30 process pairで、遮蔽率はCornell 29.8%、36灯/terrain 52.6%。fixed/refill lane fillは56.8/100%、63.5/100%、57.9/100%。refill/fixed時間比中央値は0.746 [95%: 0.741–0.755]、0.740 [0.733–0.744]、0.717 [0.713–0.733]。BVH8比はCornell 0.949 [0.943–0.961]と約5%短いが、36灯1.186、terrain1.134と遅い。これは面上からlightへ向かう実shadow ray streamではないため、Cornellの逆転は限定したany-hit分布に限る。[条件と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md#traversal終了laneへstreamの次rayを補充する)
+
 参考資料:
 - [Embree API: packet interfaces と coherent / incoherent flags](https://github.com/RenderKit/embree)・[ライセンス](https://github.com/RenderKit/embree/blob/master/LICENSE.txt)
 - [OSPRay README: ISPC、Embree、tasking と対応 ISA](https://github.com/RenderKit/ospray)・[ライセンス](https://github.com/RenderKit/ospray/blob/master/LICENSE.txt)
