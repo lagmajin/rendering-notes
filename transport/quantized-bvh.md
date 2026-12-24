@@ -95,6 +95,6 @@ FP32 の 6 座標は 24 バイトである。共有指数だけではこの条�
 
 4レーンの三角形判定で、各レーンの分子 `a` と `b` を同じ行列式 `det` で割るなら、`a/det` と `b/det` の代わりに `invdet=1/det` を一度求めて両方へ掛ける候補がある。実数演算では等価だが、有限精度では丸め位置が変わるため、境界のhit ID・距離を照合する必要がある。
 
-AVX2倍精度packetでは、`s` と `q` の2回のベクトル除算を、逆数ベクトル除算1回とベクトル乗算2回へ置換した。Core i7-13700KF / MSVC 19.51 Releaseで512面と2048面を測り、15 processそれぞれで7回の順序ランダム化測定を実施。kernel時間比（逆数版/通常版）の中央値は0.968と0.963、process比のbootstrap95%区間は[0.946, 0.984]と[0.914, 0.970]だった。したがってこの全走査kernelでは約3〜4%短くなった。512面ではprocess比の最小/最大が0.891/1.059で、個々のrunには揺れがある。
+AVX2倍精度packetでは、`s` と `q` の2回のベクトル除算を、逆数ベクトル除算1回とベクトル乗算2回へ置換した。Core i7-13700KF / MSVC 19.51 Releaseで512面と2048面を測り、30 processそれぞれで7回の順序ランダム化測定を実施。kernel時間比（逆数版/通常版）の中央値は0.969と0.945、process比のbootstrap95%区間は[0.954, 0.985]と[0.941, 0.959]だった。この全走査kernelでは約3〜6%短かった。process比の範囲はそれぞれ0.884〜1.069、0.899〜1.001で、個別runの揺れも残る。
 
-一次・固定二次レイ、1面tail、頂点/辺/内部面上/平行の24,704照合では、元のdoubleスカラー交差とID・距離・法線が完全一致した。ただし別の形状スケールや悪条件det、レンダラー全体での一致・短縮は未確認。これはBVH込みの速度倍率ではなく、レイから全三角形を走査するkernel区間だけの測定である。[全試行と実装条件](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#共有-determinant-の除算を一度にまとめる)
+一次・固定二次レイ、1面tail、頂点/辺/内部面上/平行の24,704照合では、元のdoubleスカラー交差とID・距離・法線が完全一致した。さらに長さ尺度1e-3〜1e6、細長さ比1e-2〜1e-6のparser受理11条件でも、各24,584照合でID・距離が完全一致した。これはBVH込みの速度倍率ではなく、レイから全三角形を走査するkernel区間だけの測定である。[全試行と実装条件](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#共有-determinant-の除算を一度にまとめる)・[条件probe JSON](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/triangle-packet-conditioning.json)
