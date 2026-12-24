@@ -128,3 +128,11 @@ build時間の差は配置だけの効果ではない。full版はleafへ `FaceD
 Core i7-13700KF、MSVC Release、規則床4サイズ、各30 paired process・同一24,576 raysのleaf traversal計測をactive-lane mask追加後に再実行した。再計算/保存時間比の中央値は1.021/1.000/0.996/1.014で、4サイズすべてのpaired-bootstrap 95%区間が1を含む。保存量は減るが速度短縮は確認できなかった。固定条件内の全rayでhit ID・距離・法線は完全一致した。
 
 これはAVX2 doubleと固定規則格子の測定で、別CPU、複数worker、全render、動的形状更新は未評価。再計算値とpaired全標本: https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#determinantを保存せず葉走査で再計算する
+
+### triangle dataをleafごとのAoSoA4からscene-wide SoAへ移す
+
+BVH orderでtriangle属性を一度だけSoA配列へ並べ、leafのprefix indexから4件をロードする方式を比較した。leaf内の形状は連続するが開始indexのalignmentは保証されないため、AVX2ではunaligned loadを使う。hit後にprimitive IDをscene orderから戻し、normalを既存face cacheから読む処理も時間に含めた。
+
+Core i7-13700KF / MSVC Release、規則床4サイズ、各30 paired process、同じ24,576 rays。SoA/leaf packet時間比の中央値は512/2,048/8,192/32,768面で1.112/1.094/1.067/1.083、paired-bootstrap 95%区間は全て1を上回った。scene-wide SoAはleaf専用storageを17.5%減らし、BVH後のpacking時間も短かったが、query loopでは6.7〜11.2%遅かった。つまり連続属性配列の容量や変換効率が良くても、unaligned loadとindex復元込みの実走査が速いとは限らない。
+
+これは規則gridのCPU leaf loopに限る。mixed scene、別CPU、複数worker、全renderは未測定。[条件とpaired全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/simd-triangle-packet.md#per-leaf-aosoa4とscene-wide-soa)
