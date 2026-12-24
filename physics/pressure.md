@@ -231,3 +231,10 @@ A=GᵀCG、A₀=GᵀG、m≤Cᵢ≤M なら mA₀≤A≤MA₀。A₀⁻¹ で前
 Woodbury で Z=A₀⁻¹V を保存すると、階数 k の更新に対して基準逆作用を準備時に k 回、右辺ごとに1回使う。Z の保存は k n²、補正積は各右辺 O(k n²)、小行列の分解は O(k³)。基準系を前処理とする CG は準備を省く代わりに右辺ごとに反復する。
 
 63²、64面変更の CPU 例では、1右辺では準備費込みの Woodbury が遅く、32右辺では速かった。解の真残差は両方式で1e−8以下。係数の更新ごとに Z の再構築が必要で、GPU やブロック右辺では境界が変わり得る。[実験324](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/324-woodbury-amortization)。
+
+
+## 面係数を減らすときの正定値性
+
+正定値 A₀ から vvᵀ を引くと、A=A₀¹ᐟ²(I−wwᵀ)A₀¹ᐟ²、w=A₀⁻¹ᐟ²v。従って h=vᵀA₀⁻¹v<1 が正定値の必要十分条件。逆作用の補正には 1−h で割る項があり、h が1に近いと丸めが増幅する。合成例では 1−h≈1e−12 で相対残差が数e−6になった。小さな正の計算値だけでは認証できない。
+
+複数列 V の減算では H=VᵀA₀⁻¹V の最大固有値が1未満なら、かつそのときに限り正定値。半正定値 H の上界には trace(H) と最大絶対行和を使える。各対角が1未満でも列が重複すれば最大固有値は1を超え得る。上界が1以上でも不定とは限らないので、小行列の分解へ進む。逆作用と内積の丸めを含む厳密な判定には別の誤差境界が要る。[一面](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/325-downdate-stability)・[複数面](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/326-downdate-rank-certificate)。
