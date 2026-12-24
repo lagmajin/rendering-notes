@@ -90,3 +90,10 @@ v は影判定前には未知の場合がある。上界 B だけを使うか、
 二次元累積和は1セルの変化で右下の全要素を更新する。Fenwick 木なら点更新と矩形照会はそれぞれ O(log²N)、累積和の矩形照会は4参照。128²で64反転、1024照会の例では累積和の更新238699要素に対し木1277要素、照会は4096対50050参照だった。整数の読み書き数の比較で、時間比ではない。
 
 途中に照会がなければ、同じセルの偶数回の反転を相殺できる。最終格子からの再構築は2N(N−1)加算。128²で4096回の全域反転では逐次16655427加算、再構築32512加算だった。NumPy CPU でコピーと更新を含めた計時では、256²の1024反転で再構築が逐次法より短かった。少数更新では逐次法も候補になる。GPU の並列走査や競合は未測定。複数物体が同じセルを覆う場合は被覆数の管理も必要。[更新比較](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/112-dynamic-occupancy-index)・[バッチ](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/113-batched-occupancy-updates)・[時間計測](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/114-occupancy-update-timing)。
+
+
+## FP32 のクリップ範囲を外向きに囲む
+
+高さで切る比 t=(H−a_y)/(b_y−a_y) と座標 a+t(b−a) を最近接丸めだけで評価すると、包囲矩形が実数上の範囲を覆わない場合がある。各演算結果を両側の隣接浮動小数点数へ広げ、正の分母を確認して区間演算を続ければ、指定した IEEE 丸めモデルの下で範囲を囲める。閉セルは ceil(下端)−1 から floor(上端) まで含める。
+
+境界を狙った2487合成例を有理数参照と比較した。単純FP32の範囲不足31例、区間法の不足0例、範囲拡大1279例。現行シェーダーの余白付き判定に不具合があるという結果ではない。GPUのFTZ、FMA、除算精度とDXRの交差判定は未検証。[実験115](https://github.com/lagmajin/provable-skips/tree/main/experiments/rendering/115-interval-clipped-occupancy)に条件を示した。
