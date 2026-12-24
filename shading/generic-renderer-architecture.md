@@ -1280,11 +1280,13 @@ t ± 1/96 秒の区間を分けて波を評価する。カメラ側だけで時�
 
 ## 参考資料
 
-- [ShaderLab: 汎用レンダラのアーキテクチャとスキーマ](../docs/generic-renderer.md) —
+以下の ShaderLab のファイルはこのノート集には含まれず、現在の参照先は未確認。ファイル名は元の記録として残す。
+
+- ShaderLab: 汎用レンダラのアーキテクチャとスキーマ（`docs/generic-renderer.md`） —
   レイヤ、スキーマ例、実装段階、検証/落とし穴。
-- [27 の DXR パストレース](../shaders/headland/path.hlsl) — ハードウェア ray query/
+- 27 の DXR パストレース（`shaders/headland/path.hlsl`） — ハードウェア ray query/
   BLAS/TLAS/オフラインの経路追跡の骨子。
-- [30 のパストレース](../shaders/examples/30_path_cinematic.hlsl) — ソフトウェア
+- 30 のパストレース（`shaders/examples/30_path_cinematic.hlsl`） — ソフトウェア
   パストレースと高さフォグのボリューム輸送の参照。
 - [MaterialX](https://materialx.org/) / [OpenPBR](https://openpbr.aswf.io/) —
   材質ノード/シェーディングモデルの仕様。

@@ -40,6 +40,8 @@
 
 ## 参考資料
 
-- [27 の DXR パストレース](../shaders/headland/path.hlsl) — ハードウェア ray query 側の経路追跡、MIS/ロシアンルーレット/媒質輸送の実装。
-- [28 のリアルタイム夕景](../shaders/examples/28_cinematic.hlsl) — 反射1回、解析的影、レイマーチ大気/ミストの基準。
+次のシェーダーはこのノート集には含まれず、現在の参照先は未確認。ファイル名は元の記録として残す。
+
+- 27 の DXR パストレース（`shaders/headland/path.hlsl`） — ハードウェア ray query 側の経路追跡、MIS/ロシアンルーレット/媒質輸送の実装。
+- 28 のリアルタイム夕景（`shaders/examples/28_cinematic.hlsl`） — 反射1回、解析的影、レイマーチ大気/ミストの基準。
 - [CPU を GPU より先に進めるとき、何をフレームごとに分ける？](../shading/frame-in-flight.md) — パストレースの静止画と対話ループを分けるときの資源管理。
