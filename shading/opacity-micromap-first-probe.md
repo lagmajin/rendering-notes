@@ -86,3 +86,6 @@ OMM の構築が高くても traversal が短い場合、GPU 構築だけの回�
 
 
 UV の wrap / clamp は同じ画像でも三角形上のアルファ領域を変え、unknown セルを通るレイ数も変える。比較では画像だけでなく sampler addressing と UV 範囲も固定し、別々の条件として扱う。
+
+
+アルファ値が cutout 閾値の安全幅内で揺れるセルは unknown に残すため、保守的な分類は候補削減を保証しない。評価では hit mask の一致と候補数をまず確認し、unknown のままでも traversal 経路差で時間が変わりうることを分けて記録する。
