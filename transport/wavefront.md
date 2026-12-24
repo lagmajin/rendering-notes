@@ -105,3 +105,8 @@ Cornell / many_lights / specular の median dispatch ms は inline 0.06861 / 0.0
 WaveActiveCountBits と WavePrefixCountBits を使えば、各生存rayが個別に atomic reservation を取る代わりに、active waveごとに1回だけ予約し、prefixでslotを配れる。512²全画素、NVIDIA 32-lane waveを仮定すると予約操作の理論最大数は262,144から16,384へ16分の1になる。ただしこれはシェーダー上の操作回数で、実機のatomic transaction数をcounterで数えた値ではない。
 
 RTX 4070 Ti / driver 621.47、512²、3 scene × 3 seed、各31 resident標本で、inline・rayごとのatomic・wave集約atomicを比較。grouped版は全9組でRGBとsecondary hit maskが一致。atomic/groupedのGPU dispatch中央値比は9組中央値1.000で、処理時間の改善は検出できなかった。Cornell と specular のscene中央値では約0.9%短いが、many_lightsは約1.1%長く、個々のseedにも逆転があるため一貫した効果ではない。atomic回数を減らしてもqueue書込、secondary intersection、barrier、shade dispatchは残り、この条件ではそこが支配的と考えられる。wave集約は正しさを保つが、時間短縮を示さず、既定化する根拠にはならない。[実装とresident標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/wavefront-transport.json)
+
+
+## queue を二回組み直して深度3へ伸ばすと費用を回収するか
+
+一次hit後にqueue1、次のscatter後にqueue2を作る4段実装を加え、inlineの決定的probeと同じ2散乱・終端emitter寄与を比較。queue stateは44 B/rayで、512²時には2領域で22 MiBが必要。RTX 4070 Ti / driver 621.47、512²、3 scene × 3 seed、各31 resident標本。RGB・terminal hit mask・distance AOVは9組すべて一致した。inline/wavefront ms は Cornell 0.09626/0.15565、many_lights 0.07066/0.11162、specular 0.09114/0.14643。速度比中央値0.622でwavefrontは約1.61倍の時間。many_lightsのqueue2は97,377 ray（37.2%）まで減ったが、二つのqueue、barrier、4段dispatchを回収できない。path depthが増えるだけではwavefrontが得とは限らず、材質計算の重さやindirect dispatchと合わせて評価する必要がある。直接照明/MIS、glass/rough、以後のbounceは未評価。[条件・全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/wavefront-transport-2bounce.json)
