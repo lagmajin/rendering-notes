@@ -80,7 +80,9 @@ GPU の最初の段階分割として、512² の一次レイ生成と交差・n
 
 次にhitだけを密なqueueへ詰め、3段目のconsumerがAOVを元の画素へscatterする構成を測った。recordはpixel IDとAOV 4値を20 byteで保持する。512²ではworst-case queueに5 MiBを確保する。RTX 4070 Ti、同じ3 scene × 3 seed、各31 resident timestamp標本では、inline / 2段 / compact 3段のdispatch中央値が Cornell 0.03379 / 0.07782 / 0.06861 ms、many_lights 0.03072 / 0.07680 / 0.06656 ms、specular 0.03584 / 0.07987 / 0.06963 msだった。PFM全成分は9組すべてで一致した。many_lightsでは220,310/262,144（84.0%）がhitで、missをqueueから省いたが、scatterと追加dispatchを回収できず、3段版はinlineの約2.03倍の時間だった。consumer dispatchは最大画素数分launchしてqueue count以降をguardで抜けるため、indirect dispatchの節約はまだ測っていない。これらの値は一次AOVだけのGPU timestampで、path tracing全体には外挿しない。[条件と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/wavefront-primary.md)
 
-次の比較では、compact queueをshade段で消費し、レイの生成・分類・キュー充填・交差・結果の戻しを同じ計測範囲に入れる。GPU のキュー方式は全体 dispatch 時間に加え、キュー容量、空き枠、同期、メモリ往復を記録する。パケット幅やキュー方式の採用は、理論上のレーン数で決めず実機の処理全体で決める。
+一次hitのqueueではbounce間の仕事量をまとめられないため、次にmirror一次hitだけを二次反射ray queueへcompactし、二次交差とprobe 6 AOV更新を分けた。RTX 4070 Ti、512²、3 scene × 3 seed、各31 resident timestamp標本で inline probe 6 と画素を比較。specular sceneでは262,144画素中23,858件がmirror、Cornellとmany_lightsは0件。AOVの最大差は6.47e-6、RMS最大1.14e-7で、差は1e-5以内。inline / wavefront dispatch中央値は Cornell 0.03379 / 0.06349 ms、many_lights 0.03072 / 0.06144 ms、specular 0.03891 / 0.07270 msだった。3段queueはspecularでもinlineの約1.87倍の時間で、28 byte/slot・worst-case 7 MiBを使う。鏡面rayだけのqueueでは母数が小さく、追加dispatchとqueue trafficを取り返せなかった。これは決定的mirror bounceだけで、diffuse/glass/rough scatter、radiance throughput、次bounce以降は未実装。[実装と全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/wavefront-primary.md)
+
+次はdiffuse bounceのdirectionとthroughputをqueue stateに加え、同じ標本を再生して画素誤差と全dispatch時間を比較する。GPUのキュー方式は速度に加え、キュー容量、空き枠、同期、メモリ往復を記録する。パケット幅やキュー方式の採用は、理論上のレーン数で決めず実機の処理全体で決める。
 
 参考資料:
 - [Embree API: packet interfaces と coherent / incoherent flags](https://github.com/RenderKit/embree)・[ライセンス](https://github.com/RenderKit/embree/blob/master/LICENSE.txt)
