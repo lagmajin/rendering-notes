@@ -67,3 +67,21 @@
 一般に幅 W、画素ごとの本数 nᵢ なら、前者は Σᵢ ceil(nᵢ / W)、後者は ceil(Σᵢ nᵢ / W)。全画素が W の倍数なら差はない。画素をまたぐ方式では寄与の戻し先が必要で、32 ビットの画素番号を 8 枠に持たせれば追加で 32 バイト。受光点や光源が散らばると、同時にたどる BVH の枝が増えることもある。
 
 実装を比較するなら、一次・間接・影を分け、同じレイ列の再生と画素への加算を含む描画全体の両方を測る。可視性が後続の経路選択に影響する場合は判定を先送りできない。独立な直接照明項でも、加算順が変われば有限精度で端数が変わり得る。
+
+## CPU のパケットと GPU のキューは同じ最適化ではない
+
+Embree は 1・4・8・16 本のレイ問い合わせを用意し、シーンに coherent / incoherent の最適化ヒントを渡せる。これは「SIMD 幅を埋めれば常に速い」という約束ではなく、レイの近さや走査の性質を実装に伝える仕組みである。OSPRay は Embree を加速構造の基盤に使い、CPU側のカーネルを ISPC で SSE4・AVX・AVX2・AVX-512・NEON へ展開し、tasking と組み合わせる。レイの束ね方、命令幅、スレッド分配を一緒に設計している。
+
+GPU の pbrt-v4 WavefrontPathIntegrator は別の問題を扱う。反射や交差など同じ種類の仕事をキューに分け、GPU 上で多数の経路をまとめて処理する。pbrt の解説では、実装がアルゴリズムを変えずにメモリ配置と並列化を扱う一方、同じ wavefront 方式は CPU では通常不利とされる。したがって CPU の SIMD パケットを GPU キューへそのまま移すのではなく、CPU ではレイのまとまりと命令幅、GPU では分岐発散・占有率・キュー転送量を別々に測る必要がある。
+
+手元の Windows x64 / Core i7-13700KF の同一レイ再生では、900 球シーンの Embree 8-wide は独自 BVH8 と比べて一次 coherent で 1.36 倍、間接 incoherent で 1.31 倍、影 incoherent で 1.41 倍だった。同じ間接レイを coherent ヒントで渡すと 0.72 倍、影を coherent とすると 0.92 倍だった。ここでの比はパケット詰め替えと結果書き戻しを含む再生計測で、描画全体の速度比ではない。近接する一次レイと散らばりやすい後続レイを同じ扱いにしない価値は示すが、他の CPU やシーンにその倍率を外挿できない。[測定条件と全シーン](https://github.com/lagmajin/raytracing-research/blob/main/docs/embree.md#4%E6%9C%AC%E3%83%BB8%E6%9C%AC%E3%82%92%E3%81%BE%E3%81%A8%E3%82%81%E3%82%8B%E3%81%A8%E3%81%A9%E3%81%AE%E3%83%AC%E3%82%A4%E3%81%AB%E5%8A%B9%E3%81%8F%E3%81%8B)
+
+次の比較では、レイの生成・分類・パケット充填・交差・結果の戻しを同じ計測範囲に入れる。GPU のキュー方式は全体 dispatch 時間に加え、キュー容量、空き枠、同期、メモリ往復を記録する。パケット幅やキュー方式の採用は、理論上のレーン数で決めず実機の処理全体で決める。
+
+参考資料:
+- [Embree API: packet interfaces と coherent / incoherent flags](https://github.com/RenderKit/embree)・[ライセンス](https://github.com/RenderKit/embree/blob/master/LICENSE.txt)
+- [OSPRay README: ISPC、Embree、tasking と対応 ISA](https://github.com/RenderKit/ospray)・[ライセンス](https://github.com/RenderKit/ospray/blob/master/LICENSE.txt)
+- [pbrt 4e, Wavefront Rendering on GPUs](https://pbr-book.org/4ed/Wavefront_Rendering_on_GPUs)
+- [pbrt-v4 ソースとライセンス](https://github.com/mmp/pbrt-v4)
+
+Embree、OSPRay、pbrt-v4 のソースは各リポジトリで Apache-2.0 と明記されている。ここでは実装コードの転記をせず、公開された設計説明と API の考え方を参照した。依存を追加する場合は、各リポジトリのライセンスに加えて同梱・推移依存のライセンスも確認する。
