@@ -91,3 +91,10 @@ mirrorだけでなくdiffuse一次hitも二次ray queueへcompactした。mirror
 - [pbrt-v4 ソースとライセンス](https://github.com/mmp/pbrt-v4)
 
 Embree、OSPRay、pbrt-v4 のソースは各リポジトリで Apache-2.0 と明記されている。ここでは実装コードの転記をせず、公開された設計説明と API の考え方を参照した。依存を追加する場合は、各リポジトリのライセンスに加えて同梱・推移依存のライセンスも確認する。
+
+
+## throughput と RNG state を加えても、1 bounce では queue の費用を取り返せるか
+
+queueへ pixel ID、二次rayのorigin/direction、throughput、次bounce用RNG stateを保存すると 44 B/slot になる。512²では最悪 11 MiB を確保する。RTX 4070 Ti / driver 621.47、512²、1 sample、深度2、3 scene × 3 seed、各31 resident timestamp標本で、inline `--probe 9` と3段wavefrontを比較した。probeはmirror/diffuse面から決定的なsecondary rayを1本飛ばし、終端light材質の寄与だけをRGBへ返す。直接照明、MIS、rough/glass散乱、追加bounceを含まない診断である。
+
+Cornell / many_lights / specular の median dispatch ms は inline 0.06861 / 0.05632 / 0.06861、wavefront 0.11366 / 0.09216 / 0.11469。9組の inline/wavefront 比中央値は 0.604、すなわちこの workload では wavefront が約1.66倍の時間だった。queue countは257,944 / 203,644 / 232,293。RGBとsecondary hit maskは全9組で一致し、最大絶対差・RMS差は0、distance AOVも一致した。miss約22.3%のmany_lightsでもappend、barrier、shade dispatchの費用を回収できない。保存したRNG stateは1 bounce終端のため未使用である。長い経路、重い材質、indirect dispatchや複数material queueの評価には外挿しない。[条件・再現・全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/wavefront-primary.md)
