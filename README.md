@@ -22,7 +22,7 @@
 | 光輸送 | [BVH の箱を量子化するとき、交差を取りこぼさないには？](transport/quantized-bvh.md)・[最近の候補だけ再交差する落とし穴](transport/quantized-bvh.md#最も近い候補だけ倍精度で調べ直せば十分か) |
 | 光輸送 | [クラスタ化した加速構造は何回使うと得か](transport/clustered-as-cost.md) |
 | 光輸送 | [ガウス積分に可視性の段差があるとき、境界で分けられるか](transport/gaussian-visibility-quadrature.md) |
-| 光輸送 | [三線形セルの光学深さを2点で求めるには](transport/trilinear-optical-depth.md)・[疎格子の保存量](transport/trilinear-optical-depth.md#疎な密度場なら格子の保存量も減るか)・[列積分の共有と可変終点](transport/trilinear-optical-depth.md#平行な光線の列積分を隣の画素と共有できるか) |
+| 光輸送 | [三線形セルの光学深さを2点で求めるには](transport/trilinear-optical-depth.md)・[疎格子の保存量](transport/trilinear-optical-depth.md#疎な密度場なら格子の保存量も減るか)・[列積分の共有とセル途中の終点](transport/trilinear-optical-depth.md#平行な光線の列積分を隣の画素と共有できるか) |
 | 光輸送 | [中点則の外挿で積分の主誤差を消すには](transport/quadrature-extrapolation.md) |
 | 光輸送 | [周期位相は三角関数の前に剰余へ縮約できるか](transport/periodic-phase-fp32.md) |
 | 光輸送 | [層の多重散乱を反射・透過の合成に移す](transport/layer-doubling.md) |
