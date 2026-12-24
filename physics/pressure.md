@@ -210,3 +210,10 @@ A=GᵀCG、A₀=GᵀG、m≤Cᵢ≤M なら mA₀≤A≤MA₀。A₀⁻¹ で前
 ## 係数配置で前処理の利得は変わる
 
 定係数逆作用の前処理に対する固有値範囲 [m,M] は、面係数の配置に依存しない。反復数は固有値分布と右辺にも依存する。同じ係数集合を並べ替えた63²の例では、対比1000の無作為配置で Jacobi 360、FFT 147反復。層配置では Jacobi 178、FFT 228反復となった。両方で真残差1e−6を確認した。実時間はこの実験では測っていない。[実験321](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/321-coefficient-topology)。
+
+
+## 層状係数を横方向の変換で分離する
+
+零 Dirichlet の2D差分で、水平面係数が行ごと、垂直面係数が行境界ごとに一定なら、水平 DST-I は各モードを独立にする。モード j の縦方向の対角は cˣᵢλⱼ+cʸᵢ+cʸᵢ₊₁、隣接成分は −cʸᵢ₊₁。正の係数なら三重対角系を Thomas 法で解き、逆変換すれば CG の反復を省ける。
+
+変換は O(n² log n)、三重対角求解と因子保存は O(n²)。固定係数では因子を右辺間で再利用できる。合成127²、対比1000の CPU 例では直接法と FFT 前処理CGを比較し、直接法の残差は約1e−14以下。横方向にも係数が変わる場合はモードが結合するため、この分離は使えない。[実験322](https://github.com/lagmajin/provable-skips/tree/main/experiments/multigrid/322-layered-direct-solve)に条件と時間を記録した。
