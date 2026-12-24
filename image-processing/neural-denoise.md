@@ -233,3 +233,11 @@ NRD のような時間デノイザは色だけでなく、再投影とエッジ�
 NRD の入力要件は[公式 v4.18.0 README](https://github.com/NVIDIA-RTX/NRD/blob/v4.18.0/README.md)を参照。ライブラリのビルド成功は、ガイドの正しさ、時間安定性、画質や速度の改善を示さない。比較には同じ noisy signal と独立参照に加え、AOV生成・履歴・denoise dispatchを含む費用が要る。
 
 補足: NRD v4.18.0 の `REFERENCE` は `IN_SIGNAL` というスカラー信号だけを入力する時間収束の検査器である。拡散・鏡面 RGB 用の REBLUR / RELAX と同じ処理ではないため、配線確認に使っても色のデノイズ比較には数えない。
+
+### NRD を試すために device を置き換える必要はあるか
+
+NRD v4.18.0 の NRI integration は、既存の D3D12 device と command queue を `DeviceCreationD3D12Desc` で包み、既存の command list も dispatch 呼び出しごとに渡せる。専用のdeviceを別に作らず、アプリと同じキューにdenoiser処理を記録する配線が可能だった。実装上は入力・出力のnative texture、NRDが要求する各信号、リソース状態の宣言が別途要るため、単にライブラリをリンクするだけでは済まない。
+
+RTX 4070 Tiで64×64の一様な合成テクスチャを入力にし、`RELAX_DIFFUSE_SPECULAR` のdispatchを同一device / direct queueへ記録してGPU完了まで待ったところ、プローブは成功した。これはAPIとキュー接続の確認であり、合成normalはNRD frontend形式にpackしておらず、出力比較もない。したがって画質、速度、AOV適合性を示さない。次に実レンダラーの信号を接続する場合も、AOV符号化と時間再投影を別途検証する必要がある。
+
+実装例と外部依存の固定条件は[研究リポジトリのNRDメモ](https://github.com/lagmajin/raytracing-research/blob/main/docs/nrd.md)を参照。
