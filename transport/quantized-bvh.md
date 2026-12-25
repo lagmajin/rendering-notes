@@ -159,3 +159,11 @@ storageは全幅で同じだった。block幅を広げるとblock個数が減る
 再利用回数を増やしても遅れが縮まらない場合は、変換の除算・FMAや追加clip、スカラ実装のvectorization差が節約分を超える可能性がある。どれが主因かを切り分けるには、変換済みrayを計時外で作るkernel-only条件と、変換込みの実運用条件を併記し、同じray・box列で測る必要がある。今回の実装では変換をrayごとに一度作っているため、その差は未測定。
 
 [raytracing-researchの条件・全標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/axis-normalized-box-replay-many_lights.json)・[固定box replayの実装と比較表](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md#axis-normalized-ray-box-intersection固定box-replay)
+
+### 同じ判定を実binary BVHへ入れると
+
+固定node-box pairだけでは木の枝刈りや形状処理を含まない。そこで同じSAH binary BVHをたどり、box predicateだけをaxis-normalizedへ置換して、各rayの変換費も時間に含めた。camera / random ray、Cornell / many_lights / 384×384地形の6条件を30 processずつ測定し、hit ID・距離・normalはbinary scalarとAVX2 BVH8の両方へ完全一致した。
+
+axis-normalized / binary scalarの時間比中央値は順に、Cornell camera 1.056 [process bootstrap median 95%: 1.047–1.070]、random 1.173 [1.160–1.182]、many_lights camera 1.087 [1.061–1.095]、random 1.122 [1.114–1.135]、terrain camera 1.052 [1.037–1.065]、random 1.039 [1.030–1.055]。全条件で遅く、固定box replayより差は縮んだが逆転しなかった。AVX2 BVH8の中央値時間は全条件でさらに短い。
+
+これは単一CPUのray intersection workloadであり、全描画、複数worker、GPUへの効果ではない。差が縮む理由はnode検査数やpruningがbox-only replayと異なるためと考えられるが、費用項目別には分解していない。[実装・全180プロセス標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/axis-normalized-bvh-traversal.json)
