@@ -166,4 +166,4 @@ storageは全幅で同じだった。block幅を広げるとblock個数が減る
 
 axis-normalized / binary scalarの時間比中央値は順に、Cornell camera 1.056 [process bootstrap median 95%: 1.047–1.070]、random 1.173 [1.160–1.182]、many_lights camera 1.087 [1.061–1.095]、random 1.122 [1.114–1.135]、terrain camera 1.052 [1.037–1.065]、random 1.039 [1.030–1.055]。全条件で遅く、固定box replayより差は縮んだが逆転しなかった。AVX2 BVH8の中央値時間は全条件でさらに短い。
 
-これは単一CPUのray intersection workloadであり、全描画、複数worker、GPUへの効果ではない。差が縮む理由はnode検査数やpruningがbox-only replayと異なるためと考えられるが、費用項目別には分解していない。[実装・全180プロセス標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/axis-normalized-bvh-traversal.json)
+これは単一CPUのray intersection workloadであり、全描画、複数worker、GPUへの効果ではない。差が縮む理由はnode検査数やpruningがbox-only replayと異なるためと考えられるが、費用項目別には分解していない。[実装・90 process分のcamera/random標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/axis-normalized-bvh-traversal.json)
