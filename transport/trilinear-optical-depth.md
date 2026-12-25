@@ -58,7 +58,7 @@ OpenVDB v14.0.0 の NanoVDB を CPU で測った例では、129³の疎な雲の
 
 この測定から言えるのは、疎な構造が格納量を減らせても、照会の局所性や索引追跡の費用が走査を遅くし得ることまで。実際の描画で空領域を飛ばす実装や、GPUで転送費を含めた比較は別に必要。構造の容量だけを見て高速化を予測しない。条件と全結果は[研究記録](https://github.com/lagmajin/raytracing-research/blob/main/docs/heterogeneous.md#解像度を上げた点照会積分試験)にある。
 
-同じ2つの雲塊を8フレーム動かし、各フレームで NanoVDB v14 を再構築すると、129³では出力bufferがdenseの18.8%まで減る一方、再構築は既に生成済みのdense bufferを置換コピーする時間の約8.8倍だった。65³では約43.7倍。これはsimulationやGPU transferを含まないCPU計測で、NanoVDBの階層が更新され続ける場合には、容量と再構築・転送費を別々に見積もる必要がある。今回の条件では密度生成時間を共通費として分離し、dense側は完成済みbufferのcopy、NanoVDB側はvoxel登録とtree buildを含めた。全7 seed・8 frameの値は[研究記録](https://github.com/lagmajin/raytracing-research/blob/main/docs/heterogeneous.md#動く疎雲のフレーム更新費)。
+同じ2つの雲塊を8フレーム動かし、各フレームで NanoVDB v14 を再構築した。65³/129³/257³で出力bufferはdenseの50.6%/18.8%/13.1%まで減ったが、再構築は既に生成済みのdense bufferを置換コピーする時間の48.0×/7.6×/5.8×。257³では再構築自体が27.35 ms/frameだった。これはsimulationやGPU transferを含まないCPU計測で、NanoVDBの階層が更新され続ける場合には、容量と再構築・転送費を別々に見積もる必要がある。今回の条件では密度生成時間を共通費として分離し、dense側は完成済みbufferのcopy、NanoVDB側はvoxel登録とtree buildを含めた。全7 seed・8 frameの値は[研究記録](https://github.com/lagmajin/raytracing-research/blob/main/docs/heterogeneous.md#動く疎雲のフレーム更新費)。
 
 ## 平行な光線の列積分を隣の画素と共有できるか
 
