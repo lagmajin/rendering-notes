@@ -154,3 +154,9 @@ bounce rayは同じ実装で単発のまま。CPU packetとray classごとのque
 全generated rayでhit ID・距離・法線がbinary scalar、4-ray packet、BVH8の三方式一致し、軸parallel rayと1〜12 rayの端数も照合した。測定はleaf intersection loopで、ray streamの再配置・shade・全renderは含めない。[条件、全標本、probe](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md)
 
 ray groupingの費用を含めるため、4-bit Morton stable counting partitionでdirection、origin、direction+originのsort、gather、4-ray traversal、scatterをまとめて計時した。random rayのactive node-lane fillはorigin/combined keyで58.7→66.2%、81.6→84.2%、68.3→73.4%へ上がる場面があったが、時間は既存AVX2 BVH8の1.42〜2.36倍。8,192 rayでsort scratchも約1.19 MiB使う。camera streamは最初からlane fillが高く、sortingで時間が伸びた。sorting keyがlane fillを少し上げても、sorting・gather/scatter費用とBVH fanout差を含めると採否は変わる。[全標本・方法](https://github.com/lagmajin/raytracing-research/blob/main/docs/bvh-ray-packet.md#ray-grouping費を含める)
+
+## D3D12 PIX markerでCPU区間とGPU workloadを混同しない
+
+DX12のNsight Systems captureは、`--trace=dx12-annotations`を含めるとWinPixEventRuntimeで付けたcommand-list rangeを解釈できた。Cornell 64²の14個の非zero GPU markerではray dispatch中央値2.168 ms、readback copy 2.72 µs。CPU `dx12_pix_sum`ではdispatch marker 3.568 µs、copy marker 3.302 µsで、こちらはcommand recording側のPIX rangeである。GPUとCPUのmarker結果は別の時刻軸なので合算しない。
+
+AS親rangeのCPU recording時間は32.78 ms、子rangeBLAS平均61.3 µs（2回）、TLAS 16.9 µs（1回）だった。親子を重ねているため各値を合計しない。一方、GPU `dx12_gpu_marker_sum`にはBLAS/TLAS rangeが出ず、AS GPU timestampは別のqueryで0.174 msだった。markerだけで全stageのGPU時間が揃うとは限らず、API PIX range・GPU marker・timestamp queryの計測対象を分けて記録する。[実装、capture条件、標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-shadow-stage-ablation.md#winpixeventruntimeでpix区間を付けた追試)
