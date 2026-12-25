@@ -58,6 +58,8 @@ OpenVDB v14.0.0 の NanoVDB を CPU で測った例では、129³の疎な雲の
 
 この測定から言えるのは、疎な構造が格納量を減らせても、照会の局所性や索引追跡の費用が走査を遅くし得ることまで。実際の描画で空領域を飛ばす実装や、GPUで転送費を含めた比較は別に必要。構造の容量だけを見て高速化を予測しない。条件と全結果は[研究記録](https://github.com/lagmajin/raytracing-research/blob/main/docs/heterogeneous.md#解像度を上げた点照会積分試験)にある。
 
+同じ2つの雲塊を8フレーム動かし、各フレームで NanoVDB v14 を再構築すると、129³では出力bufferがdenseの18.8%まで減る一方、再構築は既に生成済みのdense bufferを置換コピーする時間の約8.8倍だった。65³では約43.7倍。これはsimulationやGPU transferを含まないCPU計測で、NanoVDBの階層が更新され続ける場合には、容量と再構築・転送費を別々に見積もる必要がある。今回の条件では密度生成時間を共通費として分離し、dense側は完成済みbufferのcopy、NanoVDB側はvoxel登録とtree buildを含めた。全7 seed・8 frameの値は[研究記録](https://github.com/lagmajin/raytracing-research/blob/main/docs/heterogeneous.md#動く疎雲のフレーム更新費)。
+
 ## 平行な光線の列積分を隣の画素と共有できるか
 
 三線形格子を z 軸に沿って端から端まで見ると、各光線が使う横断面の双線形補間の重みは一定である。各節点列を台形則で積分した後に4列を補間しても、実数上は各断面で補間してから積分した結果と等しい。透過率への指数変換は最後に行う。光学深さ0と2の中点では exp(−1) は約0.368だが、透過率を先に平均すると約0.568になってしまう。
