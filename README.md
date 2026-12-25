@@ -144,6 +144,7 @@
 | 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md) |
 | 光学 | [水底の光の網目を描くとき、光の総量をどう確かめる？](optics/bed-caustics.md) |
 | 光学 | [光源を倍の距離に置くと何が 1/4 になる？](optics/radiometry.md) |
+| 光学 | [器具の製品差を相関付きで作るには？](optics/led-product-variation.md) |
 | 光学 | [水滴が通った跡は、なぜ光るのに向こうがよく見える？](optics/wet-trails.md) |
 | 光学 | [NA と波長から回折限界のぼけを画素に落とすには？](optics/diffraction-psf.md) |
 | 光学 | [熱いガスを通すと、なぜ背景がゆらぐ？](optics/heat-haze.md)・[出力解像度とfield解像度の比較](optics/heat-haze.md#出力解像度と内部field解像度の誤差評価点数) |
