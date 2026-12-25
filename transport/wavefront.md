@@ -160,3 +160,6 @@ ray groupingの費用を含めるため、4-bit Morton stable counting partition
 DX12のNsight Systems captureは、`--trace=dx12-annotations`を含めるとWinPixEventRuntimeで付けたcommand-list rangeを解釈できた。Cornell 64²の14個の非zero GPU markerではray dispatch中央値2.168 ms、readback copy 2.72 µs。CPU `dx12_pix_sum`ではdispatch marker 3.568 µs、copy marker 3.302 µsで、こちらはcommand recording側のPIX rangeである。GPUとCPUのmarker結果は別の時刻軸なので合算しない。
 
 AS親rangeのCPU recording時間は32.78 ms、子rangeBLAS平均61.3 µs（2回）、TLAS 16.9 µs（1回）だった。親子を重ねているため各値を合計しない。一方、GPU `dx12_gpu_marker_sum`にはBLAS/TLAS rangeが出ず、AS GPU timestampは別のqueryで0.174 msだった。markerだけで全stageのGPU時間が揃うとは限らず、API PIX range・GPU marker・timestamp queryの計測対象を分けて記録する。[実装、capture条件、標本](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-shadow-stage-ablation.md#winpixeventruntimeでpix区間を付けた追試)
+
+
+同じDXR ablationの raw rowsにある初回AS GPU timestampは、RTX 4070 TiでCornell 64²/256²/512²の各5 seed中央値が約0.16–0.18 ms、36灯sceneでは約0.20–0.23 msだった。modeを変えても値は近く、画面解像度にもほぼ依存しない。これは一process一回の構築時間で、resident traversalの反復時間とは別である。小さいray workloadではAS buildをdispatch計時へ混ぜず、初回費用と常駐費用を分けるのがよい。ただし2 scene・5 seedの観察であり、AS構築方式の優劣は示していない。[全条件とtimestamp](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-shadow-stage-ablation.md#rtx-4070-ti-での再測定)
