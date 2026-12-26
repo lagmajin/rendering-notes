@@ -129,7 +129,7 @@
 | 物理計算 | [引き波で岩場の水が一枚の板に見えるのはなぜ？](physics/backwash.md)・[開いた滝の水量をどう検算するか](physics/backwash.md#開いた滝の水量をどう検算するか)・[格子の接続](physics/backwash.md#二つの格子から一枚の水面を作るには)・[細分化と水量](physics/backwash.md#細分化した水の量を角で切り捨てずに保つには)・[平滑化した水面から水量を読み取れるか](physics/backwash.md#平滑化した水面から水量を読み取れるか)・[細い水筋の保護](physics/backwash.md#細い水筋を削る方向だけ平滑化を弱められるか)・[水筋と塊の判定](physics/backwash.md#水筋と小さな塊をどう見分けるか)・[塊を残す丸め方](physics/backwash.md#小さな塊を残したまま輪郭を丸めるには)・[分裂を数える](physics/backwash.md#落下中の分裂を何回見たと数えるか)・[合流の飛沫](physics/backwash.md#格子で合流の飛沫をどこに出すか)・[着水と面質量](physics/backwash.md#飛沫の着水で面の質量も変わるとき)・[破断時の速度](physics/backwash.md#水膜の破断でセルを空にするときに速度が跳ねる理由) |
 | 物理計算 | [流速がゼロの衝突点で、なぜ白波が立つ？](physics/foam-collision.md) |
 | 物理計算 | [グラスに残る気泡はいつ動き始めるか](physics/bubble-pinning.md)・[角度分布と保持力](physics/bubble-pinning.md#接触線の角度分布で保持力は変わるか)・[成長と接触幅](physics/bubble-pinning.md#成長する泡の接触幅は一定か) |
-| 物理計算 | [白波の跡を長く残すには、過去の海面を全部保存する必要がある？](physics/foam-history.md)・[水中の気泡量と光散乱](physics/foam-history.md#水中の気泡量から散乱を計算するには) |
+| 物理計算 | [白波の跡を長く残すには、過去の海面を全部保存する必要がある？](physics/foam-history.md)・[水中の気泡量と光散乱](physics/foam-history.md#水中の気泡量から散乱を計算するには)・[一様分布と移流の比較](physics/foam-history.md#一様な泡と流れで運ぶ泡は何を揃えて比べるか) |
 | 物理計算 | [流体の壁で、隣のセルをゼロにしても水が通るのはなぜ？](physics/wall-potential.md) |
 | 物理計算 | [障害物がある流路で分布を1組に減らせるか](physics/duct-aa.md) |
 | 物理計算 | [格子に合わない障害物は、どう扱う？](physics/immersed-boundary.md)・[動く壁の反作用](physics/immersed-boundary.md#動く壁に圧力の反作用を返す)・[力積の集計と丸め](physics/immersed-boundary.md#力積を反復の最後にまとめてよい条件) |
