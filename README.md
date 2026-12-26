@@ -99,6 +99,7 @@
 | 物理計算 | [高周波の速度ディテールを足すと煙の細部は増える？](physics/wavelet-turbulence.md) |
 | 物理計算 | [流体の計算と観測をどう分ける？](physics/shared-field.md) |
 | 物理計算 | [風が最も強い瞬間に、物体も最も大きく曲がる？](physics/wind-response.md) |
+| 物理計算 | [加速する水槽で、壁を動かさずに液面を揺らせる？](physics/accelerating-tank.md) |
 | 物理計算 | [水面が水平なのに、川底の段差から波が出るのはなぜ？](physics/lake-at-rest.md) |
 | 物理計算 | [水面の流れだけから、奥で逆向きに流れる様子を作れる？](physics/return-flow.md) |
 | 物理計算 | [飛沫が戻るまで海面の平均高さはどう変わる？](physics/spray-volume.md) |
