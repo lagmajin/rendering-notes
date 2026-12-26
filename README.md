@@ -138,7 +138,7 @@
 | 物理計算 | [波に乗るカメラはどの範囲の傾きを拾うか](physics/deck-plane.md) |
 | 物理計算 | [海底の近くで、水粒子の軌道が平たくなるのはなぜ？](physics/wave-orbits.md) |
 | 物理計算 | [砂山の表面だけが滑るのはなぜ？](physics/granular-friction.md)・[足跡と地下水](physics/granular-friction.md#足跡の深さだけで水たまりを決められるか)・[引き波と砂量の収支](physics/granular-friction.md#波が引いた後に足跡は埋まったか)・[粒子削減と砂面の超解像](physics/granular-friction.md#粗い粒子計算は細かい砂面の縮小と同じか) |
-| 物理計算 | [雪の塊は、なぜ崩れても形を残す？](physics/snow-mpm.md)・[踏み込み深さと硬化の上限](physics/snow-mpm.md#同じ深さまで踏むと雪質の違いは見えるか) |
+| 物理計算 | [雪の塊は、なぜ崩れても形を残す？](physics/snow-mpm.md)・[表面の超解像と基準面](physics/snow-mpm.md#表面の超解像で何を節約できるか)・[踏み込み深さと硬化の上限](physics/snow-mpm.md#同じ深さまで踏むと雪質の違いは見えるか) |
 | 物理計算 | [GPU に移植した計算が CPU と一致しないとき、何を疑う？](physics/gpu-parity.md) |
 | 物理計算 | [板の応力波は、どこまで損傷として残す？](physics/fracture-wave.md) |
 | 物理計算 | [破片の体数を減らすと、破砕はどれだけ速くなる？](physics/fragment-lod.md) |
