@@ -69,3 +69,7 @@ K = (1 − q²) / (1 + q² + 2q cos φ) = 1 + 2 Σₖ₌₁…∞ (−q)ᵏ cos(
 極角は別の近似でよい。例えば c ≥ 1 として F(μ) = [cμ/(1 + (c − 1)μ)]² と置く。一様乱数の平方根を t とすると μ = t/[t + c(1 − t)]。立体角密度は F′(μ) K/(2π) で、さらに sin を掛ける必要はない。c = 1 は余弦重み、c を大きくすると斜めに寄る。評価する反射関数を保ったまま提案だけを変えるには、直接照明と継続経路の両方で実際の混合密度を使う。方位角相関の寄与を比較するときは、評価側の K と分岐確率を固定し、生成側とその密度だけを一様に戻す。
 
 関連する検証は [GGX の白色炉](ggx-furnace.md)。比較対象の仕様は [Mitsuba の誘電体と薄板](https://mitsuba.readthedocs.io/en/stable/src/generated/plugins_bsdfs.html)と [roughplastic の実装](https://github.com/mitsuba-renderer/mitsuba3/blob/v3.9.1/src/bsdfs/roughplastic.cpp)を参照。
+
+## 窓を薄い平行板として描く場合の検算
+
+屈折率1.52の無吸収な板を空気中で法線から見ると、一界面は0.042579994961、二界面の非干渉反射は0.081681971967。Mitsubaの thin dielectric の同条件の反射サンプリング確率は0.081681944430で差2.753725947269e-08だった。薄板として内部往復を一回のサンプリングにまとめられるが、板厚による横ずれ、干渉、吸収や実測の窓構成は表さない。これは実装と理想モデルの整合で、実際の窓の反射率を測った値ではない。[検算](https://github.com/lagmajin/led-research/blob/main/renderer/office_glass_check.py)。
