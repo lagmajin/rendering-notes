@@ -138,6 +138,9 @@
 
 ### 光学
 
+[輝線と有限波長窓](optics/line-window.md)
+
+
 [放電の衝突消光と光子数](optics/discharge-quenching.md)
 
 
