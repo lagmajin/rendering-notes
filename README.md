@@ -283,7 +283,7 @@
 | 画像処理 | [発光する噴流の中心線を、画像からどう測る？](image-processing/plume-centerline.md) |
 | 画像処理 | [発光している場所が小さいとき、どこまでぼかせばよい？](image-processing/blur-bounds.md) |
 | 画像処理 | [GPUから動画を渡すとき、何バイト減らせる？](image-processing/video-transfer.md)・[圧縮後の色指定](image-processing/video-transfer.md#ハードウェア圧縮で色の指定はどこまで残るか)・[共有面の再利用](image-processing/video-transfer.md#gpuで渡すときにコピーと待機はどこに残るか)・[循環面の検査](image-processing/video-transfer.md#循環バッファで時間の順番をどう検査するか) |
-| 画像処理 | [補間表を小さなニューラルネットにすると何が減る？](image-processing/curve-cost.md)・[多次元化と精度](image-processing/curve-cost.md#条件を増やすと近似の順位は変わるか)・[乳白球のGPU計測](image-processing/curve-cost.md#乳白球の表面を補間表とネットで置き換えると速いか) |
+| 画像処理 | [補間表を小さなニューラルネットにすると何が減る？](image-processing/curve-cost.md)・[混合精度と表面誤差](image-processing/curve-cost.md#混合精度にしてからどこで誤差を測るか)・[多次元化と精度](image-processing/curve-cost.md#条件を増やすと近似の順位は変わるか)・[乳白球のGPU計測](image-processing/curve-cost.md#乳白球の表面を補間表とネットで置き換えると速いか) |
 | 画像処理 | [スクリーン合成で、白い部分だけ光量の誤差が消えるのはなぜ？](image-processing/screen-error.md) |
 | 物理計算 | [布の辺の長さを守っても、なぜ形が崩れる？](physics/cloth.md) |
 
