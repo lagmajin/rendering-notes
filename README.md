@@ -13,6 +13,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 光輸送 | [同じ白の照明を2通り描くとき、レイは2倍必要か](transport/spectral-path-states.md) |
 | 光輸送 | [非遮蔽の直接光を足して、影だけ補正できるか](transport/visibility-control-variate.md) |
 | 光輸送 | [深い反射のパイロットで寄与が出なかったら](transport/mlmc-pilot-zero.md) |
 | 光輸送 | [Sobol列とブラウン運動の順序](transport/sobol-bridge.md) |
@@ -268,6 +269,7 @@
 
 | 題材 | 何がどれだけ減る？ | 根拠 |
 |---|---|---|
+| [分光照明の比較](transport/spectral-path-states.md) | 2条件で経路生成を 2N 本から N 本へ。白と4材質の1回反射を保つ積分は401点から最大15点へ | 経路を共有できる条件と離散和の試算 |
 | [粒子の座標の量子化](physics/particle-storage.md) | 100 万点の座標は 12 MB から 6 MB に半減。識別子と整列を含む例では 25% 減 | 記録形式と丸め誤差の試算 |
 | [投影画像への直接描画](physics/shared-field.md#投影画像が必要な場合もコピーを減らせる) | 画像用の容量を 64 MiB から 32 MiB に削減。コピーの読み書きも計 64 MiB 減 | 仮の画像寸法と形式による試算 |
 | [観測する面だけ送る](physics/shared-field.md#観測する面だけ送ると何が減る) | 1 枚あたり 17 MiB から 1 MiB に減少（約 94.1% 減） | 仮の画像寸法と画素形式による試算 |
