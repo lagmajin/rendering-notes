@@ -25,6 +25,8 @@
 | 光輸送 | [影を調べる前に、直接光の寄与をどこまで抑えられる？](transport/shadow-contribution-bound.md) |
 | 光輸送 | [高さ上界と空の XZ 格子で影判定を省ける条件](transport/shadow-empty-prefix.md) |
 | 光輸送 | [BVH の箱を量子化するとき、交差を取りこぼさないには？](transport/quantized-bvh.md)・[最近の候補だけ再交差する落とし穴](transport/quantized-bvh.md#最も近い候補だけ倍精度で調べ直せば十分か) |
+| 光輸送 | [空のビンをまたぐ分割候補](transport/quantized-bvh.md#空のビンをまたぐ分割候補は何回調べるか)・[葉の移動と丸めの余白](transport/quantized-bvh.md#葉だけを動かすと丸めの余白が積み重なるか) |
+| 光輸送 | [動く形状の検査を記録して経路を再利用する](transport/temporal-visibility-margin.md#動く形状に当たらなかった経路を保存してよいか)・[遠くの小さな球に接線で当たったように見える理由](transport/small-sphere-intersection.md) |
 | 光輸送 | [原点を丸めると交差を失う例](transport/quantized-bvh.md#箱の判定で引き算の後に余裕を足せば十分か)・[SIMD の組数と節の訪問数](transport/quantized-bvh.md#simd-の組数を減らすと節の訪問が増える理由) |
 | 光輸送 | [クラスタ化した加速構造は何回使うと得か](transport/clustered-as-cost.md)・[三角形の入力を減らすと何が軽くなるか](transport/clustered-as-cost.md#三角形の入力を減らすと何が軽くなるか) |
 | 光輸送 | [ガウス積分に可視性の段差があるとき、境界で分けられるか](transport/gaussian-visibility-quadrature.md) |
