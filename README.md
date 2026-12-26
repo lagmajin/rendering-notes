@@ -121,7 +121,7 @@
 | 物理計算 | [粒子の発生源を選ぶとき、全セルの確率配列は必要？](physics/emitter-sampling.md) |
 | 物理計算 | [流速が一定でも時間刻みの再試行が続くのはなぜ？](physics/courant-step.md) |
 | 物理計算 | [水面を探す光線はどこまで空間を飛ばせる？](physics/empty-bricks.md)・[座標を曲げる場合](physics/empty-bricks.md#座標を曲げる場合) |
-| 物理計算 | [雨粒の平均速度と観測面](physics/rain-flux.md)・[粒子が減っていないのに水が減って見えるのはなぜか](physics/particle-volume.md)・[格子から泡への受け渡し](physics/particle-volume.md#格子から泡を取り出すとき一個未満の量をどうするか)・[端のセルと密度の平滑化](physics/particle-volume.md#描画用に密度をならすとき端のセルはどうする) |
+| 物理計算 | [雨粒の平均速度と観測面](physics/rain-flux.md)・[粒子が減っていないのに水が減って見えるのはなぜか](physics/particle-volume.md)・[粒子と水膜の更新周期](physics/particle-volume.md#異なる更新周期で粒子を水膜に渡すとき水はどこにあるか)・[格子から泡への受け渡し](physics/particle-volume.md#格子から泡を取り出すとき一個未満の量をどうするか)・[端のセルと密度の平滑化](physics/particle-volume.md#描画用に密度をならすとき端のセルはどうする) |
 | 物理計算 | [同じ波を複数の視点から撮るとき、何回解けばよい？](physics/multiple-views.md) |
 | 物理計算 | [巻き波の断面に穴があれば、空気は閉じ込められているか](physics/breaker-cavity.md) |
 | 物理計算 | [遠景の波を局所的な砕波に伝えるには、海全体の履歴が要る？](physics/ocean-strip.md) |
