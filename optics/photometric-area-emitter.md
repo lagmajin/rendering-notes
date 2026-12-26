@@ -84,3 +84,12 @@ IES Type C と EULUMDAT対称性0〜4を扱う。IES Type A/B、外部TILT、角
 - [ANSI/IES LM-63-19](https://webstore.ansi.org/preview-pages/IESNA/preview_ANSI%2BIES%2BLM-63-19.pdf) — Type C角度規約、光度配列、倍率・バラスト係数の定義。
 - [EULUMDAT format — DIALux](https://evo.support-en.dial.de/support/solutions/articles/9000074164-description-of-the-eulumdat-format) — C面角度、γ角度、対称性別の測定面数。
 - [IES Standard File Format — Autodesk](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-Core/files/GUID-45CAAF1C-7C9D-49A7-B18D-00CA5E2ED380.htm) — Type Cの0°/90°角度配列とカンデラ値の並び。
+
+
+## 有限の発光面で半影と光束をどう両立するか
+
+相対光度 I=1 の等方点は全方向で総量 4π。面積 A の下向き一様 Lambert 面の総量は πLA なので、L=4/A にすれば総量は同じ。面の法線方向の光度は LA=4 で、等方点の 4 倍になる。全光束を揃えても方向別の明るさは同じにならない。
+
+受点ごとに面上の位置を一様に一つ選び、`L f V cosθ受 cosθ面 / r²` に面積 A を掛けると、面上積分の不偏推定になる。例として幅 0.15 m・長さ 1.2 m、高さ 3.99 m の面では直下の相対照度は数値積分 0.247484554、20 万標本で 0.247485180（標準誤差 0.000007355）。仮の遮蔽球がある床上の点では面の可視割合 0.605525 となった。寸法と形は実測器具ではない。
+
+次の反射方向が発光面に当たる経路も足す場合、面の直接サンプルと同じ光路を二重に数えないよう、MIS または排他的な経路の扱いが必要。面位置を一様に選ぶ代わりに点光源へまとめると、位置の乱数 2 個と面上の遮蔽評価を省けるが、上の部分可視性と近接場の分布を失う。GPU 時間は未測定。[実験](https://github.com/lagmajin/led-research/tree/main/experiments/simulation/61-area-emitter)。

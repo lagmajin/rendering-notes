@@ -52,3 +52,10 @@ $$
 ---
 
 参考　[sem-viewer](https://github.com/lagmajin/sem-viewer)（実装と計測値）、Born & Wolf, *Principles of Optics*（Airy 像と解像限界）
+
+
+## 瞳孔による点像は画素中心で読めるか
+
+一様な理想円形瞳孔、波長 555 nm、瞳孔径 4 mm なら、最初の暗環の角半径 `1.22λ/D` は 0.581767 分角。仮に縦視野 60°を 1080 等角画素とすると半径 0.174530 px で、1 画素より狭い。強度をピーク 1 に規格化した像を画素中心で 1 回だけ読むと、光源を画素内で 0、0.25、0.5 px 動かしたとき 1.00000000、0.01553480、0.00099580 になる。これは 1 点の値で、画素領域の積分や知覚を示さない。
+
+8192 点の開口積分を 2 条件×100 角度で毎回行う代わりに、同じ無次元座標 x の表を 1 本作れば 200 回から 100 回へ半減できる理論例。表の生成・補間・保存は増え、画像処理の時間は測っていない。実際の眼の収差、散乱、網膜・神経応答がない理想像なので、人眼が回折限界に達するという意味ではない。[実験](https://github.com/lagmajin/led-research/tree/main/experiments/vision/61-glare-extended)、[円形開口の解説](https://openstax.org/books/university-physics-volume-3/pages/4-5-circular-apertures-and-resolution)。
