@@ -59,3 +59,10 @@ ACES 2 の Output Transform は、作業値の単純なRGBクリップや上記�
 - [ArtifactStudio: Photo Results](https://github.com/lagmajin/ArtifactStudio/blob/cbc0f80b70fe697bae95fede806dd88379677183/experiments/ImageAlgebraLab/ColorGrade/PhotoResults.md)
 - [ArtifactStudio: Gamut shader](https://github.com/lagmajin/ArtifactStudio/blob/cbc0f80b70fe697bae95fede806dd88379677183/experiments/ImageAlgebraLab/ColorGrade/Gamut.hlsl)
 - [ACES: Invertible Gamut Compression](https://docs.acescentral.com/system-components/output-transforms/technical-details/gamut-compression/)
+
+
+## 同じ線形画像の露出と上限超過
+
+照明シミュレーションの1920×1080線形 RGB・有効1033297画素を、各チャネルに露出倍率を掛けて0–1でクリップする例。露出8では少なくとも1チャネルが1を超える画素が115803（11.207135993%）、全チャネルが超える画素は2979。露出4では806（0.078002743%）と40。負の RGB を含む17画素（0.001645219%）は上限超過と別に数える。これらは特定画像の表示前の閾値数で、知覚的な画質順位ではない。
+
+保存した線形画像を再表示すれば、露出候補ごとに光路を引き直す必要はなく、再追跡1回を0回にできる。RGB保存用の容量と表示演算は残る。露出変更は全体の明るさも変えるため、高輝度部の保護と暗部・色域を同時に保証しない。
