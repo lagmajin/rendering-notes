@@ -68,7 +68,7 @@
 | 画像処理 | [追加5本を近傍と履歴にどう分ける？](image-processing/history-budget.md) |
 | 画像処理 | [GPU ベンチマークの誤差表示をどう確かめる？](image-processing/gpu-metric-reporting.md) |
 | 画像処理 | [ウェーブレットの基底を選ぶ点数を、そのまま画質比較に使えるか](image-processing/wavelet-distortion.md) |
-| 画像処理 | [透明レイヤーは先にまとめてよいか](image-processing/alpha-associativity.md) |
+| 画像処理 | [透明レイヤーは先にまとめてよいか](image-processing/alpha-associativity.md)・[二色の小片と被覆率](image-processing/alpha-associativity.md#二色の間を動く小片にrgbaは必要か) |
 | 画像処理 | [ガウスぼかしを横と縦に分けると何が減るか](image-processing/separable-gaussian.md)・[低解像度のくもり](image-processing/separable-gaussian.md#レンズのくもりを低解像度でぼかすと何が減るか) |
 | 画像処理 | [実画像の空間デノイズで学習はガウシアンに勝つか](image-processing/neural-denoise.md)・[色差の重みと輪郭](image-processing/neural-denoise.md#色差の重みをラプラス型にすると常に輪郭を守れるか)・[近傍の共有と読み出し](image-processing/neural-denoise.md#近傍を共有すると読み出し回数はどう変わるか)・[縦横の順序と平均](image-processing/neural-denoise.md#横と縦の処理順を両方試して平均すると得か)・[片軸の平滑化](image-processing/neural-denoise.md#片方の軸だけで平滑化してよいか)・[軸の自動選択](image-processing/neural-denoise.md#平滑化する軸を画素ごとに選べるか) |
 | 画像処理 | [フィルタ後のノイズ量を少ない作用回数で調べるには](image-processing/filter-trace.md) |
