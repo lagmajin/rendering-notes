@@ -15,7 +15,7 @@
 
 | 分野 | ノート |
 |---|---|
-| 光輸送 | [同じ白の照明を2通り描くとき、レイは2倍必要か](transport/spectral-path-states.md)・[光源のゼロ色成分と単位白基底](transport/spectral-path-states.md#消えている色成分は描画後に戻せるか)・[訪問回数の検索](transport/spectral-path-states.md#同じ訪問回数を辞書なしで見つける)・[深い反射の測定](transport/spectral-path-states.md#深い反射の小さな寄与を測る) |
+| 光輸送 | [同じ白の照明を2通り描くとき、レイは2倍必要か](transport/spectral-path-states.md)・[光源のゼロ色成分と単位白基底](transport/spectral-path-states.md#消えている色成分は描画後に戻せるか)・[消灯レイヤーの読込](transport/spectral-path-states.md#消灯中の光源レイヤーは毎フレーム読む必要があるか)・[訪問回数の検索](transport/spectral-path-states.md#同じ訪問回数を辞書なしで見つける)・[深い反射の測定](transport/spectral-path-states.md#深い反射の小さな寄与を測る) |
 | 光輸送 | [非遮蔽の直接光を足して、影だけ補正できるか](transport/visibility-control-variate.md) |
 | 光輸送 | [深い反射のパイロットで寄与が出なかったら](transport/mlmc-pilot-zero.md) |
 | 光輸送 | [Sobol列とブラウン運動の順序](transport/sobol-bridge.md) |
