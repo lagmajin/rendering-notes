@@ -52,3 +52,11 @@ PyroLab の描画は、セルの熱 $h$ を
 
 - [PyroLab の変更（36d032a）](https://github.com/lagmajin/PyroLab/commit/36d032a)、[Planck 軌跡への修正（6ac44d1）](https://github.com/lagmajin/PyroLab/commit/6ac44d1) — `volume/render.h` の `blackbody()`、`tools/volume.html`
 - Wyman, Sloan, Shirley, "Simple Analytic Approximations to the CIE XYZ Color Matching Functions", JCGT 2(2), 2013.
+
+## 炎が光学的に薄くないときの誤差
+
+1800 K の一様な発光・吸収層を仮定する。背景と散乱がなく源関数がプランク輝度 Bλ なら、法線方向の出射は `Iλ=Bλ(1−exp(−τλ))`。薄い近似 Bλτλ は `1−exp(−τ)≤τ` により過大側にずれる。さらに τλ が波長で変わる場合は、同じ明るさに合わせた灰色体と色度も一般に異なる。
+
+仮に `τλ=τ550×550 nm/λ` とし、360–830 nm・1 nm 格子と CIE 1931 の解析近似で積分すると、τ550=0.1 の薄近似の Y は厳密値の 1.048032 倍、τ550=1 では 1.545549 倍。後者で同じ Y に合わせた灰色体との差は xy 距離 0.009105。仮想的な波長依存であり、ろうそくの実測ではない。公式 CMF 表との差も未検証。
+
+上記の均一層なら、各波長の光路方向 20000 標本を使った検証積分を指数関数の解析式 1 回にできる。これはサンプル回数であって GPU 速度や同精度に必要な最小標本数ではない。温度・吸収が位置で変わる層では、この単一の解析式は一般に適用できない。
