@@ -88,7 +88,7 @@
 | 物理計算 | [小さな低ランク更新で線形系を解き直すには](physics/woodbury-update.md) |
 | 物理計算 | [噴水の水柱は、頂点に近づくと細くなる？](physics/jet-area.md) |
 | 物理計算 | [ばねが勝手に激しく揺れ始めるのはなぜ？](physics/integration.md) |
-| 物理計算 | [流体の圧力を解くとき、なぜ最初の近傍参照を省ける？](physics/pressure.md)・[圧力初期値の学習と損益分岐](physics/pressure.md#圧力の初期値を学習すると何反復で元が取れるか) |
+| 物理計算 | [流体の圧力を解くとき、なぜ最初の近傍参照を省ける？](physics/pressure.md)・[圧力初期値の学習と損益分岐](physics/pressure.md#圧力の初期値を学習すると何反復で元が取れるか)・[波先の局所圧力計算](physics/pressure.md#波先だけを立体化すると圧力計算はどこまで減るか) |
 | 物理計算 | [粗い格子へ移す残差は全点で必要か？](physics/multigrid-transfer.md) |
 | 物理計算 | [渦の中心で発散せずに回転方向を反転するには？](physics/fire-whirl.md) |
 | 物理計算 | [渦度補強による誤差の増幅を抑えるには？](physics/curl-gradient.md) |
