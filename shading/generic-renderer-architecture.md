@@ -1294,3 +1294,7 @@ t ± 1/96 秒の区間を分けて波を評価する。カメラ側だけで時�
   リアルタイム PBR のマテリアル規約とレンダラ設計
   （[Material Properties](https://google.github.io/filament/Materials.html)、
   [Filament ドキュメント](https://google.github.io/filament/Filament.md.html)）。
+
+## glTFとテクスチャ原点の向きを検証する
+
+今回の2つのCC0 GLBでは、glTFの元UVをtrimeshが読み込むとVが `1−V` に変換される。一方、Mitsuba 3.10のbitmapはUV (0.25,0.25)で画像の左上の画素を参照した。この組み合わせでtrimeshのUVをそのままPLYへ出すと上下が逆になり、ソファーに暗い斑点が現れた。Vをもう一度 `1−V` とした後、GLBの元UVとの差はソファー13633頂点、モニター12128頂点で最大0になった。2×2色画像と元アクセサを使う検査であり、他のGLBローダーや法線マップすべてに同じ反転を適用できるとは限らない。[再現検査](https://github.com/lagmajin/led-research/blob/main/renderer/office_uv_check.py)。
