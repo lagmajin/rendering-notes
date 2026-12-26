@@ -30,3 +30,17 @@ Neyman 配分は成分分散を事前に知る oracle 値であり、実装時�
 - [CIE 1931 2° 等色関数、1 nm 公式データ](https://www.cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer)
 - [TU Berlin: 公開分光反射率データ](https://doi.org/10.14279/depositonce-11893.2)（CC BY 4.0）
 - [証明・検算コード・全結果](https://github.com/lagmajin/rendering-research-sub1/tree/main/experiments/rendering/60-led-spectral-stratification)
+
+## 公開LEDスペクトルを波長帯で層化したときの整数丸め
+
+LEDの相対SPDを500 nmで短波長・長波長に分け、帯域面積に比例した本数をそれぞれの条件付きSPDから引くと、各帯域の寄与を足した推定器は不偏である。連続値の本数 `n_i=N A_i/A` なら全SPD比例抽出にある帯域間平均の分散を取り除ける。ただし実装する本数は整数なので、有限サンプルでは丸め誤差が帯域間分散を上回り、層化MSEがわずかに大きくなることもある。
+
+CIEの9種類の典型LED SPDでは、5反射率・`b=1,6` の90条件すべてで固定500 nm分割が全SPD比例抽出より良く、MSE比は1.008–4.910倍だった。同じMSEに必要な評価は54–255回（全SPD方式256回を基準）だった。このデータはCIE 015:2018に基づく代表SPDで、メタデータ上は近似値とされている。
+
+Brendelが公開する商用LED測定SPDは29本、350–700 nmの2 nm格子である。著者が400 nm未満の測定に注意しているため、400 nm未満にピークを持つ2本を除き、400–700 nmで残る27本を調べた。5反射率・`b=1,6` の270条件では、面積比例層化のMSE比は0.997–11.432倍。同じMSEに必要なサンプルは2–257回で、条件によって256回より1回余計に必要だった一方、最大では254回削減した。分散を使う整数Neyman oracleは0.997–181.993倍まで改善するが、オンラインでその配分を知る費用は別に要る。
+
+この結果は波長評価の削減を示す。GPU時間や提案分布構築時間は測っておらず、評価数比を速度比とは読めない。500 nmの境界も固定したため、条件別の境界探索にかかる費用は含めていない。
+
+- [CIE典型LED SPD 1 nmデータとメタデータ](https://cie.co.at/datatable/relative-spectral-power-distributions-illuminants-representing-typical-led-lamps-1nm)
+- [Brendel: 29商用LED測定SPDとライセンス](https://haraldbrendel.com/ledspd.html)
+- [実験・検算コード・全結果](https://github.com/lagmajin/rendering-research-sub1/tree/main/experiments/rendering/60-led-spectral-stratification)
