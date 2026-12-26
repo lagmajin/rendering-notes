@@ -40,7 +40,7 @@
 | 光輸送 | [ボリューム散乱の角度積分は掛け算になるか](transport/hg-spherical-harmonics.md) |
 | 光輸送 | [媒質の透過率は平均密度から不偏に求まるか](transport/transmittance-jackknife.md) |
 | 光輸送 | [三角形と環境マップを同じ立体角密度で比べるには？](transport/light-measures.md)・[天空光の区画と透過率](transport/light-measures.md#空を区画にまとめて透過率を一度だけ調べてよいか)・[無効な反射方向を再抽選するとき、PDFに何を入れる？](transport/invalid-reflection-resampling.md) |
-| 光輸送 | [光源の選択を精密にすると、同じ時間で画像の誤差は減る？](transport/light-selection-cost.md) |
+| 光輸送 | [光源の選択を精密にすると、同じ時間で画像の誤差は減る？](transport/light-selection-cost.md)・[未指定光源のリンク表](transport/light-selection-cost.md#リンクの指定がない光源にもビットが必要か) |
 | 光輸送 | [多数の点光源から一本だけ影を調べてよい理由は？](transport/reservoir-di.md) |
 | 光輸送 | [GPU で光源候補や経路キューを共有すると何が減る？](transport/wavefront.md)・[CPU のパケットと GPU のキュー](transport/wavefront.md#cpu-のパケットと-gpu-のキューは同じ最適化ではない)・[画素内の標本を分担する](transport/wavefront.md#同じ画素の標本を複数スレッドに分けると何が減るか)・[影レイの空き枠](transport/wavefront.md#影レイを画素ごとにまとめると何枠余るか) |
 | 光輸送 | [同じ陰影のレイを並べ替えれば、描画は必ず速くなるか？](transport/shader-reordering.md) |
