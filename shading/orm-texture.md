@@ -17,3 +17,9 @@ glTF 2.0 の metallicRoughnessTexture は G に粗さ、B に金属度を入れ�
 - 格納を共有しても、[環境遮蔽を掛ける対象](shore-ao.md)や[粗さの扱い](roughness.md)は別に決める。
 
 参考　[Khronos glTF 2.0 仕様の材質](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#materials)
+
+## 既存の材質マップを使うと何が変わるか
+
+机・テーブルのglTFを基底色だけで描いていた室内で、元のG粗さとB金属度を線形の単チャンネル画像に切り出してMitsubaのprincipled BSDFへ渡した。テーブルの金属度係数は0。入力画素との一致と各マップ4隅の線形サンプリングを確認した。今回は元の結合画像に加えて1024×1024の単チャンネル画像を3枚作るため、非圧縮なら3,145,728バイト分の画素を追加保持する試算で、上の「一度の参照にまとめる」最適化とは逆向き。ファイル圧縮、実GPU転送・キャッシュは測っていない。
+
+FHD、同じ2 seed・合計2048 sppでは、旧材質と新材質の画像平均Yは0.009379752124と0.009425471421。画素差にはBSDF変更と乱数による光路の変化が含まれる。principledはglTFの完全再現や実測BRDFではなく、法線とAOも未適用。見た目の比較であって実写に対する正確さの検証ではない。[実験と条件](https://github.com/lagmajin/led-research/blob/main/experiments/simulation/81-debug-speed/note.md)。
