@@ -8,6 +8,9 @@
 
 ### 光輸送
 
+[発光円柱の中心輝度を全幅へ使えるか](transport/emitting-cylinder.md)
+
+
 | 分野 | ノート |
 |---|---|
 | 光輸送 | [非遮蔽の直接光を足して、影だけ補正できるか](transport/visibility-control-variate.md) |
