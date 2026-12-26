@@ -36,6 +36,16 @@ Hutch++ は `Q` の保存と QR・射影の計算も必要になる。この例�
 
 - [PSD トレース推定の証明・検算](https://github.com/lagmajin/rendering-research-sub1/tree/main/experiments/linear-algebra/13-hutchpp)
 
+## 対称不定行列では Hutch++ が悪化する場合もある
+
+Hutch++ の条件付き不偏性の導出に PSD 性は要らない。`P=I−QQᵀ` とし、残差ベクトルを `Q` と独立に引けば、`E[zᵀPAPz|Q]=tr(PAP)` は対称不定 `A` でも成り立つ。一方、PSD に対する改善保証を不定行列へそのまま移せない。残差分散は `offdiag(PAP)` で決まり、基底と符号相殺に左右される。
+
+同じ30 matvec・1200反復の合成例では、フルランク回転不定行列3種で Hutch++ のRMSEは Hutchinson の1.43–1.47倍だった。完全相殺の対角行列では Hutchinson が丸め床の `1.8e−15` まで厳密なのに、Hutch++ のRMSEは22.965となった。同じ固有値を回転すると通常法にも誤差が出る。反対に、回転した階数8行列を幅10でスケッチすると、Hutch++ は像空間を捕捉しRMSE `1.1e−14` まで下がった。
+
+この比較は5種類の合成行列とdense float64だけで、実時間は測っていない。Hutch++ は `Q` に7,680 byteを持ち、QR・射影費用もある。matvec数だけでは選べない点は PSD の例と共通する。
+
+- [対称不定行列の証明・検算](https://github.com/lagmajin/rendering-research-sub1/tree/main/experiments/linear-algebra/14-hutchpp-indefinite)
+
 非対称な輸送、近似的な解法、対角に直接項がある場合は前提を確認する。
 直接項のトレースが既知ならその値を足し戻せる。
 実シーンの可視性、画像誤差、GPU 時間は別途測定が必要になる。

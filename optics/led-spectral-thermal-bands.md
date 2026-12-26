@@ -44,3 +44,13 @@ Brendelが公開する商用LED測定SPDは29本、350–700 nmの2 nm格子で�
 - [CIE典型LED SPD 1 nmデータとメタデータ](https://cie.co.at/datatable/relative-spectral-power-distributions-illuminants-representing-typical-led-lamps-1nm)
 - [Brendel: 29商用LED測定SPDとライセンス](https://haraldbrendel.com/ledspd.html)
 - [実験・検算コード・全結果](https://github.com/lagmajin/rendering-research-sub1/tree/main/experiments/rendering/60-led-spectral-stratification)
+
+## 小さな成分の最低標本数は何を基準に決めるか
+
+成分別の層化推定では、総 XYZ-MSE の Neyman 配分が小さい青成分へ1本しか割り当てないことがある。青の最低本数 `m` を両成分に課した合成例（青面積1%、緑の狭帯域反射を6乗、予算256）では、`m=1,2,4,8,16,32,64` に増やすと総XYZ-MSEは最適値の `1.0000, 1.0039, 1.0119, 1.0282, 1.0625, 1.1384, 1.3281` 倍になった。青成分の誤差寄与を最終 XYZ の25%以下にする配分は、12条件で合計15–335評価、同予算 Neyman oracle に対するMSE増は最大5.76%。10%以下では84–2084評価、最大MSE増は73.37%。
+
+成分自身の信号を分母にする相対誤差は別の要求になる。同じ合成例で青自身のRMSを25%以下にする理論本数は約31.5億だが、その成分の最終 XYZ に対する分散寄与は `2.666e−13` に過ぎない。青自身の相対分散の99.577091%は530 nm以上の裾から来ており、青提案分布における裾の確率は `5.393e−10`。5,000回の反復すべてで裾を引かない確率が99.999730%なので、この巨大な分散値はその反復数では実測検証できない。ここは離散積分に基づく理論値であり、実行時間やLED実測ではない。
+
+従って本数床を決める前に、成分自身の相対精度、最終XYZへの絶対寄与、最終XYZ基準の相対寄与のどれを守るか決める必要がある。少数成分の相対値だけを一律に保証すると、最終色への影響がほぼない裾へ過大な計算を割く場合がある。SPDと反射は合成であり、分散既知の oracle 配分にも実用上はパイロット費用が加わる。
+
+- [成分本数床の証明・検算コード・全結果](https://github.com/lagmajin/rendering-research-sub1/tree/main/experiments/rendering/70-led-strata-floor)
