@@ -37,3 +37,9 @@ PyroLab の発光は線形の値 $v$ で、8ビット化の前に表示用のト
 ## 参考資料
 
 - [PyroLab の変更（cb0a3c2）](https://github.com/lagmajin/PyroLab/commit/cb0a3c2) — `volume/render.h` の `encode()`
+
+## 実写の室内も平坦に見えるか
+
+実写HDRにCGと同じ表示処理を掛ければ、光路を計算し直さず表示の寄与を試せる。[実験101](https://github.com/lagmajin/led-research/blob/e4c7ddd/experiments/simulation/101-interior/note.md)は実写3点と店舗CGを各2方式で比較した。線形入力の準備は8回から4回に半減。表示変換は8回必要で、処理時間の半減は意味しない。
+
+[Warm Bar](https://polyhaven.com/a/warm_bar)の一方向では、線形輝度の95%点と5%点の比は6.15段、最大チャンネル基準の表示で3.60段、出力中央値を合わせた輝度基準で4.52段。後者では99.9%点も0.839から0.998に上がり、照明自体の階調は残りにくい。室内全体の明暗比と発光面の階調を別々に見る必要がある。
