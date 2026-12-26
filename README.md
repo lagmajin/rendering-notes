@@ -138,6 +138,9 @@
 
 ### 光学
 
+[積分球での蛍光再励起](optics/integrating-sphere-fluorescence.md)
+
+
 [蛍光体の再吸収と再発光](optics/phosphor-reabsorption.md)
 
 
