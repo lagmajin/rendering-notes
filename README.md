@@ -51,7 +51,7 @@
 | 光輸送 | [明るい方向にレイを増やすとき、なぜ学習値も確率で割るのか？](transport/path-guiding.md) |
 | 光輸送 | [間接光の経路を隣の画素につなぐと、なぜ距離の補正が要るのか？](transport/reconnect-gi.md) |
 | 光輸送 | [間接光を近くの点で共有すると、どこから損になる？](transport/surface-probes.md) |
-| 光輸送 | [標本数と画素内サンプリング](transport/sampling.md)・[交点別の抽選費](transport/sampling.md#初回交点で抽選表を切り替える費用)・[光源抽選と時間](transport/sampling.md#同時間の改善は光源抽選だけの効果か)・[分割描画の重み](transport/sampling.md#gpuの描画を分割したら何を足すか)・[ノート内の案内](transport/sampling.md#このノートの案内)・[画素内の対偶](transport/sampling.md#画素内の対偶サンプルはどこで効くか)・[符号付きフィルタ](transport/sampling.md#負の領域を持つフィルタでも鏡映は有利か) |
+| 光輸送 | [標本数と画素内サンプリング](transport/sampling.md)・[器具変更と抽選](transport/sampling.md#器具を追加したら抽選表を見直す)・[交点別の抽選費](transport/sampling.md#初回交点で抽選表を切り替える費用)・[光源抽選と時間](transport/sampling.md#同時間の改善は光源抽選だけの効果か)・[分割描画の重み](transport/sampling.md#gpuの描画を分割したら何を足すか)・[ノート内の案内](transport/sampling.md#このノートの案内)・[画素内の対偶](transport/sampling.md#画素内の対偶サンプルはどこで効くか)・[符号付きフィルタ](transport/sampling.md#負の領域を持つフィルタでも鏡映は有利か) |
 | 光輸送 | [露光中の画像を毎回 CPU に戻す必要はあるか？](transport/linear-exposure.md)・[静止背景と露光](transport/linear-exposure.md#静止背景は露光中に何回描くか)・[画素内の位置と露光時刻](transport/linear-exposure.md#画素内の4点に別々の時刻を割り当てると何が変わるか)・[平行移動する薄レンズ](transport/linear-exposure.md#平行移動する薄レンズの光線はどこまで使い回せるか)・[ピント送りと逆距離](transport/linear-exposure.md#ピント送りを距離の逆数で補間する理由)・[EXR 連番の中間ファイル](transport/linear-exposure.md#exr-連番で中間ファイルを省くと何が減るか)・[同期出力の待ち時間](transport/linear-exposure.md#同期出力で遅いフレームはどこで待ったか)・[HALF と転送量](transport/linear-exposure.md#exr-を-half-にすると転送も半分になるか) |
 | 光輸送 | [水面の交点探索で飛沫の厚みも測れる？](transport/surface-mist.md)・[水膜の縁と背景](transport/surface-mist.md#薄い水膜の縁だけ空の色になるのはなぜか) |
 | 光輸送 | [煙の中で発光するとき、奥の光と同じ透過率を掛けてよいか？](transport/emitting-slab.md)・[濁りの上下と光源関数](transport/emitting-slab.md#濁りの上下を入れ替えると何が変わるか)・[手前と奥の照明の平均](transport/emitting-slab.md#手前と奥の照明を平均してよいか) |
