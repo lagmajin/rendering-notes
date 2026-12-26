@@ -94,7 +94,9 @@ pω = (qᵢ/Aᵢ) d² / |cos θ|。
 
 人工的な64×32環境画像の2×2画素だけを明るくし、平面と遮蔽物を描いたCPUの予備比較では、従来36 sppから重点16 sppへ一次レイが82,944→36,864本と55.6%減った一方、影レイが0→35,390本増えた。48×48、深度4、1 worker、5シードの中央値で描画30.622→24.387 ms、別シード2048 spp参照に対する線形RGB MSEは1.9881→0.4570。シードごとの時間には逆転もあり、参照画像自体にも残差がある。
 
-同じ形状を一様環境で比べると、従来32 sppと重点16 sppのMSEは0.0003295→0.0027803と約8.44倍になった。重点化に使う方向分布が重要な場合と、一様環境で追加の可視性判定が不利な場合を分けて判断する。GPU・他の場面・別方式の参照は未検証。[条件と全測定値](https://github.com/lagmajin/raytracing-research/blob/2432813/docs/environment-importance.md)。
+同じ形状を一様環境で比べると、従来32 sppと重点16 sppのMSEは0.0003295→0.0027803と約8.44倍になった。重点化に使う方向分布が重要な場合と、一様環境で追加の可視性判定が不利な場合を分けて判断する。このCPU比較ではGPU・他の場面・別方式の参照は未検証。[条件と全測定値](https://github.com/lagmajin/raytracing-research/blob/2432813/docs/environment-importance.md)。
+
+別のDXR Light Mix予備試験では同じ人工輝点、RTX 4070 Ti、48×48、16 spp、深度4、5 seedのMSE中央値が4.270158→0.443238（約89.6%減）、単発GPU dispatch中央値が0.144992→0.240640 ms（約66.0%増）。別seedのCPU 2048 spp有限参照に対する同一spp比較であり、等時間画質や他のHDRIへの一般化はできない。CDF 8,192 Bと、プロセス全体の起動・転送・書出し費は別に考える。[条件と各seed](https://github.com/lagmajin/raytracing-research/blob/4fea75f/docs/environment-importance.md)。
 
 ### 行の累積確率を何回保存するか
 
