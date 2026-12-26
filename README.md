@@ -145,8 +145,7 @@
 
 ### 光学
 
-| 光学 | [窓の可視透過率の角度比を各波長に掛けてよいか](optics/window-angle-spectrum.md) |
-| シェーディング | [実測BRDFを使えば同じ部屋の材質になるか](shading/measured-brdf-validation.md) |
+[窓の可視透過率の角度比を各波長に掛けてよいか](optics/window-angle-spectrum.md)
 
 [積分球での蛍光再励起](optics/integrating-sphere-fluorescence.md)
 
@@ -200,6 +199,8 @@
 | 音響 | [フィールド駆動の音合成に、波動方程式を解く価値はあるか？](acoustics/wave-equation-or-source-model.md) |
 
 ### シェーディング
+
+[実測BRDFを使えば同じ部屋の材質になるか](shading/measured-brdf-validation.md)
 
 | 分野 | ノート |
 |---|---|
