@@ -274,7 +274,7 @@
 | 画像処理 | [炎をアニメ調にするには？](image-processing/anime-look.md) |
 | 画像処理 | [発光する噴流の中心線を、画像からどう測る？](image-processing/plume-centerline.md) |
 | 画像処理 | [発光している場所が小さいとき、どこまでぼかせばよい？](image-processing/blur-bounds.md) |
-| 画像処理 | [GPUから動画を渡すとき、何バイト減らせる？](image-processing/video-transfer.md) |
+| 画像処理 | [GPUから動画を渡すとき、何バイト減らせる？](image-processing/video-transfer.md)・[圧縮後の色指定](image-processing/video-transfer.md#ハードウェア圧縮で色の指定はどこまで残るか) |
 | 画像処理 | [補間表を小さなニューラルネットにすると何が減る？](image-processing/curve-cost.md) |
 | 画像処理 | [スクリーン合成で、白い部分だけ光量の誤差が消えるのはなぜ？](image-processing/screen-error.md) |
 | 物理計算 | [布の辺の長さを守っても、なぜ形が崩れる？](physics/cloth.md) |
