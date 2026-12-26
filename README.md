@@ -223,7 +223,7 @@
 | シェーディング | [白色炉で粗い金属が暗くなるのはなぜか？](shading/ggx-furnace.md) |
 | シェーディング | [一面で 4% 反射するガラス板は、二面で 8% になるか？](shading/dielectric-layers.md) |
 | シェーディング | [波打ち際のどこに環境遮蔽を掛けるとよいか](shading/shore-ao.md)・[粒子深度と谷の遮蔽](shading/shore-ao.md#粒子の深度をならしたら谷だけ暗くなるか)・[視点間での影の比較](shading/shore-ao.md#視点を変えたとき影が一致するか) |
-| シェーディング | [遮蔽・粗さ・金属度の画像は、いつ1回で読める？](shading/orm-texture.md) |
+| シェーディング | [遮蔽・粗さ・金属度の画像は、いつ1回で読める？](shading/orm-texture.md)・[画像ごとのUV変換](shading/orm-texture.md#異なる画像のuv変換も共有してよいか) |
 | シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md)・[粗さ下限で失う区別](shading/roughness.md#粗さの下限でどの材質が同じ幅になるか) |
 | シェーディング | [横から見た水面で、奥行き方向のさざ波だけがちらつくのはなぜ？](shading/water-footprint.md)・[4点から2点へ](shading/water-footprint.md#4点から2点に減らすとき何を揃えるか) |
 | シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
