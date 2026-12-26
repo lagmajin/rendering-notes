@@ -158,7 +158,7 @@
 [白熱フィラメントの抵抗と調光](optics/filament-resistance.md)
 
 
-[LED の PWM と発光温度](optics/led-thermal-exposure.md) · [蛍光灯の温度別実測スペクトル](optics/fluorescent-temperature-spectrum.md) · [蛍光体の残光と周期平均](optics/phosphor-afterglow.md)
+[LED の PWM と発光温度](optics/led-thermal-exposure.md) · [目の散乱と切り替え](optics/ocular-scatter-display.md) · [蛍光灯の温度別実測スペクトル](optics/fluorescent-temperature-spectrum.md) · [蛍光体の残光と周期平均](optics/phosphor-afterglow.md)
 
 
 | 分野 | ノート |
