@@ -149,6 +149,8 @@
 
 ### 光学
 
+[画素中心の画角と画像端の画角はどう違うか](optics/pixel-center-field-of-view.md)
+
 [床の市松模様からカメラを合わせられるか](optics/checker-camera.md)
 
 [窓の可視透過率の角度比を各波長に掛けてよいか](optics/window-angle-spectrum.md)
