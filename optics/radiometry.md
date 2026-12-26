@@ -16,7 +16,6 @@ $$
 
 参考　[Physically Based Rendering 第4版 §4.1](https://pbr-book.org/4ed/contents)
 
-
 ## 等方点の照度を実測室へ当てると何が比較できるか
 
 [公開された CIE 171 4.1 の検証資料](https://content.gitbook.com/content/fKJnzF2TwHA3APPbiCpF/blobs/bxotm0zgXgVtLVOBOx7w/CIE171_Testing.pdf)に記載された室寸法、面の反射率と4灯の測定光束を使い、配光未入手のため各灯を等方点と仮定した。角4点と中央1点の測定帯の中点は平均85 lx、この近似描画は平均76.280708 lx、5点RMSE 9.338650 lx。中央は測定帯105–137 lxに対し計算105.628804 lx、MC標準誤差0.361419 lx。測定帯の中点は整数に丸めた帯の両端からの近似値で、49点全体の平均ではない。
