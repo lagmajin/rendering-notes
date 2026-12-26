@@ -18,3 +18,15 @@
 
 - [実験・計算コード](https://github.com/lagmajin/led-research/tree/main/experiments/led/51-spectral-thermal-bands)
 - [Ryu and Ryu 2015: LED のチップと蛍光体の温度依存を分けた実測解析](https://opg.optica.org/josk/abstract.cfm?uri=josk-19-3-311)（この合成例へのフィット元ではない）
+
+## 青色ピークと蛍光体を別々に標本化すると何本減るか
+
+XYZ を毎回分光積分する場合、基底を事前積分する方法とは別に、青色ポンプ `S_B` と蛍光体 `S_P` を成分別に層化できる。被照面の反射を `g(λ)=R(λ)^b (x̄,ȳ,z̄)` とすると、全 SPD 比例標本 `q∝S_B+S_P` は青と蛍光体の平均 XYZ の差による分散も持つ。各成分を `q_i∝S_i` から別々に引いて `A_B mean(g_B)+A_P mean(g_P)` と足す層化推定なら、この成分間分散を除ける。スペクトルの重なりは問題にならず、元の和を成分の積分に分配しているだけなので二重計上しない。
+
+合成した 450 nm 青ピークと広帯域蛍光体（エネルギー比 20:80）、CIE 1931 2° の公式 1 nm 等色関数、TU Berlin 公開実測反射率 3 種を使った離散モデルでは、一様抽出 256 回と同じ相対 XYZ-MSE に必要な評価数は、全 SPD 抽出で 86–101 回、成分面積比例で 21–59 回、真の分散を知る Neyman 配分で 20–52 回だった。緑の狭帯域反射を6回掛ける合成条件では 256 回に対する同誤差の評価数が 111（全 SPD）から 109（面積比例）または 88（Neyman）まで下がる。狭帯域の影響が強いほど改善幅は小さく、配分も反射スペクトルと `b` に応じて変わった。
+
+Neyman 配分は成分分散を事前に知る oracle 値であり、実装時は独立パイロットの費用が増える。波長評価数の削減は得たが、提案表の構築は全 SPD が1表、成分別が2表となる。CPU/GPU 時間は未測定なので、評価数比を速度向上率に読み替えない。SPD は実測ではなく合成で、`R^b` も同じ材質を繰り返す簡略モデルである。実際の LED・複数面の経路で同じ効果が出るかは別途確かめる。
+
+- [CIE 1931 2° 等色関数、1 nm 公式データ](https://www.cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer)
+- [TU Berlin: 公開分光反射率データ](https://doi.org/10.14279/depositonce-11893.2)（CC BY 4.0）
+- [証明・検算コード・全結果](https://github.com/lagmajin/rendering-research-sub1/tree/main/experiments/rendering/60-led-spectral-stratification)
