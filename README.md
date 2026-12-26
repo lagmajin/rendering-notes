@@ -76,6 +76,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 物理計算 | [レンズ上の水滴が合流すると半径は何倍になるか](physics/lens-droplet-merge.md) |
 | 物理計算 | [写真のシルエットで3Dメッシュを切り出せば形状を復元できるか](physics/mesh-view-mask.md) |
 | 物理計算 | [路面の欠損を水深ゼロとしてよいか](physics/unknown-ground-mask.md) |
 | 物理計算 | [固定間隔の標本だけで障害物の通過を検出できるか](physics/voxel-segment.md) |
