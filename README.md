@@ -138,6 +138,9 @@
 
 ### 光学
 
+[発光面の方向別スペクトル](optics/emission-angle-spectrum.md)
+
+
 [輝線と有限波長窓](optics/line-window.md)
 
 
