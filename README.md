@@ -39,7 +39,7 @@
 | 光輸送 | [鏡を動かしていないのに映り込みが滑るのはなぜか](transport/mirror-reprojection.md)・[履歴重みの集計容量](transport/mirror-reprojection.md#履歴の重みを選ぶのに何色分の記憶が要るか)・[光量変化と再利用](transport/mirror-reprojection.md#光量が半分になったとき過去を何枚使えるか)・[中心レイと細線の見落とし](transport/mirror-reprojection.md#鏡に映る細線を中心レイだけで見つけられるか)・[予備レイの損益分岐](transport/mirror-reprojection.md#細線を探す予備レイが割に合う条件) |
 | 光輸送 | [ボリューム散乱の角度積分は掛け算になるか](transport/hg-spherical-harmonics.md) |
 | 光輸送 | [媒質の透過率は平均密度から不偏に求まるか](transport/transmittance-jackknife.md) |
-| 光輸送 | [三角形と環境マップを同じ立体角密度で比べるには？](transport/light-measures.md)・[無効な反射方向を再抽選するとき、PDFに何を入れる？](transport/invalid-reflection-resampling.md) |
+| 光輸送 | [三角形と環境マップを同じ立体角密度で比べるには？](transport/light-measures.md)・[天空光の区画と透過率](transport/light-measures.md#空を区画にまとめて透過率を一度だけ調べてよいか)・[無効な反射方向を再抽選するとき、PDFに何を入れる？](transport/invalid-reflection-resampling.md) |
 | 光輸送 | [光源の選択を精密にすると、同じ時間で画像の誤差は減る？](transport/light-selection-cost.md) |
 | 光輸送 | [多数の点光源から一本だけ影を調べてよい理由は？](transport/reservoir-di.md) |
 | 光輸送 | [GPU で光源候補や経路キューを共有すると何が減る？](transport/wavefront.md)・[CPU のパケットと GPU のキュー](transport/wavefront.md#cpu-のパケットと-gpu-のキューは同じ最適化ではない)・[画素内の標本を分担する](transport/wavefront.md#同じ画素の標本を複数スレッドに分けると何が減るか)・[影レイの空き枠](transport/wavefront.md#影レイを画素ごとにまとめると何枠余るか) |
