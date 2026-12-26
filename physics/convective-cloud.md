@@ -60,3 +60,9 @@ PyroLab の水蒸気は不可視の場として移流され、熱い空気ほど
 
 - [PyroLab の変更（7ada133）](https://github.com/lagmajin/PyroLab/commit/7ada133) と [傘の広がりの調整（6c3881a）](https://github.com/lagmajin/PyroLab/commit/6c3881a) — `volume/solver.h` の `injectThunder()` と `condense()`
 - [雷雨シーンの説明](https://github.com/lagmajin/PyroLab/blob/7ada133/README.md#雷雨入道雲の表現)
+
+## 衝突で正負同量を作れば総電荷も保存されるか
+
+[混相雲の帯電](https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/)を単純化し、氷晶と霰にそれぞれ +q と −q を渡す。生成項の和はゼロでも、それぞれの移流で補間先が偏ると総量はずれる。例として閉じた2セルの値 (1,0) を (1,0.25) に補間すれば合計は25%増える。一方、共有面を通る量 F を片方から引いて隣に足せば (1−F,F) となり実数演算では保存する。浮動小数点では総和の残差も記録する。開放境界なら流出量を別勘定にする。
+
+放電時も同じ割合ずつ消すだけでは足りない。局所の正負の絶対量が3と1なら半減すると正味は2から1に変わる。同量の1ずつ除けば正味2を保てる。これは閉じた雲内放電を表すための収支条件で、実際にどれだけ中和するかの予測式ではない。
