@@ -138,6 +138,9 @@
 
 ### 光学
 
+[放電の衝突消光と光子数](optics/discharge-quenching.md)
+
+
 [白熱フィラメントの抵抗と調光](optics/filament-resistance.md)
 
 
