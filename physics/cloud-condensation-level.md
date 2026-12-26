@@ -49,3 +49,9 @@ $$
 ## 参考資料
 
 - PyroLab `0bebd1c` の `volume/solver.h` の `injectCloud()`、`condense()`、`cloudAmbient()`。検証は `volume/test_effects.cpp` の `convectiveCloud()`。
+
+## 粒径別の水量から雲の濃さを出すには
+
+同じ密度の球なら個数 N、半径 r の区分の質量 m は Nr³ に比例し、投影面積は Nr² に比例する。したがって消散効率を一定とみなせる範囲では、総水量だけでなく Σ(m/r) を求めるとよい。実効半径は Σm / Σ(m/r)。例えば半径5と15 µmで同じ水量ずつなら実効半径は7.5 µm。算術平均の10 µmを使うと消散を25%過小評価する。[NOAAの光学量の整理](https://repository.library.noaa.gov/view/noaa/51447/noaa_51447_DS2.pdf)参照。
+
+[拡散成長の近似](https://acp.copernicus.org/articles/25/5273/2025/)で半径二乗を更新した後、粒径表に戻すときは体積で内分すると隣接区分の個数と液水量を同時に保てる。ただし面積は保存しない。体積の2/3乗は凹関数なので、分配後の面積は元の単一半径での値以下になる。粗い粒径表では水量が一致しても雲の縁が薄くなる可能性がある。
