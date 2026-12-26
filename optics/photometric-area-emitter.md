@@ -99,6 +99,10 @@ IES Type C と EULUMDAT対称性0〜4を扱う。IES Type A/B、外部TILT、角
 
 同じIESを保つ反例として、面内の各位置の方向分布を共通にし、位置の重みを一様と中央寄り `1+0.8 cos(2πy/L)` に変える。重みの面平均はいずれも1なので、遠方から見た光度は等しい。上記と同じ寸法の発光面を512×512点で積分した試算では、中心直下20 cmで一様2093.341759 lx、中央寄り2388.856944 lxと14.116911%異なる。2 mでは差0.133217%。どちらも面内輝度の仮定で、実際の光源の測定値ではない。[再現条件](https://github.com/lagmajin/led-research/blob/main/renderer/office_mixed84_README.md)。
 
+別の[公開実測パネル](https://doi.org/10.1080/15502724.2025.2577328)では発光面0.55 m角、照度は3つの横位置・8距離で示される。論文の点光源計算値から法線光度1689.4 cdを求め、均一なLambert面を仮定した独立の面積標本では、24点の実測との差のRMSEは27.236358 lx、同じ法線光度のLambert点では57.597687 lxだった。数値配光表・面内輝度は入力しておらず、差を形状だけの誤差とは言えない。面抽選は各点262144標本、点近似は面内の位置抽選を省くが、その代わり近接形状を失う。処理時間と等精度の比較は未測定。[計算条件](https://github.com/lagmajin/led-research/blob/main/renderer/office_mixed85_README.md)。
+
+[IESの近接測光の解説](https://ies.org/fires/the-use-of-near-field-data-for-accurate-modeling-of-horticultural-and-germicidal-applications/)によれば、特定距離の測定を点光源用に変換した近接場IESには、距離と光源位置について適用条件がある。そのような表に実寸の発光面を再び掛けると近接場の形状効果を二重に表すおそれがあり、通常の遠方場IESを面へ移す場合と区別する。
+
 
 ## 有限の発光面で半影と光束をどう両立するか
 
