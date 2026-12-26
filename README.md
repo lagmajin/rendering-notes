@@ -8,6 +8,8 @@
 
 ### 光輸送
 
+[円柱の分割数と幾何誤差・三角形数](transport/cylinder-polygon-error.md)
+
 [発光円柱の中心輝度を全幅へ使えるか](transport/emitting-cylinder.md)
 
 
