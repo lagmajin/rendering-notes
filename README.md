@@ -73,6 +73,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 物理計算 | [固定間隔の標本だけで障害物の通過を検出できるか](physics/voxel-segment.md) |
 | 物理計算 | [Ozaki II の整数積は何個の法で復元できるか](physics/ozaki-reconstruction.md) |
 | 物理計算 | [低精度の解を高精度残差で改良できるか](physics/mixed-precision-refinement.md) |
 | 物理計算 | [小さな値の累積を補償すると何が変わるか](physics/summation-precision.md) |
