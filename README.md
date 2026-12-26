@@ -294,3 +294,4 @@
 書き足すときは「疑問 → 前提 → 式や観察 → 参考資料」を目安に、短いメモから始める。
 
 
+[LED の波長別温度変化](optics/led-spectral-thermal-bands.md)
