@@ -148,6 +148,8 @@
 
 ### 光学
 
+[床の市松模様からカメラを合わせられるか](optics/checker-camera.md)
+
 [窓の可視透過率の角度比を各波長に掛けてよいか](optics/window-angle-spectrum.md)
 
 [積分球での蛍光再励起](optics/integrating-sphere-fluorescence.md)
