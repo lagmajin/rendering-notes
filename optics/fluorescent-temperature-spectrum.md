@@ -18,3 +18,12 @@
 
 - [検証コードと出典・データライセンス](https://github.com/lagmajin/led-research/tree/main/experiments/fluorescent/52-measured-temperature-spd)
 - [photobiologyLamps 温度別データの説明](https://cran.csiro.au/web/packages/photobiologyLamps/photobiologyLamps.pdf)
+
+
+## 細い蛍光灯スペクトルを複数反射に使うとき
+
+同じ実測 SPD と 512 光路、4 回までの拡散反射で比較すると、約 0.42–0.48 nm 間隔の測定格子を基準とした全画素 XYZ 差のノルム比は、1 nm 台形積分で 0.00084326、10 nm で 0.07927140。各格子で光源 Y を 1 に正規化し、床と壁は仮定した反射率で、CIE 等色関数は解析近似。10 nm では輝線の位置と格子の対応で色が変わるため、この値を他のランプに一般化しない。
+
+反射率が有限種の Lambert 材質なら、光路上の各材質への訪問回数が同じ経路は反射率の積が同じ。6 材質・初回を含む 5 面までなら、可能な回数の組は最大 461。XYZ を組ごとに事前積分しておけば、各経路で約 900 点の波長積分を反復せず表引きできる。入力波長、反射率や光源が変われば再計算が必要で、分散や波長別の遮蔽には使えない。理論上の積分回数の削減であり速度は未測定。
+
+48 と 128 標本の 512 標本との差の Y RMSE は 0.01099615 と 0.00617006。512 標本は真値ではなく、これらは 512 標本の一部を共有するため独立比較でもない。反射回数の打ち切り誤差も残る。[計算コードと比較条件](https://github.com/lagmajin/led-research/tree/main/experiments/simulation/56-spectral-convergence)。
