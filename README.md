@@ -138,6 +138,9 @@
 
 ### 光学
 
+[LED の PWM と発光温度](optics/led-thermal-exposure.md) · [蛍光体の残光と周期平均](optics/phosphor-afterglow.md)
+
+
 | 分野 | ノート |
 |---|---|
 | 光学 | [雷光を画像の明部だけ明るくして近似してよいか？](optics/lightning-flash.md) |
