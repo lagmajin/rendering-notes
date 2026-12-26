@@ -56,7 +56,7 @@
 | 光輸送 | [水面の交点探索で飛沫の厚みも測れる？](transport/surface-mist.md)・[水膜の縁と背景](transport/surface-mist.md#薄い水膜の縁だけ空の色になるのはなぜか) |
 | 光輸送 | [煙の中で発光するとき、奥の光と同じ透過率を掛けてよいか？](transport/emitting-slab.md)・[手前と奥の照明の平均](transport/emitting-slab.md#手前と奥の照明を平均してよいか) |
 | 光輸送 | [同じ気体量でも小さな気泡ほど水が白く見えるのはなぜ？](transport/bubble-size.md)・[色の濃さと濁り](transport/bubble-size.md#色の濃さと濁りを分けて調べるには)・[密集した泡の集約](transport/bubble-size.md#密集した泡をまとめると何粒の描画を省けるか)・[合体後の面積誤差](transport/bubble-size.md#合体後の個数と体積を保てば散乱も保てるか) |
-| 光輸送 | [煙のない区間を、輪郭を削らずに飛ばすには？](transport/ray-bounds.md) |
+| 光輸送 | [煙のない区間を、輪郭を削らずに飛ばすには？](transport/ray-bounds.md)・[地表の霧と格子の高さ](transport/ray-bounds.md#地表の霧だけを薄い格子で運べるか) |
 | 光輸送 | [一様な箱の媒質を、倍精度の光線参照でどこまで確かめられる？](transport/medium-reference-check.md) |
 | 光輸送 | [空の透過と逆光は、1回の走査にまとめられる？](transport/backlight-fusion.md) |
 | 光輸送 | [CPU の発生源を HLSL に移すと、どこで誤差が出る？](transport/source-port.md) |
