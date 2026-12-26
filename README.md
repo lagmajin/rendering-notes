@@ -138,6 +138,9 @@
 
 ### 光学
 
+[蛍光体の再吸収と再発光](optics/phosphor-reabsorption.md)
+
+
 [発光面の方向別スペクトル](optics/emission-angle-spectrum.md)
 
 
