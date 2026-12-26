@@ -264,3 +264,11 @@ RTX 4070 Tiで64×64の一様な合成テクスチャを入力にし、`RELAX_DI
 別seedのMitsuba 1024 spp参照に対する線形RGB相対RMSEは、DXRでspp 1/2/4/8/16/32に対して0.419/0.309/0.104/0.138/0.040/0.067だった。有限spp参照のノイズに加え、標本列が異なるため点ごとの値は単調でない。動画上の時系列だけでなく、同じ参照に対する誤差と取得費用を併記し、短い系列から一般的な収束率を主張しない。
 
 再現動画と条件: [Mitsuba 3 と DXR の収束動画プローブ](https://github.com/lagmajin/raytracing-research/blob/main/docs/convergence-video.md)。
+
+## Gaussian再構成の卓上光で独立画像との差は減るか
+
+FHD分光画像の卓上光を、独立した8192 spp群A・Bで比較する。机周辺ROIの線形輝度YのRMSEをBの平均Yで割ると、未処理A対Bは0.119952261。Aに5×5バイラテラル（空間σ=1画素、log Yのσ=0.3）をかけると0.098861404になった。Bもノイズを含むため真値誤差ではなく、光の小さな斑点やテクスチャを平滑化する偏りも残る。AのROI平均Yは処理で+0.010478497%変化した。
+
+同じシーンで卓上光の合計を8192から16384 sppへ増やすと、独立半分同士のROI差は0.170084819から0.119981503へ減少した。8192標本/画素（100%）の追加で半分同士の比較が約29.5%小さくなった例で、条件と対象は固定。16K卓上光の一回のGPUバイラテラルは転送込みの単発Python計測で0.021852秒、レンダリングの一系列1024 sppは約15〜21秒だったが、別処理・単発であり同画質や汎用速度比は示さない。未処理HDRを保ち、比較・物理検証には未処理を使う。
+
+別のOptiXの無ガイド実験では、Gaussianフィルター済みの混合光のROI差は0.066008065→0.065992637で改善が小さかった。[Mitsubaの説明](https://mitsuba.readthedocs.io/en/latest/generated/api/mitsuba_films_and_image_blocks.html)も複数画素に広がる画素フィルターはノイズが残る場合があるとしている。この一例でOptiX全般やalbedo・法線付きの性能を判断しない。[条件と実行](https://github.com/lagmajin/led-research/blob/main/experiments/simulation/78-mixed-light/note.md)。
