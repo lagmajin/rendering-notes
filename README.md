@@ -170,6 +170,7 @@
 |---|---|
 | 光学 | [雷光を画像の明部だけ明るくして近似してよいか？](optics/lightning-flash.md) |
 | 光学 | [瞳孔の面積を4倍にすると、応答も4倍になるか](optics/pupil-directional-sensitivity.md) |
+| 光学 | [両眼を平均すると雑音は必ず √2 分の1になるか](optics/binocular-correlated-noise.md) |
 | 光学 | [煙を通した光は、なぜ赤くなる？](optics/spectral-smoke.md) |
 | 光学 | [火の粉の色は何で決まる？](optics/ember-color.md) |
 | 光学 | [温度から炎の色を決めるとき、赤はどこで飽和する？](optics/blackbody-flame.md) |
