@@ -182,3 +182,9 @@ WebGL ビューアの最終エンコードは指数型 1 − exp(−x) だった
 - [ACEScg Specification](https://docs.acescentral.com/encodings/acescg/) — AP1/D60のCGI向けリニア作業エンコーディング、浮動小数の値域、負値・1超の扱い。
 - [ACES Output Transforms](https://docs.acescentral.com/system-components/output-transforms/) — scene-referredデータから表示・視聴条件に合う出力への変換。
 - [ITU-R BT.2100](https://www.itu.int/rec/R-REC-BT.2100/en)
+
+## 大きな値で Reinhard が黒くなるのはなぜか
+
+非負の有限値 x に対する T(x)=x/(1+x) は 0 から 1 に収まる。浮動小数点では中間の和や露出倍率、輝度の加重和が表現範囲を超えることがあり、数学上の極限と異なる結果になり得る。特に加重和が無限大になってから RGB を割ると、有限の色が 0 に落ちる。
+
+x が大きい領域では T(x)=1/(1+1/x) を使うと、1+x の巨大な中間値を作らず 1 に近づく。輝度 Y を使う場合も、RGB の最大成分で先に正規化して相対輝度を求める方法がある。ゼロ入力は別に扱い、負値や非有限値の方針を明示する。どちらも有限精度では丸め順が変わるので、通常範囲での誤差と色域外の処理を別に確認する。これは数値安定化であり、露出や白飛びの美的な良否を決める規則ではない。
