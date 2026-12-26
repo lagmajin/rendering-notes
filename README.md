@@ -138,6 +138,9 @@
 
 ### 光学
 
+[白熱フィラメントの抵抗と調光](optics/filament-resistance.md)
+
+
 [LED の PWM と発光温度](optics/led-thermal-exposure.md) · [蛍光体の残光と周期平均](optics/phosphor-afterglow.md)
 
 
