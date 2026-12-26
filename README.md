@@ -224,7 +224,7 @@
 | シェーディング | [一面で 4% 反射するガラス板は、二面で 8% になるか？](shading/dielectric-layers.md) |
 | シェーディング | [波打ち際のどこに環境遮蔽を掛けるとよいか](shading/shore-ao.md)・[粒子深度と谷の遮蔽](shading/shore-ao.md#粒子の深度をならしたら谷だけ暗くなるか)・[視点間での影の比較](shading/shore-ao.md#視点を変えたとき影が一致するか) |
 | シェーディング | [遮蔽・粗さ・金属度の画像は、いつ1回で読める？](shading/orm-texture.md) |
-| シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md) |
+| シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md)・[粗さ下限で失う区別](shading/roughness.md#粗さの下限でどの材質が同じ幅になるか) |
 | シェーディング | [横から見た水面で、奥行き方向のさざ波だけがちらつくのはなぜ？](shading/water-footprint.md)・[4点から2点へ](shading/water-footprint.md#4点から2点に減らすとき何を揃えるか) |
 | シェーディング | [2D の砂に奥行きを付けると、なぜ着地で粒が跳ね戻る？](shading/particle-depth.md) |
 | シェーディング | [同じ HLSL を D3D12 と Vulkan で動かすとき、何がずれる？](shading/hlsl-cross-api.md) |
@@ -272,7 +272,7 @@
 | 画像処理 | [PNG を無圧縮で書くと何を損する？](image-processing/png-deflate.md) |
 | 画像処理 | [8 ビットと 16 ビットの PPM で、どこまで差が残る？](image-processing/hdr-ppm-precision.md) |
 | 画像処理 | [PFM の scale は画素値に何回掛ける？](image-processing/pfm-scale.md) |
-| 画像処理 | [デバッグパスを分けて出すとき、何を同じにする？](image-processing/debug-passes.md) |
+| 画像処理 | [デバッグパスを分けて出すとき、何を同じにする？](image-processing/debug-passes.md)・[同じ標本のデノイズガイド](image-processing/debug-passes.md#描画と同じ標本のガイドを作るには) |
 | 画像処理 | [指数トーンマップとフィルミック、どちらが映像向き？](image-processing/tone-curve.md) |
 | 画像処理 | [8ビットに丸めるとき、段差はどう散らす？](image-processing/dither.md) |
 | 画像処理 | [補助チャンネルを後のパスと共有するとき、何が壊れる？](image-processing/alpha-channel-contamination.md) |
