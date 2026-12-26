@@ -32,7 +32,7 @@
 | 光輸送 | [原点を丸めると交差を失う例](transport/quantized-bvh.md#箱の判定で引き算の後に余裕を足せば十分か)・[SIMD の組数と節の訪問数](transport/quantized-bvh.md#simd-の組数を減らすと節の訪問が増える理由) |
 | 光輸送 | [クラスタ化した加速構造は何回使うと得か](transport/clustered-as-cost.md)・[三角形の入力を減らすと何が軽くなるか](transport/clustered-as-cost.md#三角形の入力を減らすと何が軽くなるか) |
 | 光輸送 | [ガウス積分に可視性の段差があるとき、境界で分けられるか](transport/gaussian-visibility-quadrature.md) |
-| 光輸送 | [三線形セルの光学深さを2点で求めるには](transport/trilinear-optical-depth.md)・[疎格子の保存量](transport/trilinear-optical-depth.md#疎な密度場なら格子の保存量も減るか)・[列積分の共有とセル途中の終点](transport/trilinear-optical-depth.md#平行な光線の列積分を隣の画素と共有できるか) |
+| 光輸送 | [三線形セルの光学深さを2点で求めるには](transport/trilinear-optical-depth.md)・[疎格子の保存量](transport/trilinear-optical-depth.md#疎な密度場なら格子の保存量も減るか)・[列積分の共有とセル途中の終点](transport/trilinear-optical-depth.md#平行な光線の列積分を隣の画素と共有できるか)・[空セルの透過率](transport/trilinear-optical-depth.md#空のセルにも頭上の透過率を保存する理由) |
 | 光輸送 | [中点則の外挿で積分の主誤差を消すには](transport/quadrature-extrapolation.md) |
 | 光輸送 | [周期位相は三角関数の前に剰余へ縮約できるか](transport/periodic-phase-fp32.md) |
 | 光輸送 | [層の多重散乱を反射・透過の合成に移す](transport/layer-doubling.md) |
