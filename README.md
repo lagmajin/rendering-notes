@@ -215,6 +215,7 @@
 | 分野 | ノート |
 |---|---|
 | シェーディング | [透明な粒を建物で隠しつつ粒同士で隠さないには](shading/transparent-depth.md) |
+| シェーディング | [テクスチャを平均する前に陰影を計算すると何が変わるか](shading/stochastic-texture-filtering.md) |
 | シェーディング | [斜めの床ではレイの幅をそのまま mip に使えるか](shading/ray-cone-footprint.md) |
 | シェーディング | [水面の凹凸を作るのに、立体ノイズを6回読む必要はある？](shading/noise-gradient.md) |
 | シェーディング | [透明な三角形の細部を、レイごとの AnyHit なしで判定できる？](shading/opacity-micromap-first-probe.md) |
