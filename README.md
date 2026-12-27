@@ -52,7 +52,7 @@
 | 光輸送 | [空のビンをまたぐ分割候補](transport/quantized-bvh.md#空のビンをまたぐ分割候補は何回調べるか)・[葉の移動と丸めの余白](transport/quantized-bvh.md#葉だけを動かすと丸めの余白が積み重なるか) |
 | 光輸送 | [動く形状の検査を記録して経路を再利用する](transport/temporal-visibility-margin.md#動く形状に当たらなかった経路を保存してよいか)・[遠くの小さな球に接線で当たったように見える理由](transport/small-sphere-intersection.md) |
 | 光輸送 | [原点を丸めると交差を失う例](transport/quantized-bvh.md#箱の判定で引き算の後に余裕を足せば十分か)・[SIMD の組数と節の訪問数](transport/quantized-bvh.md#simd-の組数を減らすと節の訪問が増える理由) |
-| 光輸送 | [クラスタ化した加速構造は何回使うと得か](transport/clustered-as-cost.md)・[三角形の入力を減らすと何が軽くなるか](transport/clustered-as-cost.md#三角形の入力を減らすと何が軽くなるか) |
+| 光輸送 | [クラスタ化した加速構造は何回使うと得か](transport/clustered-as-cost.md)・[三角形の入力を減らすと何が軽くなるか](transport/clustered-as-cost.md#三角形の入力を減らすと何が軽くなるか)・[縮退枠の削減と画素差](transport/clustered-as-cost.md#何画素変わったかも見る) |
 | 光輸送 | [ガウス積分に可視性の段差があるとき、境界で分けられるか](transport/gaussian-visibility-quadrature.md) |
 | 光輸送 | [画面の一部だけ描くと、何を節約できる？](transport/render-region.md) |
 | 光輸送 | [全体 fallback を先に検出すると、破棄する G-buffer を作らずに済むか](transport/hybrid-primary-preflight.md)・[自己交差回避と吸収距離](transport/hybrid-primary-preflight.md#自己交差を避けると吸収距離まで短くなるか)・[吸収の生存抽選と確定重み](transport/hybrid-primary-preflight.md#吸収だけの区間で乱数を使う必要はあるか) |
