@@ -230,7 +230,7 @@
 | 光学 | [爆発の衝撃波は、なぜ輪になって見える？](optics/blast-ring.md) |
 | 光学 | [蒸気は、なぜ白く見える？](optics/steam.md) |
 | 光学 | [花火の玉は、なぜ輪に見える？](optics/firework-shell.md) |
-| 光学 | [口径食と玉ぼけの面積重み](optics/pupil-clipping.md)・[二回反射ゴーストの抽選](optics/lens-ghosts.md)・[ゴーストの時間平均](optics/lens-ghosts.md#ゴーストの時間平均で何が減るか)・[小光源からの追跡](optics/lens-ghosts.md#小さな光源から逆向きにたどる利点)・[反射面別の履歴](optics/lens-ghosts.md#反射面ごとに履歴を分ける理由)・[光源別の履歴と半精度](optics/lens-ghosts.md#二つの光源が交差したら何を分けるか)・[疎な履歴タイル](optics/lens-ghosts.md#空のタイルを省くときの境界と容量)・[未到達光路の探索](optics/lens-ghosts.md#前のフレームで届かなかった光路をどこまで省けるか)・[可変解像度の計算量](optics/lens-ghosts.md#可変解像度で何回の履歴判定を省けるか)・[絞りと入射瞳の半径](optics/pupil-clipping.md#写真レンズの絞り半径を-f2n-にしてよいか)・[色収差と瞳の標本配分](optics/chromatic-pupil.md)・[ピント送りと収差](optics/chromatic-pupil.md#ピントを送るときどの収差を更新するか) |
+| 光学 | [口径食と玉ぼけの面積重み](optics/pupil-clipping.md)・[二回反射ゴーストの抽選](optics/lens-ghosts.md)・[ゴーストの時間平均](optics/lens-ghosts.md#ゴーストの時間平均で何が減るか)・[小光源からの追跡](optics/lens-ghosts.md#小さな光源から逆向きにたどる利点)・[反射面別の履歴](optics/lens-ghosts.md#反射面ごとに履歴を分ける理由)・[光源別の履歴と半精度](optics/lens-ghosts.md#二つの光源が交差したら何を分けるか)・[疎な履歴タイル](optics/lens-ghosts.md#空のタイルを省くときの境界と容量)・[未到達光路の探索](optics/lens-ghosts.md#前のフレームで届かなかった光路をどこまで省けるか)・[可変解像度の計算量](optics/lens-ghosts.md#可変解像度で何回の履歴判定を省けるか)・[絞りと入射瞳の半径](optics/pupil-clipping.md#写真レンズの絞り半径を-f2n-にしてよいか)・[色収差と瞳の標本配分](optics/chromatic-pupil.md)・[ピント送りと収差](optics/chromatic-pupil.md#ピントを送るときどの収差を更新するか)・[倍率色収差と歪曲の合成](optics/chromatic-pupil.md#倍率色収差と歪曲を一度の補間で描けるか) |
 
 ### 音響
 
