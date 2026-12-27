@@ -12,6 +12,8 @@
 
 [カメラ側のガラスと粒子追跡の欠落経路](transport/specular-camera-paths.md)
 
+[平行板の屈折接続と面積ヤコビアン](transport/specular-camera-paths.md#平行板の屈折接続に必要な変換)
+
 [発光円柱の中心輝度を全幅へ使えるか](transport/emitting-cylinder.md)
 
 [方位平均で失われる配光](optics/photometric-area-emitter.md#方位を平均すると何が失われるか)
