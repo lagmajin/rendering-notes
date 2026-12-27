@@ -22,7 +22,7 @@
 
 [発光円柱の中心輝度を全幅へ使えるか](transport/emitting-cylinder.md)
 
-[方位平均で失われる配光](optics/photometric-area-emitter.md#方位を平均すると何が失われるか)・[昼光の相関と絶対照度](optics/photometric-area-emitter.md#昼光の時間変化が合うと絶対照度も合うか)・[天空HDRの規格化](optics/photometric-area-emitter.md#天空hdrから方向と光量を分ける)・[管の遮蔽判定](optics/photometric-area-emitter.md#平行な管の中央で遮蔽判定を省く条件)・[出射位置と方向の相関](optics/photometric-area-emitter.md#出射位置と方向を別々に保存すると何が消えるか)・[蛍光管の端部減光](optics/photometric-area-emitter.md#蛍光管の端部減光を二つの照度曲線で動かす)・[絶対分光と配光の正規化](optics/photometric-area-emitter.md#絶対分光と配光の正規化)
+[方位平均で失われる配光](optics/photometric-area-emitter.md#方位を平均すると何が失われるか)・[昼光の相関と絶対照度](optics/photometric-area-emitter.md#昼光の時間変化が合うと絶対照度も合うか)・[天空HDRの規格化](optics/photometric-area-emitter.md#天空hdrから方向と光量を分ける)・[直射と天空の倍率](optics/photometric-area-emitter.md#直射と天空の倍率を二回の追跡で比較する)・[管の遮蔽判定](optics/photometric-area-emitter.md#平行な管の中央で遮蔽判定を省く条件)・[出射位置と方向の相関](optics/photometric-area-emitter.md#出射位置と方向を別々に保存すると何が消えるか)・[蛍光管の端部減光](optics/photometric-area-emitter.md#蛍光管の端部減光を二つの照度曲線で動かす)・[絶対分光と配光の正規化](optics/photometric-area-emitter.md#絶対分光と配光の正規化)
 
 [無吸収ガラス板の二つの界面](optics/photometric-area-emitter.md#無吸収ガラス板の二つの界面をどうまとめるか)
 
