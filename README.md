@@ -307,7 +307,7 @@
 | 画像処理 | [PNG を無圧縮で書くと何を損する？](image-processing/png-deflate.md) |
 | 画像処理 | [8 ビットと 16 ビットの PPM で、どこまで差が残る？](image-processing/hdr-ppm-precision.md) |
 | 画像処理 | [PFM の scale は画素値に何回掛ける？](image-processing/pfm-scale.md)・[行単位の出力](image-processing/pfm-scale.md#画素ごとに書く必要はあるか) |
-| 画像処理 | [デバッグパスを分けて出すとき、何を同じにする？](image-processing/debug-passes.md)・[同じ標本のデノイズガイド](image-processing/debug-passes.md#描画と同じ標本のガイドを作るには) |
+| 画像処理 | [デバッグパスを分けて出すとき、何を同じにする？](image-processing/debug-passes.md)・[散乱回数と再合成](image-processing/debug-passes.md#散乱回数で再合成するには)・[同じ標本のデノイズガイド](image-processing/debug-passes.md#描画と同じ標本のガイドを作るには) |
 | 画像処理 | [指数トーンマップとフィルミック、どちらが映像向き？](image-processing/tone-curve.md)・[実写HDRとの比較](image-processing/tone-curve.md#実写の室内も平坦に見えるか) |
 | 画像処理 | [8ビットに丸めるとき、段差はどう散らす？](image-processing/dither.md) |
 | 画像処理 | [補助チャンネルを後のパスと共有するとき、何が壊れる？](image-processing/alpha-channel-contamination.md) |

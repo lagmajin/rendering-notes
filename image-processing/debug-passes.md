@@ -49,6 +49,12 @@ uint32 IDをfloat32のみの多チャンネルEXRに入れる場合、上位16 b
 
 Arnold の [Cryptomatte 出力](https://help.autodesk.com/cloudhelp/ENU/AR-Core/files/ac-shading/arnold_user_guide_ac_shading_ac_cryptomatte_shader_html.html)は matte 対象を複数層に保持し、透明度・被写界深度・モーションブラーを扱う。したがって中央レイの選択マットや規則格子による coverage 近似は Cryptomatte の代替ではない。
 
+## 散乱回数で再合成するには
+
+カメラから直接見える光源を深度1とする。深度 d から光源をサンプルした寄与は、深度 d+1 で光源に当たった寄与と同じ層へ入れる。どちらも散乱は d 回で、MIS の重みも維持する。別々に再描画するなら、対象外の寄与でも乱数を消費する処理を飛ばすと次の散乱方向が変わる。加算だけを選別し、表示変換の前に足す。
+
+4層と独立した基準画像を毎回描くと経路生成は5回。全層を同時集計できれば理論上は1回で済む（80%減）。一方で1920×1080のRGB float32を4枚追加すると約95 MiBを要する。これは密に格納した場合の試算で、処理時間の削減率は未測定。[再描画の検証例](https://github.com/lagmajin/raytracing-research/blob/cd3525f/docs/aesthetic/grey-room.md#additive-transport-layers)では、浮動小数点の加算順が異なるため完全一致を要求せず、線形値で比較した。
+
 ## 一つの経路推定値を一次材質で分けるとき
 
 各カメラ標本の全経路寄与を、一次交点が diffuse か specular かで一方だけに加算し、両方を標本総数 $N$ で割れば、二つの画像の和は元の推定値 $(1/N)\sum_i L_i$ に戻る。片方の材質に当たらない標本は、その側へゼロを加える。材質別に当たった数で割ると条件付き平均へ変わるため、二画像を足しても元画像を再構成しない。
