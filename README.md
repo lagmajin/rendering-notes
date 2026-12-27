@@ -44,7 +44,7 @@
 | 光輸送 | [可視性マスクの余裕は何フレーム使えるか](transport/temporal-visibility-margin.md) |
 | 光輸送 | [零初期化した誘導場はいつ全方向を選べるか](transport/jacobi-guide-support.md) |
 | 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md)・[占有表のビット列と軸分解](transport/shadow-roulette.md#占有表をビット列や二つの軸に縮められるか)・[影の矩形を束ねると何が減るか](transport/shadow-roulette.md#影の矩形を束ねると何が減るか)・[影の履歴を確率に直す](transport/shadow-roulette.md#影の履歴を確率に直す)・[影の予測と定数の比較](transport/shadow-roulette.md#影の予測はいつ定数より有利か)・[光源と影レイの終点誤差](transport/shadow-roulette.md#影レイの終点を少し縮めても光源に当たるのはなぜか)・[終端と空領域でのレイ省略](transport/shadow-roulette.md#最後の反射レイは光源の抽選で代用できるか)・[照度の遅延集約](transport/shadow-roulette.md#光源を分けた後の書き込みをまとめる)・[影の重複と格子上の接触](transport/shadow-roulette.md#重なる影を一度だけ数えるには)・[影の端点の丸め](transport/shadow-roulette.md#影の端点を丸めても床関数を変えずに済むか)・[三角形の影を一列にまとめる](transport/shadow-roulette.md#斜めの三角形が隠す光源点も一列にまとまるか)・[商を丸める前の半単位](transport/shadow-roulette.md#分子に半単位を足してから割るのはなぜか)・[光量と点数の格納](transport/shadow-roulette.md#部分和に可視点数を同居させられるか)・[抽選表の丸め](transport/shadow-roulette.md#抽選表を小さくすると影の平均はどれだけ動くか)・[抽選後の確率丸め](transport/shadow-roulette.md#抽選した後の確率丸めにもう一つ乱数が要るか)・[負の照度を防ぐ](transport/shadow-roulette.md#負の照度を出さずに影の平均を保つには) |
-| 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md)・[深度と局所誤差](transport/guided-roulette.md#全画面で小さい打ち切り誤差をどう見つけるか)・[室内の経路削減](transport/guided-roulette.md#毛束を追加した室内でレイは何本減るか) |
+| 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md)・[深度と局所誤差](transport/guided-roulette.md#全画面で小さい打ち切り誤差をどう見つけるか)・[室内の経路削減](transport/guided-roulette.md#毛束を追加した室内でレイは何本減るか)・[間接光の間引き](transport/guided-roulette.md#直接照明の標本数を保って間接光だけ減らせるか) |
 | 光輸送 | [影を調べる前に、直接光の寄与をどこまで抑えられる？](transport/shadow-contribution-bound.md) |
 | 光輸送 | [高さ上界と空の XZ 格子で影判定を省ける条件](transport/shadow-empty-prefix.md) |
 | 光輸送 | [BVH の箱を量子化するとき、交差を取りこぼさないには？](transport/quantized-bvh.md)・[最近の候補だけ再交差する落とし穴](transport/quantized-bvh.md#最も近い候補だけ倍精度で調べ直せば十分か) |
@@ -255,7 +255,7 @@
 | シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
 | シェーディング | [白色炉で粗い金属が暗くなるのはなぜか？](shading/ggx-furnace.md) |
 | シェーディング | [一面で 4% 反射するガラス板は、二面で 8% になるか？](shading/dielectric-layers.md)・[窓の二重像と反射レイ](shading/dielectric-layers.md#平行板の二重像は反射レイ一本で描けるか) |
-| シェーディング | [縦糸と横糸の向き、斜入射の陰影](shading/yarn-shear.md)・[毛羽の立体化](shading/yarn-shear.md#毛羽をどこまで形状にするか) |
+| シェーディング | [縦糸と横糸の向き、斜入射の陰影](shading/yarn-shear.md)・[毛羽の立体化](shading/yarn-shear.md#毛羽をどこまで形状にするか)・[反射と面内移動](shading/yarn-shear.md#実測反射から布の中の移動距離は分かるか) |
 | シェーディング | [波打ち際のどこに環境遮蔽を掛けるとよいか](shading/shore-ao.md)・[粒子深度と谷の遮蔽](shading/shore-ao.md#粒子の深度をならしたら谷だけ暗くなるか)・[視点間での影の比較](shading/shore-ao.md#視点を変えたとき影が一致するか) |
 | シェーディング | [遮蔽・粗さ・金属度の画像は、いつ1回で読める？](shading/orm-texture.md)・[画像ごとのUV変換](shading/orm-texture.md#異なる画像のuv変換も共有してよいか)・[画像を複数材質で共有する費用](shading/orm-texture.md#同じ画像を二つの材質から参照すると何を省けるか) |
 | シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md)・[粗さ下限で失う区別](shading/roughness.md#粗さの下限でどの材質が同じ幅になるか) |
