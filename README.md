@@ -94,7 +94,7 @@
 | 画像処理 | [ウェーブレットの基底を選ぶ点数を、そのまま画質比較に使えるか](image-processing/wavelet-distortion.md) |
 | 画像処理 | [透明レイヤーは先にまとめてよいか](image-processing/alpha-associativity.md)・[二色の小片と被覆率](image-processing/alpha-associativity.md#二色の間を動く小片にrgbaは必要か) |
 | 画像処理 | [ガウスぼかしを横と縦に分けると何が減るか](image-processing/separable-gaussian.md)・[低解像度のくもり](image-processing/separable-gaussian.md#レンズのくもりを低解像度でぼかすと何が減るか) |
-| 画像処理 | [実画像の空間デノイズで学習はガウシアンに勝つか](image-processing/neural-denoise.md)・[色差の重みと輪郭](image-processing/neural-denoise.md#色差の重みをラプラス型にすると常に輪郭を守れるか)・[近傍の共有と読み出し](image-processing/neural-denoise.md#近傍を共有すると読み出し回数はどう変わるか)・[縦横の順序と平均](image-processing/neural-denoise.md#横と縦の処理順を両方試して平均すると得か)・[片軸の平滑化](image-processing/neural-denoise.md#片方の軸だけで平滑化してよいか)・[軸の自動選択](image-processing/neural-denoise.md#平滑化する軸を画素ごとに選べるか) |
+| 画像処理 | [実画像の空間デノイズで学習はガウシアンに勝つか](image-processing/neural-denoise.md)・[蝋と金縁の局所誤差](image-processing/neural-denoise.md#表示差が小さくても蝋の中の光は収束したか)・[色差の重みと輪郭](image-processing/neural-denoise.md#色差の重みをラプラス型にすると常に輪郭を守れるか)・[近傍の共有と読み出し](image-processing/neural-denoise.md#近傍を共有すると読み出し回数はどう変わるか)・[縦横の順序と平均](image-processing/neural-denoise.md#横と縦の処理順を両方試して平均すると得か)・[片軸の平滑化](image-processing/neural-denoise.md#片方の軸だけで平滑化してよいか)・[軸の自動選択](image-processing/neural-denoise.md#平滑化する軸を画素ごとに選べるか) |
 | 画像処理 | [フィルタ後のノイズ量を少ない作用回数で調べるには](image-processing/filter-trace.md) |
 | 画像処理 | [矩形の画素和を 4 点で求めるには](image-processing/integral-image.md) |
 
@@ -223,7 +223,7 @@
 | 光学 | [水底の光の網目を描くとき、光の総量をどう確かめる？](optics/bed-caustics.md) |
 | 光学 | [光源を倍の距離に置くと何が 1/4 になる？](optics/radiometry.md) |
 | 光学 | [器具の製品差を相関付きで作るには？](optics/led-product-variation.md) |
-| 光学 | [測光配光を平面光源に移すとき、全光束をどう保つ？](optics/photometric-area-emitter.md)・[角度色と配光](optics/photometric-area-emitter.md#角度で色を変えても配光を維持できるか)・[放物面鏡の点近似](optics/photometric-area-emitter.md#放物面鏡で総光束が合えば点近似でよいか)・[上下配光の分離](optics/photometric-area-emitter.md#水平の帯と上半球のどちらを省くと光束を失うか)・[等光束と赤い面](optics/photometric-area-emitter.md#同じ光束で赤い面も同じ明るさになるか)・[発光むらと近接照度](optics/photometric-area-emitter.md#同じ光束でも近接照度は同じか)・[一断面の配光と光束](optics/photometric-area-emitter.md#一断面の配光曲線から総光束は決まるか)・[経年光束と色](optics/photometric-area-emitter.md#経年光束の比から空間と色まで決まるか) |
+| 光学 | [測光配光を平面光源に移すとき、全光束をどう保つ？](optics/photometric-area-emitter.md)・[角度色と配光](optics/photometric-area-emitter.md#角度で色を変えても配光を維持できるか)・[配光を保った影の対照](optics/photometric-area-emitter.md#配光を変えずに影だけを比較するには)・[放物面鏡の点近似](optics/photometric-area-emitter.md#放物面鏡で総光束が合えば点近似でよいか)・[上下配光の分離](optics/photometric-area-emitter.md#水平の帯と上半球のどちらを省くと光束を失うか)・[等光束と赤い面](optics/photometric-area-emitter.md#同じ光束で赤い面も同じ明るさになるか)・[発光むらと近接照度](optics/photometric-area-emitter.md#同じ光束でも近接照度は同じか)・[一断面の配光と光束](optics/photometric-area-emitter.md#一断面の配光曲線から総光束は決まるか)・[経年光束と色](optics/photometric-area-emitter.md#経年光束の比から空間と色まで決まるか) |
 | 光学 | [水滴が通った跡は、なぜ光るのに向こうがよく見える？](optics/wet-trails.md) |
 | 光学 | [NA と波長から回折限界のぼけを画素に落とすには？](optics/diffraction-psf.md)・[面光源と光条](optics/diffraction-psf.md#面光源にも星形の光条は出るか)・[位置依存の実測PSF](optics/diffraction-psf.md#位置依存の点像で保存される量)・[散乱光の積分](optics/diffraction-psf.md#広い散乱光の係数をどう積分するか) |
 | 光学 | [熱いガスを通すと、なぜ背景がゆらぐ？](optics/heat-haze.md)・[出力解像度とfield解像度の比較](optics/heat-haze.md#出力解像度と内部field解像度の誤差評価点数) |
