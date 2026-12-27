@@ -20,6 +20,7 @@
 | 光輸送 | [深い反射のパイロットで寄与が出なかったら](transport/mlmc-pilot-zero.md) |
 | 光輸送 | [Sobol列とブラウン運動の順序](transport/sobol-bridge.md) |
 | 光輸送 | [多重散乱のトレース推定で既知のバウンスを省けるか](transport/trace-control-variate.md) |
+| 光輸送 | [遮蔽物ごとの可視率を掛けられるか](transport/overlapping-visibility.md) |
 | 光輸送 | [可視性マスクの余裕は何フレーム使えるか](transport/temporal-visibility-margin.md) |
 | 光輸送 | [零初期化した誘導場はいつ全方向を選べるか](transport/jacobi-guide-support.md) |
 | 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md)・[光源と影レイの終点誤差](transport/shadow-roulette.md#影レイの終点を少し縮めても光源に当たるのはなぜか)・[終端と空領域でのレイ省略](transport/shadow-roulette.md#最後の反射レイは光源の抽選で代用できるか) |
