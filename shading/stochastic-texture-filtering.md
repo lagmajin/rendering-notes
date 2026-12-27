@@ -36,6 +36,14 @@ CPU描画の一例では、256×256画素・128 spp・1 worker・チェッカー
 
 色mapで確率的mipも選ぶ構成では、mip選択1個と共有位置2個の計3一様乱数を使える。独立実装の色3個と法線2個、計5個から2個（40%）減る。これは乱数抽選数の理論上の差で、texture load数は各マップ1回ずつのまま。乱数生成が軽いGPUやtexture latencyが支配する場面では壁時間の短縮にならない可能性があり、異なるtexel間の相関でMSEが増える場合もある。
 
+## 解像度の違う二つのマップで共有乱数を使うと結合期待値はどう変わるか
+
+色mapを2×2、normal mapを3×3にし、同じUV=0.37で共有する場合をCPUレンダラーで列挙した。1軸の高側閾値は色 `f_c=0.24`、法線 `f_n=0.61`。同じ一様乱数を使う結合確率 `(C,N)=(0,0),(0,1),(1,0),(1,1)` は `(0.39,0.37,0,0.24)`。独立乱数なら `(0.2964,0.4636,0.0936,0.1464)` となる。各mapの周辺確率は同じでも、材質の組み合わせ期待値は同じとは限らない。
+
+2軸の積で非零のtexel対は共有分布9組、独立分布16組。両者の確率和はそれぞれ1。対応する固定色・法線の1×1 mapを描き、確率加重した二つの有限参照期待画像を比べると、画像MSE `7.930e-6`、RMS `2.816e-3`。共有乱数レンダーの5 seed・64 sppの中央値MSEは共有期待参照に `3.860e-5`、独立期待参照に `6.626e-5`。この合成GGX材質では相関が異なる期待値を作ったので、各mapのbilinear周辺だけが保たれることを「独立抽選と同じ」と解釈しない。
+
+参照状態は各256 sppを2 groupで描いた有限画像で、group間MSEは共有 `4.078e-8`、独立 `3.881e-8`。固定map参照は共有モードと同じ乱数列を対応づけず、画像間の残差には有限標本誤差がある。確率結合式は連続一様乱数に対する厳密値だが、GPU、他の材質やtexture解像度、実素材の一般的な画質差はこのCPU実験からは言えない。[実験と再現コード](https://github.com/lagmajin/raytracing-research/blob/main/experiments/game/shared_texture_joint_probability.md)。
+
 実レンダラーではCPUとDXRの両方に併用経路を加え、色mipの乱数と共有x/y乱数を分けて渡す。32×32、64 spp、depth 2、5 seed、2×2の一定footprintで、対応する色・法線4組を各512 sppで描いた平均を有限参照にした。Intel Core i7-13700KFの1 workerではMSE中央値がfiltered `5.575e-5`、shared `2.425e-6`、render時間45.26 ms / 39.69 ms。shared/filteredのpaired時間比平均は0.906、seed bootstrap 95%区間 `[0.835,0.987]` だった。5 seedの小規模比較で、CPUの一般的な速度向上を保証しない。
 
 RTX 4070 Ti DXRでは同じMSE中央値が `5.574e-5` / `2.379e-6` になり、GPU dispatch中央値は0.300 / 0.967 ms。shared/filtered時間比平均3.229、paired seed bootstrap 95%区間 `[3.210,3.244]` で、MSEが約95.7%低い一方GPU時間は約3.23倍だった。乱数の理論的な2回削減は、全レンダーの高速化ではない。GPU時間はhardware `SampleLevel` とtexel `Load` を含む方式全体の比較で、命令ごとの原因分析は未実施。実素材、別GPU、時間ちらつきは未検証であり、既定動作にはしない。[実装・比較条件・再現方法](https://github.com/lagmajin/raytracing-research/blob/main/docs/game/stochastic-normal-render.md#共有選択の限定ベンチマーク)。

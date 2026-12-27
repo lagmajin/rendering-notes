@@ -310,6 +310,14 @@ MSE = σ²/(n+1) + (nΔ/(n+1))²。
 
 これは理論例。独立した試し描き2枚の差の二乗は分散の代理になるが、画素単位の順位は不安定で、領域平均は細い境界を隠す。各4標本で試すと本番とは別に8標本必要。準モンテカルロでの誤差の減り方や GPU の分岐コストは別に確かめる。
 
+### pilotで決めたタイル予算を同じ総標本数で比べる
+
+Cornell 64×64、CPU、depth 4、各方式12 spp平均で、uniformは12 sppを一度に描く。pilot方式は4 sppで推定してから平均8 sppを割り当て、総計を49152 camera samplesに揃えた。12 trial、有限参照は独立seedの256 spp画像2枚の平均。
+
+均等方式の平均MSEは `4.228e-4`、平均最悪タイルMSEは `1.181e-3`、process平均は約64 ms。pilot配分を全面適用すると平均MSE `4.799e-4`（13.5%高い）だが、最悪タイルは `1.025e-3`（13.3%低い）。pilotを使うprocess時間は約124 msで約1.9倍になった。適応配分は局所の最悪タイルと全画面平均を同時に改善するとは限らず、同じ標本数も同じCPU時間を意味しない。
+
+独立pilotを二群に分け、相手群で配分して両側推定を平均するsymmetric cross-fitも比較した。条件付き不偏性はあり得るが、1シーン・16 trialでは平均MSE `5.083e-4`（uniformより20.1%高く、95% seed bootstrap比 `[1.184,1.217]`）、最悪タイルMSE `1.122e-3`（比 `[0.914,1.028]`）で明確な改善がなかった。二回の最終描画を含むprocessは約143 msでuniformの約76 msより遅い。理論上の不偏性と少数pilotの変動、追加render費用を分けて見る必要がある。単一シーン・有限参照のCPU実験であり、DXR・他場面の結論ではない。[tile mix](https://github.com/lagmajin/raytracing-research/blob/main/experiments/game/tile_budget_mix.md)・[cross-fit](https://github.com/lagmajin/raytracing-research/blob/main/experiments/game/tile_budget_crossfit.md)。
+
 ## 深い反射だけ標本数を半分にできるか
 
 光路の寄与をある頂点の直接照明までの A と、それより先の B に分ける。各標本の周辺分布が正しいと仮定し、8本すべてで A を評価し、先頭4本で B も評価する。推定値は
