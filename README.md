@@ -100,6 +100,8 @@
 
 ### 物理計算
 
+[降伏流体の深さ積分と盛り上がりの検証](physics/yield-leveling.md)
+
 | 分野 | ノート |
 |---|---|
 | 物理計算 | [反る物体の伝熱と投影面積](physics/projected-contact.md)・[総括熱抵抗の二重計上と表面分割](physics/projected-contact.md#実測した熱伝達率をどこに入れるか) |
