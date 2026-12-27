@@ -36,7 +36,9 @@ CPU描画の一例では、256×256画素・128 spp・1 worker・チェッカー
 
 色mapで確率的mipも選ぶ構成では、mip選択1個と共有位置2個の計3一様乱数を使える。独立実装の色3個と法線2個、計5個から2個（40%）減る。これは乱数抽選数の理論上の差で、texture load数は各マップ1回ずつのまま。乱数生成が軽いGPUやtexture latencyが支配する場面では壁時間の短縮にならない可能性があり、異なるtexel間の相関でMSEが増える場合もある。
 
-実レンダラーではCPUとDXRの両方に併用経路を加え、色mipの乱数と共有x/y乱数を分けて渡すようにした。コンパイルと既存の法線サンプリング試験、および両フラグのCLI経路が通ることを確認したが、色・法線を同時に変化させた実素材の固定時間MSE比較、shader命令数、GPU時間は未測定。したがって40%はサンプル位置を決める乱数呼出し数のみの削減率であり、全レンダーの高速化率ではない。[実装と検証条件](https://github.com/lagmajin/raytracing-research/blob/main/docs/game/stochastic-normal-render.md#色と法線の相関付き確率サンプル)。
+実レンダラーではCPUとDXRの両方に併用経路を加え、色mipの乱数と共有x/y乱数を分けて渡す。32×32、64 spp、depth 2、5 seed、2×2の一定footprintで、対応する色・法線4組を各512 sppで描いた平均を有限参照にした。Intel Core i7-13700KFの1 workerではMSE中央値がfiltered `5.575e-5`、shared `2.425e-6`、render時間45.26 ms / 39.69 ms。shared/filteredのpaired時間比平均は0.906、seed bootstrap 95%区間 `[0.835,0.987]` だった。5 seedの小規模比較で、CPUの一般的な速度向上を保証しない。
+
+RTX 4070 Ti DXRでは同じMSE中央値が `5.574e-5` / `2.379e-6` になり、GPU dispatch中央値は0.300 / 0.967 ms。shared/filtered時間比平均3.229、paired seed bootstrap 95%区間 `[3.210,3.244]` で、MSEが約95.7%低い一方GPU時間は約3.23倍だった。乱数の理論的な2回削減は、全レンダーの高速化ではない。GPU時間はhardware `SampleLevel` とtexel `Load` を含む方式全体の比較で、命令ごとの原因分析は未実施。実素材、別GPU、時間ちらつきは未検証であり、既定動作にはしない。[実装・比較条件・再現方法](https://github.com/lagmajin/raytracing-research/blob/main/docs/game/stochastic-normal-render.md#共有選択の限定ベンチマーク)。
 
 ## 未検証と参考
 
