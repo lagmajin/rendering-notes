@@ -31,3 +31,7 @@ Mitsuba LLVM RGB、16×16、1024 spp、屈折率1.46の無吸収平行板と面�
 ### カメラ側経路の補正とNull透過
 
 粒子追跡とカメラ側のデルタ経路を足す試作では、実際に抽選された散乱種別で分ける必要がある。Mitsuba 3.10の `BSDFFlags::Delta` は `Null` を含むが、`ptracer` の接続検査は `ray_test_tr` でNull透過を扱い、`thindielectric` の透過もNullに分類される。CPUの16×16、4096 sppの薄板越し直接発光では、camera path平均0.93238、ptracer平均0.92022、単純な初回Delta補正0.93256で、後者2つを足すと二重計上になった。Nullを除外し最初の非Null散乱を分類する方法は別途検証が必要。参照: [ptracer実装](https://github.com/mitsuba-renderer/mitsuba3/blob/v3.10.0/src/integrators/ptracer.cpp)、[thindielectric実装](https://github.com/mitsuba-renderer/mitsuba3/blob/v3.10.0/src/bsdfs/thindielectric.cpp)、[BSDFフラグ](https://github.com/mitsuba-renderer/mitsuba3/blob/v3.10.0/include/mitsuba/render/bsdf.h)。
+
+改良試作ではNullを通常PDFで抽選して通過し、最初の非Nullローブがデルタの場合のみ以降のカメラ側pathを別パスとした。薄板→ガラス→発光面の仮想例では、8192 spp×32 seedで既存camera pathとの差が−0.00002259、差の標準誤差0.00004229だった。Nullの交差上限に達したパスは省かれるため、到達をalphaで診断する。小例の一致は、混合BSDF・発光面・環境・媒質・可視性・MISと深度全般での排他性を証明しない。
+
+仮想オフィスのRTX 4070 Ti・FHDでは、既存粒子追跡16384 sppに補正16384 sppを追加する試行が壁時計で50.4167秒を要し、補正だけの分割ノイズRMSは8192 sppの0.00012230から16384 sppの0.00007717へ減った。それでも元の粒子追跡の0.00001726より大きく、点状ノイズが残った。補正の追加でノイズが減るとは限らず、希少な高輝度標本と未検証の経路重複があるため標準では採用しない。時間はGPU計算・JIT・読出しを含み、等時間比較ではない。
