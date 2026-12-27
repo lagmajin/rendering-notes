@@ -95,6 +95,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 物理計算 | [反る物体の伝熱と投影面積](physics/projected-contact.md) |
 | 物理計算 | [閉じた膜の体積が合っても、中身が詰まっているとは限らない](physics/closed-surface-moments.md) |
 | 物理計算 | [傾けても薄層が平行移動するのはなぜか](physics/thin-layer-drag.md) |
 | 物理計算 | [水彩のにじみが止まったとき、顔料はどこへ行ったか](physics/watercolor-transport.md) |
