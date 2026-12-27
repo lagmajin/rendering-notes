@@ -100,7 +100,7 @@
 
 ### 物理計算
 
-[圧力投影と粒子往復後の発散・APICの勾配補正・二次Bスプライン・ガラーキン粗格子と降伏の接線・Newton方向の再利用](physics/parcel-divergence.md)・[降伏流体の深さ積分と盛り上がりの検証](physics/yield-leveling.md)・[攪拌と静置による構造回復](physics/yield-leveling.md#同じ傾きで注いでも直前の攪拌が効くか)・[降伏による停止と円管流の検算](physics/yield-leveling.md#低速で発散する見かけ粘度を経由せずに止める)・[せん断増粘と膨張圧](physics/yield-leveling.md#せん断増粘と膨張圧をどう切り分けるか)・[動的ジャミングの前線](physics/yield-leveling.md#固まる前線と衝撃物の移動は同じか)
+[圧力投影と粒子往復後の発散・APICの勾配補正・二次Bスプライン・ガラーキン粗格子と降伏の接線・Newton方向の再利用](physics/parcel-divergence.md)・[降伏流体の深さ積分と盛り上がりの検証](physics/yield-leveling.md)・[攪拌と静置による構造回復](physics/yield-leveling.md#同じ傾きで注いでも直前の攪拌が効くか)・[降伏による停止と円管流の検算](physics/yield-leveling.md#低速で発散する見かけ粘度を経由せずに止める)・[せん断増粘と膨張圧](physics/yield-leveling.md#せん断増粘と膨張圧をどう切り分けるか)・[動的ジャミングの前線](physics/yield-leveling.md#固まる前線と衝撃物の移動は同じか)・[反発と間隙圧の切り分け](physics/yield-leveling.md#球が跳ねたら接触網が弾性を持ったのか)
 
 | 分野 | ノート |
 |---|---|
