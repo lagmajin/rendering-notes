@@ -46,6 +46,8 @@ DXR の同じシーンで面ごとの重複頂点をまとめ、余分な縮退�
 
 [辺数の自動設定例](https://github.com/lagmajin/raytracing-research/blob/2d0b0c0/docs/aesthetic/bedroom-effects.md#automatic-edge-budgets-for-fine-cloth)では、つながった布ごとに共有辺の総延長 L を面積 A で割り、移動距離の目安6.4 mmを掛けて切り上げ、48〜256辺に収めた。幅0.08 mmの帯では160辺となり、48辺で暗くなった影側を改善した。Bedroomは48辺のままで線形画像も一致した。同じ材質の離れた布は別々に見積もり、その最大値を使う。接続表を一度たどる負担があり、同じ布の中に局所的に密な部分があると平均値は過小になりうる。
 
+[面に沿う散乱幅を変えた試験](https://github.com/lagmajin/raytracing-research/blob/92a1cb5/docs/aesthetic/bedroom-effects.md#material-specific-lateral-cloth-diffusion)では、幅0.08 mmの帯で、各軸の標準偏差1、2、4 mmに応じて横断上限が80、160、256辺となった。最後は制限に達するので、幅を倍にしても移動できる距離は倍にならない。平面上の独立な正規変位なら半径3.2σを超える確率は exp(−3.2²/2) ≈ 0.60%だが、これは辺数上限で失敗する確率を保証しない。実際の面では向きや端までの距離も効く。散乱幅は布ごとに調整した仮定値で、実測の反射分布だけからは決められない。
+
 [画面外に粗い三角形を2枚足した実験](https://github.com/lagmajin/raytracing-research/blob/69b21a7/docs/aesthetic/bedroom-effects.md#keep-dense-cloth-patches-from-being-diluted-by-a-coarse-extension)では、幅0.08 mmの帯300本に幅88 mmの帯を1本つなぐだけで、布全体の面積に対する辺の密度が下がり、自動上限が160辺から48辺に落ちた。局所的に高密度な面を選び、その中でつながった49面以上の領域についても内部の辺だけで密度を計算すると、上限が160辺に戻った。DXRの影側平均は0.00718→0.01978、手動160辺と線形画像が一致した。追加の連結探索は選んだ面だけで済むが、密度の高低が交互に現れて領域が分断されると拾えない可能性がある。
 
 同じ形状を何回も使うなら、接続表に加えて材質ごとの上限も保存できる。48〜256辺は48を引けば1バイトに収まる。[Bedroomの再利用試験](https://github.com/lagmajin/raytracing-research/blob/d38b2cc/docs/aesthetic/bedroom-effects.md#reuse-automatic-cloth-limits-across-renders)では追加データは検査用8バイト込みで9バイト。全体と局所の連結探索をどちらも省いたが、形状の照合や接続表の復元は必要だった。読み込みは4組平均843.78→836.63 msで、2組では遅くなった。ファイルが小さくても開く手間はあり、保存量はファイルシステムの確保量とも異なる。推定方法を変える場合は上限だけ別の版にすると、元の接続表を再生成せずに済む。
