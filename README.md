@@ -22,7 +22,7 @@
 
 [発光円柱の中心輝度を全幅へ使えるか](transport/emitting-cylinder.md)
 
-[方位平均で失われる配光](optics/photometric-area-emitter.md#方位を平均すると何が失われるか)
+[方位平均で失われる配光](optics/photometric-area-emitter.md#方位を平均すると何が失われるか)・[絶対分光と配光の正規化](optics/photometric-area-emitter.md#絶対分光と配光の正規化)
 
 [無吸収ガラス板の二つの界面](optics/photometric-area-emitter.md#無吸収ガラス板の二つの界面をどうまとめるか)
 
