@@ -88,6 +88,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 物理計算 | [傾けても薄層が平行移動するのはなぜか](physics/thin-layer-drag.md) |
 | 物理計算 | [水彩のにじみが止まったとき、顔料はどこへ行ったか](physics/watercolor-transport.md) |
 | 物理計算 | [湿った砂で近似するのは水量か、流れやすさか](physics/wet-matter.md) |
 | 物理計算 | [レンズ上の水滴が合流すると半径は何倍になるか](physics/lens-droplet-merge.md) |
