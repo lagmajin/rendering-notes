@@ -16,6 +16,8 @@
 
 [カメラ光路を共有した条件付き分割](transport/specular-camera-paths.md#共有したカメラ光路の先だけ複数回サンプリングする)
 
+[屈折越しの環境光を方向で狙う](transport/specular-camera-paths.md#屈折越しの環境光を方向で狙う)
+
 [平行板の屈折接続と面積ヤコビアン](transport/specular-camera-paths.md#平行板の屈折接続に必要な変換)
 
 [発光円柱の中心輝度を全幅へ使えるか](transport/emitting-cylinder.md)
