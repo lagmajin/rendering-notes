@@ -14,6 +14,8 @@
 
 [方位平均で失われる配光](optics/photometric-area-emitter.md#方位を平均すると何が失われるか)
 
+[点スポットの投影テクスチャと中心の標本](optics/photometric-area-emitter.md#点スポットの投影テクスチャでは中心を標本に置けるか)
+
 [光源別と散乱回数別の分光パス](transport/spectral-path-states.md#光源別と散乱回数別の分光パスを差分で作れるか)
 
 
