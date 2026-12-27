@@ -44,7 +44,7 @@
 | 光輸送 | [可視性マスクの余裕は何フレーム使えるか](transport/temporal-visibility-margin.md) |
 | 光輸送 | [零初期化した誘導場はいつ全方向を選べるか](transport/jacobi-guide-support.md) |
 | 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md)・[占有表のビット列と軸分解](transport/shadow-roulette.md#占有表をビット列や二つの軸に縮められるか)・[影の矩形を束ねると何が減るか](transport/shadow-roulette.md#影の矩形を束ねると何が減るか)・[影の履歴を確率に直す](transport/shadow-roulette.md#影の履歴を確率に直す)・[影の予測と定数の比較](transport/shadow-roulette.md#影の予測はいつ定数より有利か)・[光源と影レイの終点誤差](transport/shadow-roulette.md#影レイの終点を少し縮めても光源に当たるのはなぜか)・[終端と空領域でのレイ省略](transport/shadow-roulette.md#最後の反射レイは光源の抽選で代用できるか)・[照度の遅延集約](transport/shadow-roulette.md#光源を分けた後の書き込みをまとめる)・[影の重複と格子上の接触](transport/shadow-roulette.md#重なる影を一度だけ数えるには)・[抽選表の丸め](transport/shadow-roulette.md#抽選表を小さくすると影の平均はどれだけ動くか)・[抽選後の確率丸め](transport/shadow-roulette.md#抽選した後の確率丸めにもう一つ乱数が要るか)・[負の照度を防ぐ](transport/shadow-roulette.md#負の照度を出さずに影の平均を保つには) |
-| 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md) |
+| 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md)・[深度と局所誤差](transport/guided-roulette.md#全画面で小さい打ち切り誤差をどう見つけるか) |
 | 光輸送 | [影を調べる前に、直接光の寄与をどこまで抑えられる？](transport/shadow-contribution-bound.md) |
 | 光輸送 | [高さ上界と空の XZ 格子で影判定を省ける条件](transport/shadow-empty-prefix.md) |
 | 光輸送 | [BVH の箱を量子化するとき、交差を取りこぼさないには？](transport/quantized-bvh.md)・[最近の候補だけ再交差する落とし穴](transport/quantized-bvh.md#最も近い候補だけ倍精度で調べ直せば十分か) |
