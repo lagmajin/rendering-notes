@@ -30,7 +30,7 @@
 
 [フィラメントの再交差と光束](optics/photometric-area-emitter.md#巻いたフィラメントの再交差を省いてよいか)
 
-[光源別と散乱回数別の分光パス](transport/spectral-path-states.md#光源別と散乱回数別の分光パスを差分で作れるか)
+[光源別と散乱回数別の分光パス](transport/spectral-path-states.md#光源別と散乱回数別の分光パスを差分で作れるか)・[蛍光面の励起と三刺激値](transport/spectral-path-states.md#蛍光面の励起をいつ三刺激値に縮めるか)
 
 
 | 分野 | ノート |
@@ -216,7 +216,7 @@
 | 光学 | [両眼を平均すると雑音は必ず √2 分の1になるか](optics/binocular-correlated-noise.md) |
 | 光学 | [煙を通した光は、なぜ赤くなる？](optics/spectral-smoke.md) |
 | 光学 | [火の粉の色は何で決まる？](optics/ember-color.md) |
-| 光学 | [温度から炎の色を決めるとき、赤はどこで飽和する？](optics/blackbody-flame.md) |
+| 光学 | [温度から炎の色を決めるとき、赤はどこで飽和する？](optics/blackbody-flame.md)・[炎の分光表と芯の遮蔽](optics/blackbody-flame.md#非等温の炎を三波長で保存できるか) |
 | 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md) |
 | 光学 | [水底の光の網目を描くとき、光の総量をどう確かめる？](optics/bed-caustics.md) |
 | 光学 | [光源を倍の距離に置くと何が 1/4 になる？](optics/radiometry.md) |
@@ -277,7 +277,7 @@
 | 色管理 | [値の種類に合わせて色のランプを選ぶには？](color/field-maps.md) |
 | 色管理 | [SDR 動画の RGB を、どの信号へ変換する？](color/video-signals.md) |
 | 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md) |
-| 色管理 | [HDR の RGB を SDR の色域へ収めるとき、何を保つ？](color/output-gamut.md) |
+| 色管理 | [HDR の RGB を SDR の色域へ収めるとき、何を保つ？](color/output-gamut.md)・[狭帯域で負の成分を切ると](color/output-gamut.md#狭帯域の光は広色域でも負になる) |
 
 ### パーティクル
 
