@@ -8,6 +8,8 @@
 
 ### 光輸送
 
+[RGBで自由行程を共有する条件](transport/sampling.md#rgbで自由行程を共有する条件)
+
 [円柱の分割数と幾何誤差・三角形数](transport/cylinder-polygon-error.md)
 
 [カメラ側のガラスと粒子追跡の欠落経路](transport/specular-camera-paths.md)
