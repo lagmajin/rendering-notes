@@ -53,7 +53,9 @@ Arnold の [Cryptomatte 出力](https://help.autodesk.com/cloudhelp/ENU/AR-Core/
 
 カメラから直接見える光源を深度1とする。深度 d から光源をサンプルした寄与は、深度 d+1 で光源に当たった寄与と同じ層へ入れる。どちらも散乱は d 回で、MIS の重みも維持する。別々に再描画するなら、対象外の寄与でも乱数を消費する処理を飛ばすと次の散乱方向が変わる。加算だけを選別し、表示変換の前に足す。
 
-4層と独立した基準画像を毎回描くと経路生成は5回。全層を同時集計できれば理論上は1回で済む（80%減）。一方で1920×1080のRGB float32を4枚追加すると約95 MiBを要する。これは密に格納した場合の試算で、処理時間の削減率は未測定。[再描画の検証例](https://github.com/lagmajin/raytracing-research/blob/cd3525f/docs/aesthetic/grey-room.md#additive-transport-layers)では、浮動小数点の加算順が異なるため完全一致を要求せず、線形値で比較した。
+4層と独立した基準画像を毎回描くと経路生成は5回。全層を同時集計できれば理論上は1回で済む（80%減）。一方で1920×1080のRGB float32を4枚追加すると約95 MiBを要する。これは密に格納した場合の試算である。[再描画の検証例](https://github.com/lagmajin/raytracing-research/blob/cd3525f/docs/aesthetic/grey-room.md#additive-transport-layers)では、浮動小数点の加算順が異なるため完全一致を要求せず、線形値で比較した。
+
+[同時集計の実測](https://github.com/lagmajin/raytracing-research/blob/789f90b/docs/aesthetic/grey-room.md#single-pass-transport-capture)では、RTX 4070 Ti、DXR、1920×1080、1024 spp、深度10で、5出力のGPU処理が33.546秒から6.810秒に短縮した（79.7%減、ウォーム状態の1組）。Beauty単独の速度向上ではない。float4で4層を格納したため追加は約126.6 MiBで、読み戻し用にも同量を要した。通常画像は完全一致したが、再合成同士は線形RGBで最大約7.63×10⁻⁶の差があった。1標本内で足してから累積する場合と寄与ごとに累積する場合は加算順が違う。合計だけでは層の取り違えを検出できないので各層も比較する。
 
 ## 一つの経路推定値を一次材質で分けるとき
 
