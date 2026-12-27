@@ -12,6 +12,8 @@
 
 [発光円柱の中心輝度を全幅へ使えるか](transport/emitting-cylinder.md)
 
+[方位平均で失われる配光](optics/photometric-area-emitter.md#方位を平均すると何が失われるか)
+
 [光源別と散乱回数別の分光パス](transport/spectral-path-states.md#光源別と散乱回数別の分光パスを差分で作れるか)
 
 
