@@ -66,3 +66,26 @@ RTX 4070 TiのD3D12 probeで、同じBLAS/TLAS、同じ画素中心、同じ固�
 両解像度で全primary RayQueryをほぼ省いた一方、hybridの時間中央値は長かった。小さい画面では固定ラスタ費用が目立ち、512×384でもこの単純な三角形sceneでは節約分を上回った。後者はhybridに0.053248 msの外れ値が一つあり、7組は小標本なので一般的な損益境界や高速化率とはみなさない。visibility TSVはbyte単位で一致し、PFM最大絶対差は64×64で2.98e-7、512×384で3.58e-7だった。これは限定した直接光probeの同一API内測定で、通常のpath tracerや他APIとの速度順位には一般化しない。
 
 再現コマンド、各process timestamp、paired ratio、PFM差分は[研究repositoryの測定ノート](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-hybrid-primary.md#same-device-full-primary-comparison)と[JSON](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/dxr-hybrid-primary-64-512.json)を参照。
+
+## 重なりの強い面では、描画順で早期深度棄却が変わるか
+
+一次レイ数を減らせるかだけでなく、ラスタ化が何枚の重なり面を処理するかも損益を左右する。64枚の全画面受光quadを奥行き方向に積み、遮蔽quadと面光源を足した132三角形の不透明sceneを作った。64×64と512×384の各解像度で同じgeometry・BLAS/TLASを用い、通常順・front-to-back・back-to-frontではラスタ用頂点バッファだけを並べ替えた。PSは`discard`も`SV_Depth`も使わず、depth writeと`LESS`比較を有効にした。各順序をwarm-up後、front/backを7組交互に計時した。
+
+| 解像度 | front-to-back中央値 | back-to-front中央値 | 対ごとのback/front比中央値 | 全pixel出力差 |
+|---:|---:|---:|---:|---:|
+| 64×64 | 0.017408 ms | 0.038912 ms | 2.375× | visibility差0、PFM最大差0 |
+| 512×384 | 0.048128 ms | 0.774144 ms | 15.383× | visibility差0、PFM最大差0 |
+
+これはこの全画面重複sceneで、手前側の面を先に描くと後続面をdepth testで早く落とせることと整合する。GPU timestampはCPU sort・ラスタ頂点bufferの作成/転送を含まないため、動的sceneの総時間利益とは言えない。粗いmesh順序を使う場合も、depth orderingを事前に持つ費用と並べ替え頻度を測る必要がある。
+
+一次RayQueryはfull-primaryの4096 / 196608回から、raster-hybridの56 / 318回まで減った（98.63% / 99.84%削減）が、別の同一API比較ではfull-primaryが0.009216 / 0.100352 ms、hybridが0.035840 / 2.64909 msだった。つまりprimary queryの大半を省いても、過剰なラスタ仕事のため遅くなり得る。valid shadow rayは64×64で3616本で、4096 pixel出力行とは別の数である。GPU mode間のvisibilityとPFMは完全一致し、offset-originのCPU参照とも3616影行すべて一致した。raw sampleと比較条件は[raytracing-researchのD3D12 probe note](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-hybrid-primary.md#layered-overdraw-and-raster-submission-order)にある。
+
+同深度の別材質面は別問題だった。大きいquad ID 0に小さいcoplanar quad ID 1を重ねた64×64 fixtureでは、rasterの各順序でCPU/BVH IDと1406画素が不一致、visibilityも244画素不一致だった。full-primary queryもvisibilityが244画素異なり、全モードが非zeroで終了した。異なる交差順序で同じ深度の勝者を同じにする保証はなく、安定ソートやscene IDで常に一致する一般tie規則を仮定できない。これはshared edgeの曖昧さとは別の、重複面の診断例である。
+
+## 影レイの終点をoffset後の原点から作り直す
+
+影レイの始点だけを法線方向へずらし、方向と長さは受光点からのままにすると、実際に使う始点・方向・終点が同じ有限線分を表さない。64×64の積層fixtureでは、共有CPU probeの旧式で二隅 `(0,63)` と `(63,63)` が遮蔽と判定された。最初のhitは遮蔽物ではなく、選択した発光quad ID 65で、hit distanceが`tMax`より約`9.30e-10`小さかった。これはfloat丸めで発光面自身が有限区間の内側に残ったendpoint self-hitだった。
+
+probe用の比較式では、`origin = p + n·1e-7`を作った後で`delta = lightSample - origin`、`distance=|delta|`、`direction=delta/distance`を再計算し、`tMin=1e-7`, `tMax=distance-2e-7`とする。旧式と比べ、CPUのvalid shadow 3616本とDXRの可視性は全件一致し、3390可視・226遮蔽になった。選択光源の終端付近だけを無視する対照と異なり、サンプル終点を幾何線分として一致させる方法である。別の近接遮蔽物は両式とも遮蔽のままだった。
+
+この小さい定数はprobeで原因を切り分ける値で、本番rendererの`Scene::direct`はoffset originから距離を再計算する一方、別の`tMin`と終端marginを使う。endpoint toleranceは発光面や浅い交差角で本物の遮蔽物を落とし得るため、probeの完全一致だけで本番定数を選んだり、すべてのsceneで自己交差が解消すると主張したりしない。[shadow endpointの一般的な誤差説明](shadow-roulette.md#影レイの終点を少し縮めても光源に当たるのはなぜか)と、[probeのoffset-origin切替・近接遮蔽物テスト](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-hybrid-primary.md#shadow-segment-endpoint-arithmetic)を併せて参照。
