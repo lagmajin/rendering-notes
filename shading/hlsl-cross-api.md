@@ -53,8 +53,16 @@ Vulkan は NDC の y が下向きなので、Direct3D 用の `uv * float2(2, -2)
 
 フルスクリーンパスの補間UVは画素中心で `(x+0.5)/width` になる。テクスチャを読むときはこのUVをそのまま使う。一方、CPU参照のように整数画素index `x=0,1,...` で解析ノイズや画面座標代理深度を評価するなら、座標変換は `pixel = uv * outputSize - 0.5`。混ぜるとノイズ位相と深度の画面境界に半画素ずれが入る。出力UVで参照画像をサンプルする座標系と、手続き関数へ渡すindex座標を別々に決め、固定フレーム差分で確認する。半解像度ターゲットの各画素中心は元画像座標で0.5, 2.5, ... に対応するため、低解像度fieldを比較する際も同じ中心規則が必要になる。
 
+## 共通RHIの初期化と実行時機能
+
+NRIのようなRHIは、APIごとに異なる初期化やコマンド送信を共通の形で扱う土台になる。ただし、ビルド時にAPI向けコードが用意されていることと、選択したGPUが個別機能を実行できることは別の判定である。NRI Samples は `--api=D3D12` / `--api=VULKAN` でAPIを選べ、未対応機能の試験を `SKIP` として報告する。
+
+そのため起動時には選択APIとアダプターを記録し、必要機能をデバイス作成後に個別に問い合わせる。たとえばレイトレ対応全体と inline ray query を一つの真偽値にまとめない。未対応時は明示的に拒否または `SKIP` とし、別APIへの自動切替え結果と混同しない。これはNRIの機能を使う場合にも、独自のAPI初期化を共通化する場合にも使える設計上の注意点である。
+
 ## 参考
 
 - [cgltf](https://github.com/jkuhlmann/cgltf)（GLB の読み込み）
 - [Vulkan Guide: swapchain semaphore reuse](https://docs.vulkan.org/guide/latest/swapchain_semaphore_reuse.html)
 - [DXC](https://github.com/microsoft/DirectXShaderCompiler)（HLSL → DXIL / SPIR-V）
+- [NRI v192 release](https://github.com/NVIDIA-RTX/NRI/releases/tag/v192)（D3D12 Agility SDK互換、Vulkan instance creation chainなど）
+- [NRISamples README](https://github.com/NVIDIA-RTX/NRISamples/blob/main/README.md)（API選択、未対応機能のSKIP、レイトレ例）
