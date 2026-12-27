@@ -42,6 +42,8 @@ DXR の同じシーンで面ごとの重複頂点をまとめ、余分な縮退�
 
 この分割の影響は、通過する全ての面で開始面との法線の内積を調べると抑えられる。[30度の折り目を0.3 mm間隔で2回通る実験](https://github.com/lagmajin/raytracing-research/blob/cf4a34e/docs/aesthetic/bedroom-effects.md#limit-normal-deviation-over-a-complete-cloth-walk)では、各辺50度に加え開始面からも50度以内とすると、影側の線形RGB平均はDXRで0.024898から0.000136になった。接続表の再構築は不要で、辺を渡るたびに内積と比較が増える。測っているのは開始面からの最大偏角なので、交互に小さく曲がる布では曲がった角度の総和が大きくても通過する。
 
+折り目を越えて位置だけを移すと、元の微細法線や視線方向が移動先の面から浮いてしまう。途中の面で毎回4本のベクトルを回す代わりに、接線を1本だけ回し、最後の面の法線と組み合わせて回転を復元できる。辺ごとの追加回転は4本から1本へ75%減るが、終点で4本の座標変換が必要なため短い経路では割高になる。[方向を固定した場合との比較](https://github.com/lagmajin/raytracing-research/blob/814bc17/docs/aesthetic/bedroom-effects.md#carry-the-shading-frame-around-cloth-hinges)ではGPU時間が4組平均で1.11%増えた。4本を毎回回す実装との速度比較は未実施。散乱後も方向の関係が保存されるという近似である。
+
 ## 布を細分化すると散乱が消えるのはなぜか
 
 同じ布でも、横切れる辺の数を固定すると、三角形が細かいほど移動できる距離が短くなる。上限を超えたとき元の点に戻す近似では、照明側まで届くはずの標本が影の中に残る。[細分化した平面の実験](https://github.com/lagmajin/raytracing-research/blob/12be511/docs/aesthetic/bedroom-effects.md)では、幅0.2 mmの帯で上限を6辺から48辺へ増やすと、影側の線形RGB平均が0からCPUで0.01908、DXRで0.01967になった。固定上限がある限り、さらに細かい布では問題が再発しうる。
