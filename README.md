@@ -68,6 +68,7 @@
 | 光輸送 | [多数の点光源から一本だけ影を調べてよい理由は？](transport/reservoir-di.md) |
 | 光輸送 | [GPU で光源候補や経路キューを共有すると何が減る？](transport/wavefront.md)・[CPU のパケットと GPU のキュー](transport/wavefront.md#cpu-のパケットと-gpu-のキューは同じ最適化ではない)・[画素内の標本を分担する](transport/wavefront.md#同じ画素の標本を複数スレッドに分けると何が減るか)・[影レイの空き枠](transport/wavefront.md#影レイを画素ごとにまとめると何枠余るか) |
 | 光輸送 | [同じ陰影のレイを並べ替えれば、描画は必ず速くなるか？](transport/shader-reordering.md) |
+| 光輸送 | [大きなOBJを面の順序を保って並列に読む](transport/parallel-obj.md) |
 | 光輸送 | [小さな発光球を直接狙うと、何回の空振りを省けるか？](transport/sphere-light-mis.md) |
 | 光輸送 | [フォトンの射出範囲を絞ると何を節約できるか](transport/photon-footprint.md) |
 | 光輸送 | [多重散乱のオクターブ近似を足すと、見た目はどれだけ変わる？](transport/multiple-scattering.md)・[乳白球の分光輸送](transport/multiple-scattering.md#乳白球の分光輸送) |
