@@ -194,7 +194,7 @@
 | 光学 | [水底の光の網目を描くとき、光の総量をどう確かめる？](optics/bed-caustics.md) |
 | 光学 | [光源を倍の距離に置くと何が 1/4 になる？](optics/radiometry.md) |
 | 光学 | [器具の製品差を相関付きで作るには？](optics/led-product-variation.md) |
-| 光学 | [測光配光を平面光源に移すとき、全光束をどう保つ？](optics/photometric-area-emitter.md)・[発光むらと近接照度](optics/photometric-area-emitter.md#同じ光束でも近接照度は同じか)・[一断面の配光と光束](optics/photometric-area-emitter.md#一断面の配光曲線から総光束は決まるか) |
+| 光学 | [測光配光を平面光源に移すとき、全光束をどう保つ？](optics/photometric-area-emitter.md)・[発光むらと近接照度](optics/photometric-area-emitter.md#同じ光束でも近接照度は同じか)・[一断面の配光と光束](optics/photometric-area-emitter.md#一断面の配光曲線から総光束は決まるか)・[経年光束と色](optics/photometric-area-emitter.md#経年光束の比から空間と色まで決まるか) |
 | 光学 | [水滴が通った跡は、なぜ光るのに向こうがよく見える？](optics/wet-trails.md) |
 | 光学 | [NA と波長から回折限界のぼけを画素に落とすには？](optics/diffraction-psf.md)・[面光源と光条](optics/diffraction-psf.md#面光源にも星形の光条は出るか)・[位置依存の実測PSF](optics/diffraction-psf.md#位置依存の点像で保存される量)・[散乱光の積分](optics/diffraction-psf.md#広い散乱光の係数をどう積分するか) |
 | 光学 | [熱いガスを通すと、なぜ背景がゆらぐ？](optics/heat-haze.md)・[出力解像度とfield解像度の比較](optics/heat-haze.md#出力解像度と内部field解像度の誤差評価点数) |
@@ -295,7 +295,7 @@
 
 | 題材 | 何がどれだけ減る？ | 根拠 |
 |---|---|---|
-| [分光照明の比較](transport/spectral-path-states.md)・[色票と光源の視感積分](transport/spectral-path-states.md#光源の視感積分を揃えても色票は同じ明るさになるか)・[輝線の重点抽選](transport/spectral-path-states.md#細い輝線を重点抽選すると何が起こるか) | 2条件で経路生成を 2N 本から N 本へ。白と4材質の1回反射を保つ積分は401点から最大15点へ | 経路を共有できる条件と離散和の試算 |
+| [分光照明の比較](transport/spectral-path-states.md)・[色票と光源の視感積分](transport/spectral-path-states.md#光源の視感積分を揃えても色票は同じ明るさになるか)・[輝線の重点抽選](transport/spectral-path-states.md#細い輝線を重点抽選すると何が起こるか)・[混合光と重点率](transport/spectral-path-states.md#混合光で同じ重点率を使えるか) | 2条件で経路生成を 2N 本から N 本へ。白と4材質の1回反射を保つ積分は401点から最大15点へ | 経路を共有できる条件と離散和の試算 |
 | [粒子の座標の量子化](physics/particle-storage.md) | 100 万点の座標は 12 MB から 6 MB に半減。識別子と整列を含む例では 25% 減 | 記録形式と丸め誤差の試算 |
 | [投影画像への直接描画](physics/shared-field.md#投影画像が必要な場合もコピーを減らせる) | 画像用の容量を 64 MiB から 32 MiB に削減。コピーの読み書きも計 64 MiB 減 | 仮の画像寸法と形式による試算 |
 | [観測する面だけ送る](physics/shared-field.md#観測する面だけ送ると何が減る) | 1 枚あたり 17 MiB から 1 MiB に減少（約 94.1% 減） | 仮の画像寸法と画素形式による試算 |
