@@ -40,6 +40,8 @@ DXR の同じシーンで面ごとの重複頂点をまとめ、余分な縮退�
 
 同じ60度の曲がりでも、1辺で折る場合と30度ずつ2辺で曲げる場合では、各辺の角度上限が50度なら後者だけ光が通る。面の接続判定を材質の透過率と混同してはいけない。[折り目の実験](https://github.com/lagmajin/raytracing-research/blob/8fc541f/docs/aesthetic/bedroom-effects.md#scatter-around-sharper-textile-folds)で1辺の上限を50度から65度にすると、60度の折り目の影側で線形RGB平均がDXRで0.000354から0.024034に変化した。折り目を回る処理には交差レイを追加せず、接続表を引いて残りの変位を回転する。頂点が不変でも上限を変えると接続表と連結成分ごとの横断予算を作り直す必要がある。
 
+この分割の影響は、通過する全ての面で開始面との法線の内積を調べると抑えられる。[30度の折り目を0.3 mm間隔で2回通る実験](https://github.com/lagmajin/raytracing-research/blob/cf4a34e/docs/aesthetic/bedroom-effects.md#limit-normal-deviation-over-a-complete-cloth-walk)では、各辺50度に加え開始面からも50度以内とすると、影側の線形RGB平均はDXRで0.024898から0.000136になった。接続表の再構築は不要で、辺を渡るたびに内積と比較が増える。測っているのは開始面からの最大偏角なので、交互に小さく曲がる布では曲がった角度の総和が大きくても通過する。
+
 ## 布を細分化すると散乱が消えるのはなぜか
 
 同じ布でも、横切れる辺の数を固定すると、三角形が細かいほど移動できる距離が短くなる。上限を超えたとき元の点に戻す近似では、照明側まで届くはずの標本が影の中に残る。[細分化した平面の実験](https://github.com/lagmajin/raytracing-research/blob/12be511/docs/aesthetic/bedroom-effects.md)では、幅0.2 mmの帯で上限を6辺から48辺へ増やすと、影側の線形RGB平均が0からCPUで0.01908、DXRで0.01967になった。固定上限がある限り、さらに細かい布では問題が再発しうる。
