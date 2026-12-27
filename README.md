@@ -355,3 +355,5 @@
 
 
 [LED の波長別温度変化](optics/led-spectral-thermal-bands.md)・[整数の標本数に累積光量を合わせる](optics/led-spectral-thermal-bands.md#整数の標本数に累積光量を合わせる)
+
+| 物理計算 | [酸素が足りない刻みで燃焼熱をどう計上するか](physics/reaction-budget.md) |
