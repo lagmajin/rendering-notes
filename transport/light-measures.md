@@ -175,3 +175,8 @@ RTX 4070 Ti、Release DXR、64×64、16 spp、depth 2、5 seeds、resident 7。�
 影寄与が厳密に0でも、shadow rouletteが有効なら採択率の式と乱数比較を通る。ゼロの候補で採択率が量子化下限になる性質を使って、peak寄与の計算を分岐内で省く候補を試した。乱数状態更新と採択確率は同じにしたため、roulette経路の出力とカウンタは基準版と一致した。
 
 RTX 4070 Ti、64×64、16 spp、depth 2、5 seeds、`--path-sobol --camera-sobol --strata-shadow --shadow-roulette .1`、resident 7。黒面とCornellでPFMは全seed一致。Cornellの統計版ではshadow rayとzero-skipカウンタも同じだった。GPU dispatch timestamp 35件の中央値は黒面0.081920 msから0.083424 msへ約1.8%悪化、Cornell 0.157952 msから0.161728 msへ約2.4%悪化。測定した組では式の計算を分けた候補が遅くなったので採用しない。これはroulette有効時の二場面・一GPUの結果で、他の素材やしきい値に一般化しない。
+### DXRの直接寄与係数を未使用時に計算しないとどうなるか
+
+通常の非temporal inline経路では、`unitValue = beta * tint * DIRECT_TERM(...)` は後段で使われず、同じ式を含む別の寄与式を後から計算する。そこで `control.z & 8` が立つときだけ `unitValue` を作るようにした。これはDXILの式を減らす候補で、制御ビットがdispatch共通なのでレーン内の分岐発散は起こらない想定だった。
+
+RTX 4070 Ti、64×64、16 spp、depth 2、5 seeds、resident 7。黒面ではPFM byte一致、Cornellでは差分最大5.96×10⁻⁸〜8.94×10⁻⁸（平均絶対差約2.3–2.6×10⁻⁹）で、全シードに1 ULP以下の違いが出た。Cornellの中央値dispatch時間は基準と候補がともに0.124928 ms、黒面もともに0.041984 ms。shadow roulette .1でも中央値は黒面0.072704→0.074752 ms、Cornell0.157696→0.157696 msで高速化なし。有限精度の画像差を加えても時間の改善がないため採用しない。
