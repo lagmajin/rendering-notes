@@ -89,3 +89,15 @@ RTX 4070 TiのD3D12 probeで、同じBLAS/TLAS、同じ画素中心、同じ固�
 probe用の比較式では、`origin = p + n·1e-7`を作った後で`delta = lightSample - origin`、`distance=|delta|`、`direction=delta/distance`を再計算し、`tMin=1e-7`, `tMax=distance-2e-7`とする。旧式と比べ、CPUのvalid shadow 3616本とDXRの可視性は全件一致し、3390可視・226遮蔽になった。選択光源の終端付近だけを無視する対照と異なり、サンプル終点を幾何線分として一致させる方法である。別の近接遮蔽物は両式とも遮蔽のままだった。
 
 この小さい定数はprobeで原因を切り分ける値で、本番rendererの`Scene::direct`はoffset originから距離を再計算する一方、別の`tMin`と終端marginを使う。endpoint toleranceは発光面や浅い交差角で本物の遮蔽物を落とし得るため、probeの完全一致だけで本番定数を選んだり、すべてのsceneで自己交差が解消すると主張したりしない。[shadow endpointの一般的な誤差説明](shadow-roulette.md#影レイの終点を少し縮めても光源に当たるのはなぜか)と、[probeのoffset-origin切替・近接遮蔽物テスト](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-hybrid-primary.md#shadow-segment-endpoint-arithmetic)を併せて参照。
+
+## 複数面光源の影記録は画素と光源の組で識別する
+
+一画素に複数の面光源を足すと、影の診断行を`(x,y)`だけで区別できない。同じ画素から光源ごとに別の線分を調べるので、キーには少なくとも光源primitive IDを含める。CPU・DXR・Vulkanの比較では、`(x,y,light_primitive_id)`をキーにし、source primitive、可視性、遮蔽物ID、遮蔽物距離も比較した。影レイを発行しないcosine-zeroの組は記録から除外するため、全画素数と有効な影レイ行数は別に数える。
+
+32×24の9灯sceneでは全画素は768、denseな画素×灯数表の容量は6,912行だが、条件を満たす影レイは3,834本だった。32 byte/recordなら診断表は221,184 byteで、44.5%の枠は使われない。CPU・DXRの各行と画像を照合し、Vulkanも同じscene geometry/cameraの別エンコードで比較した。offset-origin線分ではCPU/DXRが3,834行すべて一致し、PFM最大絶対差は1.31×10⁻⁶、CPU/Vulkanは可視性差0、最大差1.37×10⁻⁶だった。小さい差はfloat32の補間と計算順の範囲で、厳密な画像バイト一致ではない。
+
+画像だけが必要な経路では、画素×灯数の可視性表・書込み・readbackを省き、32 byteのdummy descriptorだけを置いた。二灯sceneで診断ありとのPFM差は0だった。これは診断用メモリを避けた確認で、時間短縮は測っていない。逆に、ログを省くことは影レイを省くことではない。9灯fixtureの診断表上限は、128 MiBを超えたら停止し、`--no-visibility`では画像のみ続行する。
+
+終点の重なりは、別光源による真の遮蔽と分けて試す必要がある。9灯fixtureでは古いsegment式で、light primitive 12への9行が、終点で重なるprimitive 4に遮られた。D3Dのこの比較でPFM最大差は0.04694だった。CPU/Vulkanの古い式では、選択中の発光体そのものを終点直前にhitとする差も含まれ、同じfixtureでCPUとの可視性差は268行になった。どちらも、offset後のoriginから光源標本まで距離と方向を作り直すと解消した。原因と件数がAPIで異なるため、片方の枚数を別APIへ一般化しない。
+
+それでも別の発光面を一律に無視してはいけない。near/far emitter fixtureでは、near lamp primitive 1がfar lamp primitive 2への中心影線分上にあり、CPU・DXR・Vulkanの808行で可視性差が0、far lampへの中心レイはprimitive 1で遮蔽された。終端近傍で除外してよいのは選択中の光源の交差であり、他の光源IDは実際の線分上にあれば遮蔽物になり得る。比較条件・テストは[DXR側のmulti-light probe note](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-hybrid-primary.md#multiple-area-lights-and-per-light-visibility-records)と[Vulkan probe note](https://github.com/lagmajin/raytracing-research/blob/main/docs/nri-vk-gbuffer.md)を参照。
