@@ -169,3 +169,9 @@ DXRの小さな比較では、64×64・深さ2の黒い拡散面と白い面光�
 影方向 `sd` の正規化を `length(sd)` と `sd / dist` から、`invDist = rsqrt(dot(sd,sd))` と `sd * invDist` にまとめる候補を試した。距離上限には `1 / invDist` が引き続き要るため、節約できるのは正規化成分の演算だけである。RT shadow queryへ渡す方向やTMaxの有限精度も画像比較で確認した。
 
 RTX 4070 Ti、Release DXR、64×64、16 spp、depth 2、5 seeds、resident 7。黒い拡散面＋面光源とCornellの両方で、旧・候補DXILのPFMは各seedでbyte一致した。dispatch timestamp 35件の中央値は黒面が0.041984 ms / 0.041984 ms、Cornellが0.124928 ms / 0.124928 ms。Cornellではseed単位の小さい揺れがあり、全件の範囲は旧0.122880–0.129024 ms、新も同範囲だった。全110個のDXIL permutationも候補でコンパイルできたが、実測短縮は見えないためこの書換えは採用しない。小さな算術置換でも、出力一致だけで速度向上を推定できない例である。
+
+### ゼロ寄与のroulette係数は省けるか
+
+影寄与が厳密に0でも、shadow rouletteが有効なら採択率の式と乱数比較を通る。ゼロの候補で採択率が量子化下限になる性質を使って、peak寄与の計算を分岐内で省く候補を試した。乱数状態更新と採択確率は同じにしたため、roulette経路の出力とカウンタは基準版と一致した。
+
+RTX 4070 Ti、64×64、16 spp、depth 2、5 seeds、`--path-sobol --camera-sobol --strata-shadow --shadow-roulette .1`、resident 7。黒面とCornellでPFMは全seed一致。Cornellの統計版ではshadow rayとzero-skipカウンタも同じだった。GPU dispatch timestamp 35件の中央値は黒面0.081920 msから0.083424 msへ約1.8%悪化、Cornell 0.157952 msから0.161728 msへ約2.4%悪化。測定した組では式の計算を分けた候補が遅くなったので採用しない。これはroulette有効時の二場面・一GPUの結果で、他の素材やしきい値に一般化しない。
