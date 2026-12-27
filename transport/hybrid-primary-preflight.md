@@ -101,3 +101,21 @@ probe用の比較式では、`origin = p + n·1e-7`を作った後で`delta = li
 終点の重なりは、別光源による真の遮蔽と分けて試す必要がある。9灯fixtureでは古いsegment式で、light primitive 12への9行が、終点で重なるprimitive 4に遮られた。D3Dのこの比較でPFM最大差は0.04694だった。CPU/Vulkanの古い式では、選択中の発光体そのものを終点直前にhitとする差も含まれ、同じfixtureでCPUとの可視性差は268行になった。どちらも、offset後のoriginから光源標本まで距離と方向を作り直すと解消した。原因と件数がAPIで異なるため、片方の枚数を別APIへ一般化しない。
 
 それでも別の発光面を一律に無視してはいけない。near/far emitter fixtureでは、near lamp primitive 1がfar lamp primitive 2への中心影線分上にあり、CPU・DXR・Vulkanの808行で可視性差が0、far lampへの中心レイはprimitive 1で遮蔽された。終端近傍で除外してよいのは選択中の光源の交差であり、他の光源IDは実際の線分上にあれば遮蔽物になり得る。比較条件・テストは[DXR側のmulti-light probe note](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-hybrid-primary.md#multiple-area-lights-and-per-light-visibility-records)と[Vulkan probe note](https://github.com/lagmajin/raytracing-research/blob/main/docs/nri-vk-gbuffer.md)を参照。
+
+## 自己交差を避けると吸収距離まで短くなるか
+
+平らな液面を通して底を見る。自己交差を防ぐためレイの始点を法線方向へδ進め、
+そこから底までしか吸収を積分しないとどうなるか。底が平行で屈折後の余弦がu、
+厚みがdなら、経路長は d/u から (d−δ)/u に縮む。均質な吸収係数μの下で、
+透過光の比は exp(μδ/u)。厚みが同じでもメッシュの大きさでδが変わる実装では、
+見た目が変わり得る。
+
+[平面でのGPU試験](https://github.com/lagmajin/led-research/blob/8d09db854d1e7343c9da317e1c05e75f8706d67e/experiments/combustion/130-table-optics/note.md)で、厚み20 mmと2 mmに対し
+吸収係数を172、1720 m⁻¹にして光学厚みを合わせた。正面の理論値は共通の0.03141143。
+半幅8 mの平面でGPU平均は0.03179479と0.03559446に分かれた。
+実変位73.676 µmで説明できる一方、小さな液面メッシュでは最大0.191 µm未満だった。
+同じ数値を全シーンに当てはめることはできない。
+
+平行面なら追加の交差判定なしに積分距離を解析的に照合できる。面積と厚みを別々に変え、
+誤差が交差回避の長さに追随するかを見る。曲面や縁では横ずれで交点そのものが変わるので、
+指数を一律に掛けて補正する根拠はない。処理時間への効果は未測定。
