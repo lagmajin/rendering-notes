@@ -254,7 +254,7 @@
 | シェーディング | [透明な三角形の細部を、レイごとの AnyHit なしで判定できる？](shading/opacity-micromap-first-probe.md) |
 | シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
 | シェーディング | [白色炉で粗い金属が暗くなるのはなぜか？](shading/ggx-furnace.md) |
-| シェーディング | [一面で 4% 反射するガラス板は、二面で 8% になるか？](shading/dielectric-layers.md) |
+| シェーディング | [一面で 4% 反射するガラス板は、二面で 8% になるか？](shading/dielectric-layers.md)・[窓の二重像と反射レイ](shading/dielectric-layers.md#平行板の二重像は反射レイ一本で描けるか) |
 | シェーディング | [波打ち際のどこに環境遮蔽を掛けるとよいか](shading/shore-ao.md)・[粒子深度と谷の遮蔽](shading/shore-ao.md#粒子の深度をならしたら谷だけ暗くなるか)・[視点間での影の比較](shading/shore-ao.md#視点を変えたとき影が一致するか) |
 | シェーディング | [遮蔽・粗さ・金属度の画像は、いつ1回で読める？](shading/orm-texture.md)・[画像ごとのUV変換](shading/orm-texture.md#異なる画像のuv変換も共有してよいか)・[画像を複数材質で共有する費用](shading/orm-texture.md#同じ画像を二つの材質から参照すると何を省けるか) |
 | シェーディング | [粗さを上げると、なぜハイライトが広がる？](shading/roughness.md)・[粗さ下限で失う区別](shading/roughness.md#粗さの下限でどの材質が同じ幅になるか) |
