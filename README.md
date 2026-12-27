@@ -16,6 +16,8 @@
 
 [点スポットの投影テクスチャと中心の標本](optics/photometric-area-emitter.md#点スポットの投影テクスチャでは中心を標本に置けるか)
 
+[フィラメントの再交差と光束](optics/photometric-area-emitter.md#巻いたフィラメントの再交差を省いてよいか)
+
 [光源別と散乱回数別の分光パス](transport/spectral-path-states.md#光源別と散乱回数別の分光パスを差分で作れるか)
 
 
