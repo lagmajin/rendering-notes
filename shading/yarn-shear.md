@@ -50,6 +50,8 @@ DXR の同じシーンで面ごとの重複頂点をまとめ、余分な縮退�
 
 散乱に方向性を付ける場合、同じ2乱数で作った正規変位の2成分に別々の標準偏差を掛ければ、乱数を増やさずに楕円状の広がりを作れる。[布の向きの試験](https://github.com/lagmajin/raytracing-research/blob/d6c5451/docs/aesthetic/bedroom-effects.md#uv-oriented-in-plane-diffusion)では、幾何面上のU方向に4 mm、直交方向に0.5 mmを仮定した。DXRで光源と面を固定しUVだけ90度回すと影側の線形RGB平均が0.02980から0.00093に変わり、さらに2幅を交換すると0.02938に戻った。512 sppでの結果で、UVがせん断された布の実際の横糸と直交方向が一致する保証はない。横断上限の見積もりは大きい方の幅だけを使えば、2幅を交換しても再利用できる。
 
+縦横の単位方向 u,v が直交しない場合は事情が変わる。標準偏差 a,b の独立な変位を各糸に沿わせると共分散は a²uuᵀ+b²vvᵀ。二乗距離の期待値は a²+b² のままでも、最も広がる方向の標準偏差は max(a,b) を超えうる。√(a²+b²) なら角度によらず上から押さえられ、移動距離の見積もりに使える。横断辺数そのものの保証はない。[斜めの横糸での実験](https://github.com/lagmajin/raytracing-research/blob/a850f72/docs/aesthetic/bedroom-effects.md#follow-both-yarn-directions-on-a-sheared-chart)では、同じUVで第2軸を直交方向から実際のV方向へ変えると、DXRの影側平均が0.00082から0.02497に上がった。乱数は2個のまま。UVが実物の糸に沿うことが前提になる。
+
 [画面外に粗い三角形を2枚足した実験](https://github.com/lagmajin/raytracing-research/blob/69b21a7/docs/aesthetic/bedroom-effects.md#keep-dense-cloth-patches-from-being-diluted-by-a-coarse-extension)では、幅0.08 mmの帯300本に幅88 mmの帯を1本つなぐだけで、布全体の面積に対する辺の密度が下がり、自動上限が160辺から48辺に落ちた。局所的に高密度な面を選び、その中でつながった49面以上の領域についても内部の辺だけで密度を計算すると、上限が160辺に戻った。DXRの影側平均は0.00718→0.01978、手動160辺と線形画像が一致した。追加の連結探索は選んだ面だけで済むが、密度の高低が交互に現れて領域が分断されると拾えない可能性がある。
 
 同じ形状を何回も使うなら、接続表に加えて材質ごとの上限も保存できる。48〜256辺は48を引けば1バイトに収まる。[Bedroomの再利用試験](https://github.com/lagmajin/raytracing-research/blob/d38b2cc/docs/aesthetic/bedroom-effects.md#reuse-automatic-cloth-limits-across-renders)では追加データは検査用8バイト込みで9バイト。全体と局所の連結探索をどちらも省いたが、形状の照合や接続表の復元は必要だった。読み込みは4組平均843.78→836.63 msで、2組では遅くなった。ファイルが小さくても開く手間はあり、保存量はファイルシステムの確保量とも異なる。推定方法を変える場合は上限だけ別の版にすると、元の接続表を再生成せずに済む。
