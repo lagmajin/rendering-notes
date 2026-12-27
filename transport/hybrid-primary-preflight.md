@@ -51,3 +51,18 @@ RTX 4070 TiでCornell sceneを512×512に拡大し、1 spp、depth 5、同じsee
 この安全策では、不透明候補なら候補プリミティブの交差だけで済むが、透明候補ではその交差に加えて全体BVH探索も発生する。透明な面が多い条件では二重の仕事になり得る。計算量を減らす目的なら、透明面の割合と交差回数を別に測り、正しさを優先するfallbackが利益を失う条件も示す。
 
 しきい値付近では保存形式の精度も条件に含める。たとえば十進数 `0.35` はfloat32で約 `0.349999994` になり、doubleのしきい値 `0.35` と比較すると小さい。値を「同じ小数で書いた」ことだけで境界の分類が一致すると決めつけず、通常のBVH経路と候補経路が同じ補間、UV変換、しきい値比較を使うことを確認する。
+
+## 一次レイ数が減ってもハイブリッドが速いとは限らない
+
+画素ごとの一次交差をラスタ深度で置き換えると、回避した一次レイ本数は数えられる。しかし、ラスタのクリア、三角形走査、G-buffer書き込みと後続passの費用も払うため、レイ数だけから時間短縮は決まらない。
+
+RTX 4070 TiのD3D12 probeで、同じBLAS/TLAS、同じ画素中心、同じ固定面光源サンプルと影判定を使い、`scenes/triangles.rt` の三角形/quadを64×64と512×384で比較した。各modeを一度warm-upした後、別processで7組を交互順に実行した。時間区間はfull-primary側では一次RayQueryと影compute、hybrid側ではG-buffer clear/raster/transitionと影computeを含み、AS構築・PSO準備・readback・ファイル出力は除いた。
+
+| 画素数 | full-primary時間中央値 | raster-hybrid時間中央値 | ペア比 `full / hybrid` 中央値 | 一次RayQuery数 `full / hybrid` |
+|---:|---:|---:|---:|---:|
+| 64×64 | 0.008192 ms | 0.010240 ms | 0.727 | 4096 / 0 |
+| 512×384 | 0.030720 ms | 0.032768 ms | 0.939 | 196608 / 2 |
+
+両解像度で全primary RayQueryをほぼ省いた一方、hybridの時間中央値は長かった。小さい画面では固定ラスタ費用が目立ち、512×384でもこの単純な三角形sceneでは節約分を上回った。後者はhybridに0.053248 msの外れ値が一つあり、7組は小標本なので一般的な損益境界や高速化率とはみなさない。visibility TSVはbyte単位で一致し、PFM最大絶対差は64×64で2.98e-7、512×384で3.58e-7だった。これは限定した直接光probeの同一API内測定で、通常のpath tracerや他APIとの速度順位には一般化しない。
+
+再現コマンド、各process timestamp、paired ratio、PFM差分は[研究repositoryの測定ノート](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-hybrid-primary.md#same-device-full-primary-comparison)と[JSON](https://github.com/lagmajin/raytracing-research/blob/main/docs/measurements/dxr-hybrid-primary-64-512.json)を参照。
