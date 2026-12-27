@@ -40,6 +40,12 @@ CPU描画の一例では、256×256画素・128 spp・1 worker・チェッカー
 
 RTX 4070 Ti DXRでは同じMSE中央値が `5.574e-5` / `2.379e-6` になり、GPU dispatch中央値は0.300 / 0.967 ms。shared/filtered時間比平均3.229、paired seed bootstrap 95%区間 `[3.210,3.244]` で、MSEが約95.7%低い一方GPU時間は約3.23倍だった。乱数の理論的な2回削減は、全レンダーの高速化ではない。GPU時間はhardware `SampleLevel` とtexel `Load` を含む方式全体の比較で、命令ごとの原因分析は未実施。実素材、別GPU、時間ちらつきは未検証であり、既定動作にはしない。[実装・比較条件・再現方法](https://github.com/lagmajin/raytracing-research/blob/main/docs/game/stochastic-normal-render.md#共有選択の限定ベンチマーク)。
 
+## 限られたfootprintのwrap剰余を条件補正へ置けるか
+
+bilinearの周期wrapで、`frac(uv) * size - 0.5` をfloorした基底添字は `[-1, size-1]`。右または上の隣接texelを選んだ後も候補は `[-1, size]` に限られる。従って各軸で負なら `+size`、size以上なら `-size` と一度だけ条件補正すれば、moduloと同じ添字になる。sizeが1でも候補−1/0/1を全て0へ写す。これはこのfootprintの範囲に限った整数上の等価性であり、一般の整数wrapには使えない。
+
+DXRでは乱数から選ぶalbedo/normal texelの添字に条件補正を使い、RTX 4070 Tiで旧剰余版とPFMを比較した。32×32、64 spp、depth 2、5 seedでは全PFMがbyte一致。初回はsharedが0.991→0.379 msに見えたが再現せず、同じ5 seedの反復2回では旧版0.396/0.395 ms、新版0.395/0.396 msだった。filteredも両版とも0.313 ms。64×64ではshared 0.401/0.404 ms、128×128では0.457/0.459 ms（各1回）。この範囲では条件補正の速度向上は測定できず、前の比較で報告した約3.23倍のshared/filtered時間比も再現しなかった。短いdispatchの時間揺らぎが大きいため、初回の約62%短縮を採用判断や一般的な高速化として扱わない。DXIL命令列と帯域は未確認。[比較条件](https://github.com/lagmajin/raytracing-research/blob/main/docs/game/stochastic-normal-render.md#dxrのテクスチャ添字wrap)。
+
 ## 未検証と参考
 
 この数値例は理論上の離散フィルタで、特定GPUの実測ではない。有限精度での補間、異方性、時間方向のちらつき、実シーンの誤差、デノイズ後の画質と固定時間性能は別に測る。既存の法線分布の近似については[粗さのノート](roughness.md)も参照。
