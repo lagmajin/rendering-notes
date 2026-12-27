@@ -100,7 +100,7 @@
 
 ### 物理計算
 
-[圧力投影と粒子往復後の発散・APICの勾配補正](physics/parcel-divergence.md)・[降伏流体の深さ積分と盛り上がりの検証](physics/yield-leveling.md)・[降伏による停止と円管流の検算](physics/yield-leveling.md#低速で発散する見かけ粘度を経由せずに止める)
+[圧力投影と粒子往復後の発散・APICの勾配補正と二次Bスプライン](physics/parcel-divergence.md)・[降伏流体の深さ積分と盛り上がりの検証](physics/yield-leveling.md)・[降伏による停止と円管流の検算](physics/yield-leveling.md#低速で発散する見かけ粘度を経由せずに止める)
 
 | 分野 | ノート |
 |---|---|
