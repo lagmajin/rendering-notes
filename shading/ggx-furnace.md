@@ -67,6 +67,8 @@ v = 1 で先ほどの値に戻り、v → 0 では約 0.61371 に近づく。余
 
 関連資料は [Sampling Visible GGX Normals with Spherical Caps](https://cdrdv2-public.intel.com/782052/sampling-visible-ggx-normals.pdf)。
 
+薄い葉の反射と透過を確率で選ぶ場合、反射用の可視法線の混合率を透過側に残すと、余弦分布を前提に簡略化した重みと一致しない。葉の両側に毎回1本ずつ継続レイを出す案に対し、確率で片側だけ選ぶと分岐時の継続候補は2本から1本に減る。ただし分散が増えうる。[逆光の葉の検証](https://github.com/lagmajin/raytracing-research/blob/d13235d/docs/aesthetic/grey-room.md#upholstery-satin-wood-and-leaf-transmission-default-comparison)では、透過時だけ混合率をゼロに戻すと緑の平均がCPUで0.475から0.438に変わり、DXRの0.440に近づいた。24×24、256 sppの比較で、葉の分光特性の実測ではない。
+
 ## 粗さの異なる場所で混合率を共有すると何が変わるか
 
 可視法線 (VNDF) と余弦の混合率 w を画面全体で一つにすると、平均的な分散×費用は小さくできても、各材質領域の最適値とは合わないことがある。
