@@ -55,3 +55,11 @@
 - ここで示したのは振幅則と到達時刻の整合だけで、実際の音の聴感比較はしていない。
 
 参考　[Morse & Ingard, Theoretical Acoustics](https://press.princeton.edu/books/paperback/9780691024011/theoretical-acoustics) ／ [Taflove & Hagness, Computational Electrodynamics](https://us.artechhouse.com/Computational-Electrodynamics-Third-Edition-P1668.aspx) ／ [PyroLab](https://github.com/lagmajin/PyroLab)
+
+## 剛壁の検算から端の回折へ
+
+圧力解放面では圧力の鏡像の符号は負だが、剛壁では正になる。格子の面にぴったり合わせた剛壁なら、圧力の法線微分をゼロにするため、面の向こうの隣接値を手前の値に置換する。全域を先に更新した場合は、隣り合う二セルの旧圧力差に (cΔt/Δx)² を掛け、一方に加えて他方から引けばよい。
+
+同じ格子の自由空間で直接波と鏡像位置の波を同時に記録すれば、無限剛壁の検算用に鏡像だけの計算を別に走らせる必要がない。例えば平面 x=5 cm、波源 x=0、観測 x=−2 cm なら、自由空間の x=12 cm にも観測点を置く。剛壁側の圧力から自由空間の −2 cm の値を引けば、12 cm の値に一致するはず。壁あり・直接波・鏡像の3回から2回へ、理論上の全域更新数は約33%減。対称な格子配置と、外周反射の戻る前の時間窓が必要。
+
+この一致は境界処理の検査であり、両方に共通する数値分散の検査にはならない。壁を途中で切ったとき、遮蔽側で圧力が生じることも確認し、格子幅と刻みを一緒に半減した差を別に測る。[3D音響FDTDの離散化](https://www.acoustics.ed.ac.uk/wp-content/uploads/AMT_MSc_FinalProjects/2010__Webb__AMT_MSc_FinalProject_FDTDCuda3D.pdf#page=52)も参照。
