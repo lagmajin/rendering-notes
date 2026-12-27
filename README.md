@@ -31,7 +31,7 @@
 | 光輸送 | [遮蔽物ごとの可視率を掛けられるか](transport/overlapping-visibility.md) |
 | 光輸送 | [可視性マスクの余裕は何フレーム使えるか](transport/temporal-visibility-margin.md) |
 | 光輸送 | [零初期化した誘導場はいつ全方向を選べるか](transport/jacobi-guide-support.md) |
-| 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md)・[影の履歴を確率に直す](transport/shadow-roulette.md#影の履歴を確率に直す)・[影の予測と定数の比較](transport/shadow-roulette.md#影の予測はいつ定数より有利か)・[光源と影レイの終点誤差](transport/shadow-roulette.md#影レイの終点を少し縮めても光源に当たるのはなぜか)・[終端と空領域でのレイ省略](transport/shadow-roulette.md#最後の反射レイは光源の抽選で代用できるか) |
+| 光輸送 | [影レイを確率で省くと、誤差とレイ数はどう変わる？](transport/shadow-roulette.md)・[影の矩形を束ねると何が減るか](transport/shadow-roulette.md#影の矩形を束ねると何が減るか)・[影の履歴を確率に直す](transport/shadow-roulette.md#影の履歴を確率に直す)・[影の予測と定数の比較](transport/shadow-roulette.md#影の予測はいつ定数より有利か)・[光源と影レイの終点誤差](transport/shadow-roulette.md#影レイの終点を少し縮めても光源に当たるのはなぜか)・[終端と空領域でのレイ省略](transport/shadow-roulette.md#最後の反射レイは光源の抽選で代用できるか) |
 | 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md) |
 | 光輸送 | [影を調べる前に、直接光の寄与をどこまで抑えられる？](transport/shadow-contribution-bound.md) |
 | 光輸送 | [高さ上界と空の XZ 格子で影判定を省ける条件](transport/shadow-empty-prefix.md) |
