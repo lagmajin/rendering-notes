@@ -14,6 +14,8 @@
 
 [方位平均で失われる配光](optics/photometric-area-emitter.md#方位を平均すると何が失われるか)
 
+[無吸収ガラス板の二つの界面](optics/photometric-area-emitter.md#無吸収ガラス板の二つの界面をどうまとめるか)
+
 [点スポットの投影テクスチャと中心の標本](optics/photometric-area-emitter.md#点スポットの投影テクスチャでは中心を標本に置けるか)
 
 [フィラメントの再交差と光束](optics/photometric-area-emitter.md#巻いたフィラメントの再交差を省いてよいか)
