@@ -73,7 +73,7 @@
 | 光輸送 | [フォトンの射出範囲を絞ると何を節約できるか](transport/photon-footprint.md) |
 | 光輸送 | [多重散乱のオクターブ近似を足すと、見た目はどれだけ変わる？](transport/multiple-scattering.md)・[乳白球の分光輸送](transport/multiple-scattering.md#乳白球の分光輸送) |
 | 光輸送 | [海辺の霞を描くとき、何を重ねると二重に数える？](transport/atmosphere.md) |
-| 光輸送 | [明るい方向にレイを増やすとき、なぜ学習値も確率で割るのか？](transport/path-guiding.md) |
+| 光輸送 | [明るい方向にレイを増やすとき、なぜ学習値も確率で割るのか？](transport/path-guiding.md)・[塗膜の選択率を共有する](transport/path-guiding.md#塗膜を選ぶ確率は何回予測するか) |
 | 光輸送 | [間接光の経路を隣の画素につなぐと、なぜ距離の補正が要るのか？](transport/reconnect-gi.md)・[鏡とガラスの経路](transport/reconnect-gi.md#鏡やガラスでも隣の経路をつなげるか)・[間接光の半精度化](transport/reconnect-gi.md#半精度にすると履歴全体も半分になるか)・[視点の移動方向と再利用](transport/reconnect-gi.md#視点を同じ距離だけ動かせば同じだけ再利用できるか) |
 | 光輸送 | [間接光を近くの点で共有すると、どこから損になる？](transport/surface-probes.md) |
 | 光輸送 | [標本数と画素内サンプリング](transport/sampling.md)・[二枚の試し描き](transport/sampling.md#二枚の試し描きから何を見積もれるか)・[光源の行を区切る](transport/sampling.md#光源の行をどこで区切るか)・[規則格子が市松模様を見落とすとき](transport/sampling.md#規則格子が市松模様を見落とすとき)・[器具変更と抽選](transport/sampling.md#器具を追加したら抽選表を見直す)・[瓶の反射と画素配分](transport/sampling.md#細い鏡面像を追う計算はどこに配るか)・[交点別の抽選費](transport/sampling.md#初回交点で抽選表を切り替える費用)・[光源抽選と時間](transport/sampling.md#同時間の改善は光源抽選だけの効果か)・[分割描画の重み](transport/sampling.md#gpuの描画を分割したら何を足すか)・[ノート内の案内](transport/sampling.md#このノートの案内)・[遮蔽物の再投影](transport/sampling.md#カメラが動いたら遮蔽物を再投影できるか)・[遮蔽物候補の画素間共有](transport/sampling.md#遮蔽物の候補を隣の画素に渡すには)・[遮蔽物の再利用](transport/sampling.md#前に影を落とした三角形で次の探索を省けるか)・[光路の生存判定](transport/sampling.md#光路の生存判定を対にすると何が減るか)・[画素内の対偶](transport/sampling.md#画素内の対偶サンプルはどこで効くか)・[符号付きフィルタ](transport/sampling.md#負の領域を持つフィルタでも鏡映は有利か) |
