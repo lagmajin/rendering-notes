@@ -92,7 +92,7 @@
 |---|---|
 | 画像処理 | [相関の山を補間しても、静止点が動くのはなぜか](image-processing/correlation-anchor.md) |
 | 画像処理 | [切り抜きの面積が合っていても、なぜ合成で縁が目立つのか](image-processing/matte-metrics.md)・[二つの推定をどこで混ぜるか](image-processing/matte-metrics.md#二つの推定をどこで混ぜるか)・[輪郭の再推論とタイルの余白](image-processing/matte-metrics.md#輪郭の再推論とタイルの余白) |
-| 画像処理 | [動画の修正後、どこまで再計算すればよいか](image-processing/temporal-recompute.md)・[履歴の打ち切りと時間差分の落とし穴](image-processing/temporal-recompute.md#履歴の打ち切りと時間差分の落とし穴)・[逆向きワープの更新範囲](image-processing/temporal-recompute.md#逆向きワープの更新範囲)・[再帰状態をどこに置くか](image-processing/temporal-recompute.md#再帰状態をどこに置くか)・[画像の型変換を転送のどちら側で行うか](image-processing/temporal-recompute.md#画像の型変換を転送のどちら側で行うか)・[内部解像度と状態容量](image-processing/temporal-recompute.md#内部解像度を半分にすると状態も四分の一になるか)・[マスクの差分容量](image-processing/temporal-recompute.md#マスクの差分は何バイトになるか) |
+| 画像処理 | [動画の修正後、どこまで再計算すればよいか](image-processing/temporal-recompute.md)・[履歴の打ち切りと時間差分の落とし穴](image-processing/temporal-recompute.md#履歴の打ち切りと時間差分の落とし穴)・[逆向きワープの更新範囲](image-processing/temporal-recompute.md#逆向きワープの更新範囲)・[再帰状態をどこに置くか](image-processing/temporal-recompute.md#再帰状態をどこに置くか)・[画像の型変換を転送のどちら側で行うか](image-processing/temporal-recompute.md#画像の型変換を転送のどちら側で行うか)・[内部解像度と状態容量](image-processing/temporal-recompute.md#内部解像度を半分にすると状態も四分の一になるか)・[マスクの差分容量](image-processing/temporal-recompute.md#マスクの差分は何バイトになるか)・[視差で開いた穴の動き](image-processing/temporal-recompute.md#視差で開いた穴の動きをどこで測るか) |
 | 画像処理 | [追加5本を近傍と履歴にどう分ける？](image-processing/history-budget.md) |
 | 画像処理 | [GPU ベンチマークの誤差表示をどう確かめる？](image-processing/gpu-metric-reporting.md) |
 | 画像処理 | [ウェーブレットの基底を選ぶ点数を、そのまま画質比較に使えるか](image-processing/wavelet-distortion.md) |
