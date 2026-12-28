@@ -90,6 +90,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 画像処理 | [動画の修正後、どこまで再計算すればよいか](image-processing/temporal-recompute.md) |
 | 画像処理 | [追加5本を近傍と履歴にどう分ける？](image-processing/history-budget.md) |
 | 画像処理 | [GPU ベンチマークの誤差表示をどう確かめる？](image-processing/gpu-metric-reporting.md) |
 | 画像処理 | [ウェーブレットの基底を選ぶ点数を、そのまま画質比較に使えるか](image-processing/wavelet-distortion.md) |
