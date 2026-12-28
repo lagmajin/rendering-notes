@@ -47,7 +47,7 @@
 | 光輸送 | [光源の重要度で経路を打ち切ると何が変わる？](transport/guided-roulette.md)・[深度と局所誤差](transport/guided-roulette.md#全画面で小さい打ち切り誤差をどう見つけるか)・[室内の経路削減](transport/guided-roulette.md#毛束を追加した室内でレイは何本減るか)・[間接光の間引き](transport/guided-roulette.md#直接照明の標本数を保って間接光だけ減らせるか)・[影レイと時間](transport/guided-roulette.md#影レイをさらに減らすと速くなるか)・[反射率と標本配分](transport/guided-roulette.md#反射率で間接光の標本を配れるか)・[予備描画の費用](transport/guided-roulette.md#予備描画の費用を何回で回収できるか)・[予備画像を1枚に減らす](transport/guided-roulette.md#予備画像を1枚に減らせるか)・[GPU内での配分](transport/guided-roulette.md#予備画像をgpu内に残すと何が省けるか) |
 | 光輸送 | [影を調べる前に、直接光の寄与をどこまで抑えられる？](transport/shadow-contribution-bound.md) |
 | 光輸送 | [高さ上界と空の XZ 格子で影判定を省ける条件](transport/shadow-empty-prefix.md) |
-| 光輸送 | [BVH の箱を量子化するとき、交差を取りこぼさないには？](transport/quantized-bvh.md)・[レイのまとまり予測](transport/quantized-bvh.md#直前の束で節の共有を予測できるか)・[一次レイ4本の充足率](transport/quantized-bvh.md#一次レイを4本束ねる余地はどれだけあるか)・[最近の候補だけ再交差する落とし穴](transport/quantized-bvh.md#最も近い候補だけ倍精度で調べ直せば十分か) |
+| 光輸送 | [BVH の箱を量子化するとき、交差を取りこぼさないには？](transport/quantized-bvh.md)・[葉の圧縮](transport/quantized-bvh.md#葉の外積を保存する価値はあるか)・[レイのまとまり予測](transport/quantized-bvh.md#直前の束で節の共有を予測できるか)・[一次レイ4本の充足率](transport/quantized-bvh.md#一次レイを4本束ねる余地はどれだけあるか)・[最近の候補だけ再交差する落とし穴](transport/quantized-bvh.md#最も近い候補だけ倍精度で調べ直せば十分か) |
 | 光輸送 | [BVH構築時に境界をキャッシュする時間・メモリ交換](transport/bvh-build-cache.md)・[分割描画でのシーン再利用](transport/bvh-build-cache.md#分割描画で同じシーンを何回読み込むか) |
 | 光輸送 | [空のビンをまたぐ分割候補](transport/quantized-bvh.md#空のビンをまたぐ分割候補は何回調べるか)・[葉の移動と丸めの余白](transport/quantized-bvh.md#葉だけを動かすと丸めの余白が積み重なるか) |
 | 光輸送 | [動く形状の検査を記録して経路を再利用する](transport/temporal-visibility-margin.md#動く形状に当たらなかった経路を保存してよいか)・[遠くの小さな球に接線で当たったように見える理由](transport/small-sphere-intersection.md) |
