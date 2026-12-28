@@ -323,6 +323,7 @@
 | 画像処理 | [同じ出力サイズで、輪郭の階段を減らすには？](image-processing/supersample.md) |
 | 画像処理 | [ヘッドレスのキャプチャを両 API で比べるとき、何を揃える？](image-processing/headless-capture.md) |
 | 画像処理 | [炎をアニメ調にするには？](image-processing/anime-look.md) |
+| 画像処理 | [5×5の膨張は何回の比較で済むか](image-processing/rectangular-morphology.md) |
 | 画像処理 | [発光する噴流の中心線を、画像からどう測る？](image-processing/plume-centerline.md) |
 | 画像処理 | [3×3の中央値は列ごとの順序を使い回せるか](image-processing/median-nine.md) |
 | 画像処理 | [動画マスクを4枚ごとに推論すると何枚省けるか](image-processing/sparse-mask.md) |
