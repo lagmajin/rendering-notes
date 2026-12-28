@@ -100,3 +100,9 @@ GPU が次のパスを描く間に CPU が前の画像を加算できれば、�
 [室内の3回連続描画](https://github.com/lagmajin/raytracing-research/blob/e1ad007/docs/aesthetic/grey-room.md#resident-geometry-and-pipelined-setup) で、RTX 4070 Ti、起動から終了まで各4回の中央値を測った。材質画像の読み込みと形状の準備を重ね、DXR では CPU 集計も並行させた条件で、専用キュー追加前後は DXR 1159 → 1178 ms、Vulkan 3024 → 3197 ms。各方式内で画像は一致した。DXR は3回読み戻して平均し、Vulkan は最後の1回だけ読み戻す。試行数が少なく、時間差を同期費だけに帰属できない。
 
 一方で Vulkan の直接照明では CPU 側で交差判定をしないため、CPU BVH の構築を起動ごとに1回から0回にできた。デバイス初期化と入力の並行化も含めて単発の中央値は2990 → 2142 ms。CPU 参照画像との照合を行う経路ではこの省略はできない。
+
+## 描画先も二重化するとどの待ちを外せるか
+
+コピー n の完了で GPU 画像 n を解放し、CPU 加算 n の完了で読み戻し先 n を解放する。二つの条件を分けると、CPU 加算 n を待たずに同じ GPU 画像への描画 n+2 を開始できる。ただしコピー n+2 は加算 n の完了を待つ。フルHDの float4 では GPU 側の追加画像が 31.64 MiB。転送量は変わらず、32回なら合計 1012.5 MiB になる。
+
+[実機での比較](https://github.com/lagmajin/raytracing-research/blob/bd6923b/docs/aesthetic/grey-room.md#double-buffered-frame-transfers) は RTX 4070 Ti、全画像を転送して順番に平均、各4回の中央値。専用キューで描画先1枚から2枚にすると、起動と保存込みで DXR 32回×1 spp は 1624 → 1560 ms（3.9%減）、Vulkan 8回×各灯2点は 4553 → 4296 ms（5.7%減）。各条件内で出力バイトは一致した。GPU 上の同時実行率は未測定。DXR 8回×4 spp では通常キューで CPU 加算だけを重ねた方が約5 ms短く、常に二重化が有利とは言えない。
