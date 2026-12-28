@@ -245,7 +245,7 @@
 | 音響 | [中央パンを通すたびに音量が下がるのはなぜか](acoustics/routing-gain.md) |
 | 音響 | [岩場の波音に残響を足すとき、何を響かせる？](acoustics/rock-return.md)・[岩の形から反射経路を求めるには](acoustics/rock-return.md#岩の形から反射経路を求めるには) |
 | 音響 | [合成した波音の低音は強すぎるか？](acoustics/surf-spectrum.md)・[滝と波の音量とフレーム数](acoustics/surf-spectrum.md#滝と波で映像のフレーム数を変えても同じ強さで鳴らせるか) |
-| 音響 | [流体の場から作った音は、映像の炎の明るさに追従するか？](acoustics/fire-loudness-sync.md) |
+| 音響 | [流体の場から作った音は、映像の炎の明るさに追従するか？](acoustics/fire-loudness-sync.md)・[帯域からの映像同期](acoustics/fire-loudness-sync.md#音の立ち上がりを映像の何秒に置くか) |
 | 音響 | [フィールド駆動の音合成に、波動方程式を解く価値はあるか？](acoustics/wave-equation-or-source-model.md)・[剛壁の検算と回折](acoustics/wave-equation-or-source-model.md#剛壁の検算から端の回折へ) |
 
 ### シェーディング
