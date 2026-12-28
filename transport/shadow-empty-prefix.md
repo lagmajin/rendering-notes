@@ -141,3 +141,9 @@ end-to-end の小対数パイロットで、固定光路・process bootstrap の
 - 公開実装・条件・再現: [lagmajin/raytracing-research `docs/clear-segments-roof.md`](https://github.com/lagmajin/raytracing-research/blob/68a11b5a26d7213b1ea54f6ac1d581d85ec1fdac/docs/clear-segments-roof.md)（コミット `68a11b5`）
 - 内部研究 Issue #3（画素値不変の高速化と既存最適化の併用）: <https://github.com/lagmajin/raytracing-research/issues/3#issuecomment-8063145437>
 - 関連: 本ノートの GPU 監査・損益分岐・距離逆転・局所/方向別高さ上界の節、[影レイ確率省略](shadow-roulette.md)、[可視性制御変量](visibility-control-variate.md)、[光源選択コスト](light-selection-cost.md)、[wavefront のキュー](wavefront.md)、[再利用コスト](../image-processing/reuse-cost.md)、[空の煙区間](../physics/empty-bricks.md)。
+
+## 影を遮る板の探索費は何枚で戻るか
+
+面光源と受光点を結ぶ線分が、不透明な長方形の内側を横切れば、他の遮蔽物を探索せずに寄与をゼロにできる。隣り合う三角形の外接矩形だけを使うと穴を塞ぐ危険がある。対角線の両端を共有し、残る二頂点が別々の角を埋めることを調べる。板厚による交点のずれは傾きの絶対値と厚みの積で見積もり、縁や平行に近い線分は通常探索に戻す。丸め誤差やハードウェアの交差規則まで証明したものではない。
+
+[室内の比較](https://github.com/lagmajin/raytracing-research/blob/75933ef/docs/room-panels.md)では RTX 4070 Ti の Vulkan、静止フルHD換算4 sppで、板の判定と実行順などを合わせた変更で台所は6.699→5.965 ms。板の探索34.19 msだけなら約47枚で回収できる。一方、板が見つからない浴室は3.937→4.461 msで、何枚描いても回収できない。いずれも比較画像の線形HDRは一致した。選択試験まで含める場合は[試験の償却](hybrid-primary-preflight.md#選ぶ時間を何枚で取り戻せるか)も別に考える。
