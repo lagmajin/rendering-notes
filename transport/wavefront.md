@@ -163,3 +163,11 @@ AS親rangeのCPU recording時間は32.78 ms、子rangeBLAS平均61.3 µs（2回�
 
 
 同じDXR ablationの raw rowsにある初回AS GPU timestampは、RTX 4070 TiでCornell 64²/256²/512²の各5 seed中央値が約0.16–0.18 ms、36灯sceneでは約0.20–0.23 msだった。modeを変えても値は近く、画面解像度にもほぼ依存しない。これは一process一回の構築時間で、resident traversalの反復時間とは別である。小さいray workloadではAS buildをdispatch計時へ混ぜず、初回費用と常駐費用を分けるのがよい。ただし2 scene・5 seedの観察であり、AS構築方式の優劣は示していない。[全条件とtimestamp](https://github.com/lagmajin/raytracing-research/blob/main/docs/dxr-shadow-stage-ablation.md#rtx-4070-ti-での再測定)
+
+## 未収束画素の圧縮だけで何秒減ったか
+
+近傍の分散で終了判定を変えると、画素ごとの標本数も変わる。そこで同じ判定から、全画面を起動して対象外を抜ける方式と、8×8のグループごとに未収束画素を詰めて間接実行する方式を作る。乱数は元の画素番号から生成する。直前の平均と分散は選別中に上書きせず、全グループの選別終了後に次の標本を生成する。
+
+[室内シーンの比較条件](https://github.com/lagmajin/raytracing-research/blob/e6e482e/docs/aesthetic/grey-room.md#variance-guard-and-active-pixel-dispatch) は RTX 4070 Ti、1920×1080、各3回の中央値。起動と保存を含め、DXR のしきい値 0.18 では 2083 → 1871 ms（10.2%減）、Vulkan の 0.26 では 5964 → 5709 ms（4.3%減）。同一条件内では画素の評価回数も画像バイト列も一致した。両 API 間の優劣は比較できない。
+
+選別は依然として全画面分必要で、リスト書き込み、同期、最後の行の空きスレッドが増える。Vulkan のしきい値 0.08 では平均12.97回（上限16回）を評価し、7112 → 7176 ms と短縮できなかった。試行数が少なく、分岐の偏りや経路ごとの負荷もあるため、損益分岐点は未確定。[GPU 平均と適応停止](../shading/frame-in-flight.md#最後の画像だけを読み戻せば速くなるか)も参照。
