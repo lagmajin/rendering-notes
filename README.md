@@ -67,7 +67,7 @@
 | 光輸送 | [光源の選択を精密にすると、同じ時間で画像の誤差は減る？](transport/light-selection-cost.md)・[黒色の面光源で影レイを省く](transport/light-selection-cost.md#黒色の面光源を選んだとき影レイを省けるか)・[透明な発光面と影リンク](transport/light-selection-cost.md#透明な発光面と影リンクを同時に判定するには)・[未指定光源のリンク表](transport/light-selection-cost.md#リンクの指定がない光源にもビットが必要か) |
 | 光輸送 | [多数の点光源から一本だけ影を調べてよい理由は？](transport/reservoir-di.md) |
 | 光輸送 | [GPU で光源候補や経路キューを共有すると何が減る？](transport/wavefront.md)・[未収束画素の圧縮](transport/wavefront.md#未収束画素の圧縮だけで何秒減ったか)・[CPU のパケットと GPU のキュー](transport/wavefront.md#cpu-のパケットと-gpu-のキューは同じ最適化ではない)・[画素内の標本を分担する](transport/wavefront.md#同じ画素の標本を複数スレッドに分けると何が減るか)・[影レイの空き枠](transport/wavefront.md#影レイを画素ごとにまとめると何枠余るか) |
-| 光輸送 | [同じ陰影のレイを並べ替えれば、描画は必ず速くなるか？](transport/shader-reordering.md)・[シーンに応じた特殊化](transport/shader-reordering.md#レイの順序を保ったまま分岐を減らせるか) |
+| 光輸送 | [同じ陰影のレイを並べ替えれば、描画は必ず速くなるか？](transport/shader-reordering.md)・[シーンに応じた特殊化](transport/shader-reordering.md#レイの順序を保ったまま分岐を減らせるか)・[パイプラインの保存](transport/shader-reordering.md#パイプラインを保存すれば再起動が速くなるか) |
 | 光輸送 | [大きなOBJを面の順序を保って並列に読む](transport/parallel-obj.md) |
 | 光輸送 | [小さな発光球を直接狙うと、何回の空振りを省けるか？](transport/sphere-light-mis.md) |
 | 光輸送 | [フォトンの射出範囲を絞ると何を節約できるか](transport/photon-footprint.md) |
