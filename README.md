@@ -270,7 +270,7 @@
 | シェーディング | [CPU を GPU より先に進めるとき、何をフレームごとに分ける？](shading/frame-in-flight.md)・[最大標本の除外](shading/frame-in-flight.md#最も明るい標本を除くと何がわかるか)・[休止画素の再評価](shading/frame-in-flight.md#休止した画素をいつ再評価するか)・[補正量と追加標本](shading/frame-in-flight.md#デノイズの補正量で追加標本を配れるか)・[木目と織り目の評価](shading/frame-in-flight.md#木目を残せたかどう測るか)・[高輝度外れ値と平滑化](shading/frame-in-flight.md#分散が大きいほど隣の色を混ぜてよいか)・[GPU平均と適応停止](shading/frame-in-flight.md#最後の画像だけを読み戻せば速くなるか)・[描画先の二重化](shading/frame-in-flight.md#描画先も二重化するとどの待ちを外せるか)・[転送元の再利用と専用キュー](shading/frame-in-flight.md#転送先だけを増やしてもコピー専用キューが効かないのはなぜか)・[画像加算と次の描画](shading/frame-in-flight.md#読み戻した画像の加算を次の描画に重ねると速くなるか)・[別キューへの読み戻し](shading/frame-in-flight.md#読み戻しを別キューへ移すと何が重なるか)・[先行枠と保存待ち](shading/frame-in-flight.md#先行する枠を増やすと保存待ちは消えるか)・[並列保存と画像の複製](shading/frame-in-flight.md#並列保存で画像の複製を省くには)・[画面提示の省略](shading/frame-in-flight.md#オフライン出力で画面提示を省く条件) |
 | シェーディング | [解析的な球と床で映り込みを描くとき、反射ベクトルの向きはどっち？](shading/analytic-reflections.md) |
 | シェーディング | [ソフトウェアパストレースで夕景をアップレーティングするとき、何を揃える？](shading/path-traced-cinematic.md) |
-| シェーディング | [シェーダーにシーンを直書きせず、Houdini/Blender クラスの CG を扱うには？](shading/generic-renderer-architecture.md) |
+| シェーディング | [シェーダーにシーンを直書きせず、Houdini/Blender クラスの CG を扱うには？](shading/generic-renderer-architecture.md)・[CPUのタイル取得](shading/generic-renderer-architecture.md#cpuのタイル取得を何枚ずつにするか) |
 | シェーディング | [SEM 風の見た目を上げるとき、どの効果がどれだけ効く？](shading/sem-quality.md) |
 | シェーディング | [曲げた梁の曲がりを、色でどう読む？](shading/curvature-color.md) |
 | シェーディング | [岩の割れ目が黒い線に見えるのはなぜ？](shading/rock-seams.md) |
