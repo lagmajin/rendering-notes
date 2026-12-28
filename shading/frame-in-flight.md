@@ -164,3 +164,11 @@ GPU処理、読み戻しを待つ時間、表示要求、実際の走査は別�
 [RTX 4070 Tiの実測](https://github.com/lagmajin/raytracing-research/blob/36b89f2/docs/interior-bvh.md)では、1 sppのDXRでカメラ移動と読み戻しの往復が台所で毎秒118回、別測定の固定視点で表示要求は毎秒59回だった。浴室では表示要求が毎秒176回でも実機は60 Hz。[Presentの仕様](https://learn.microsoft.com/en-us/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-present)上、同期間隔0では途中のフレームが表示されない場合がある。
 
 もう一つの転送は静的な入力にある。Vulkanで頂点・三角形情報・材質・テクスチャを初回だけDEVICE_LOCALに転送したところ、浴室のGPU処理が平均686→34 ms、台所で412→122 msに短縮した。各2回、初期転送を除き、PFMは一致。実際のPCIe転送量は測っていない。VRAMの余裕やメモリの共有方式が違う機器でも同じ効果が出るとは限らない。[NVIDIAのメモリ選択と同期の解説](https://developer.nvidia.com/blog/vulkan-dos-donts/)も参照。
+
+## 再投影の履歴を残すと転送はどれだけ減るか
+
+カメラを動かしているとき、前フレームの結果を使うために毎回 CPU に画像を戻す必要はあるだろうか。前の色と標本数、法線と深度を GPU に保持すれば、現在の表面を前のカメラに投影して対応を調べられる。画面外や深度・法線が合わない点では履歴を捨てる。鏡像や移動物体は表面だけでは対応を決められない。
+
+1920×1080 で各組を float4 として二重化すると、履歴だけで 126.56 MiB を使う。対して毎回 float4 の完成画像を読み戻す方式から、100 枚のうち最後だけを読む方式に変えると、画像転送は 3,317,760,000 → 33,177,600 バイトで 99% 減る。履歴を GPU に置いても毎回保存するなら、この削減はない。GPU 内の履歴読み書きも残る。
+
+[実験条件と結果](https://github.com/lagmajin/raytracing-research/blob/3346292/experiments/renderer-performance/live_temporal.md) では、両方とも GPU 履歴を使い、移動中 100 枚だけ読み戻しの有無を変えた。RTX 4070 Ti の Vulkan で Kitchen の処理速度は 76.9 → 107.3 fps。16.67 ms を超えた処理は 11 → 0 回。別走行で GPU の描画時間自体も揺れており、差のすべてを転送には帰せない。画面提示と外部デノイズも計測外である。
