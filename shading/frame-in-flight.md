@@ -156,3 +156,11 @@ RTX 4070 Ti、フルHD、同じ上限で1回判定と比較。Bedroom の DXR �
 最大を除くと暗くなることだけでは誤った光路と判定できない。窓の像をまれに拾う反射でも同じことが起きる。近くに同様の明るさが持続する画素があるかを調べ、補正は最終画像に限定した。元の標本平均と分散には戻さない。
 
 実際に近傍分散と細部の補正も併用した比較では、室内の一例で表示上の明点が 33 から 27 画素に減る一方、線形 RGB の RMSE は 0.013813 から 0.013861 に増えた。明るすぎる側だけの改善と、暗くしすぎた分を含む全体の誤差は分けて測りたい。 [実測条件と比較表](https://github.com/lagmajin/raytracing-research/blob/f3f93f91adceac6ca94b2234a846c2f5fc5d160c/docs/aesthetic/grey-room.md#detail-preserving-hdr-resolve)
+
+## 描画が毎秒100回なら画面も100回更新されるか
+
+GPU処理、読み戻しを待つ時間、表示要求、実際の走査は別々に測る。1920×1080のRGBA32Fを毎回読み戻すと1枚33,177,600 B、毎秒100枚なら約3.32 GB/sを要する。表示変換をGPUで行い直接バックバッファへ描けば、この画像の読み戻しは0 Bになる。代わりに画面全体の描画と表示キューの待ちが加わる。初期転送、時刻やカウンタの小さなコピーは残る。
+
+[RTX 4070 Tiの実測](https://github.com/lagmajin/raytracing-research/blob/36b89f2/docs/interior-bvh.md)では、1 sppのDXRでカメラ移動と読み戻しの往復が台所で毎秒118回、別測定の固定視点で表示要求は毎秒59回だった。浴室では表示要求が毎秒176回でも実機は60 Hz。[Presentの仕様](https://learn.microsoft.com/en-us/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-present)上、同期間隔0では途中のフレームが表示されない場合がある。
+
+もう一つの転送は静的な入力にある。Vulkanで頂点・三角形情報・材質・テクスチャを初回だけDEVICE_LOCALに転送したところ、浴室のGPU処理が平均686→34 ms、台所で412→122 msに短縮した。各2回、初期転送を除き、PFMは一致。実際のPCIe転送量は測っていない。VRAMの余裕やメモリの共有方式が違う機器でも同じ効果が出るとは限らない。[NVIDIAのメモリ選択と同期の解説](https://developer.nvidia.com/blog/vulkan-dos-donts/)も参照。
