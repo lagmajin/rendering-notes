@@ -90,6 +90,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 画像処理 | [相関の山を補間しても、静止点が動くのはなぜか](image-processing/correlation-anchor.md) |
 | 画像処理 | [切り抜きの面積が合っていても、なぜ合成で縁が目立つのか](image-processing/matte-metrics.md) |
 | 画像処理 | [動画の修正後、どこまで再計算すればよいか](image-processing/temporal-recompute.md) |
 | 画像処理 | [追加5本を近傍と履歴にどう分ける？](image-processing/history-budget.md) |
