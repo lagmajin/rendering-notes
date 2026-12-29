@@ -285,3 +285,9 @@ AS親rangeのCPU recording時間は32.78 ms、子rangeBLAS平均61.3 µs（2回�
 グループ同期は残る。[実測](https://github.com/lagmajin/raytracing-research/blob/fb9ad12/docs/junkshop-studio.md)
 ではRTX 4070 Ti、フルHD、12標本上限のVulkanで集約単独404 ms（1回）、通常中央値343 ms
 （5回）。画素一致でも時間短縮は未確認。発行命令数とGPU待ち時間の分解は今後の課題。
+
+## 影キューを省くとどれだけ軽くなるか
+
+1 バウンスで最大 1 本の影を調べる場合、材質段で直接可視性を判定すれば、起点と最大距離、方向、重みの float4 計 3 個を別段へ渡す必要がない。影 1 本あたり書き込み 48 B と読み出し 48 B、計 96 B の論理アクセスを省ける。実際の DRAM 転送量はキャッシュに依存する。深度 4、上限 12 spp で交差・材質・影を毎回起動するなら、主要 Dispatch は 144 回から 96 回に減る。影の交差計算自体は残り、材質段で保持する値は増え得る。
+
+[実験](https://github.com/lagmajin/raytracing-research/blob/ce36c9a/docs/junkshop-studio.md#影段の軽量化と実行待ち)では RTX 4070 Ti、フル HD、常駐 10 枚の低負荷時中央値が Vulkan で 263.33 → 236.36 ms、DXR で 233.66 → 239.03 ms。最終画像は同じでも Vulkan の最大値は 304.44 → 336.63 ms に増えた。同じ統合版でも他プロセスのエンジン使用率が約 92% の別試行では Vulkan 中央値が 2222 ms だった。CPU のフェンス待機時間を GPU 時間に加算すると重複する。短い試行での順位と混雑時の待ちを分けて読む必要がある。
