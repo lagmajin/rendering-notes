@@ -388,3 +388,5 @@
 [積分方式をコピーするときの照合](transport/sampling.md#方式をコピーするとき何を照合するか)
 
 [変更通知による積分方式の更新](transport/sampling.md#変更通知だけで積分方式を更新するには)
+
+[動く影と再照明の範囲](transport/shadow-expiry.md#影が動くとき古い影のどこを消せばよいか)
