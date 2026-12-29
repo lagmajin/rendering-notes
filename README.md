@@ -130,7 +130,7 @@
 | 物理計算 | [粗い格子へ移す残差は全点で必要か？](physics/multigrid-transfer.md) |
 | 物理計算 | [渦の中心で発散せずに回転方向を反転するには？](physics/fire-whirl.md) |
 | 物理計算 | [渦度補強による誤差の増幅を抑えるには？](physics/curl-gradient.md) |
-| 物理計算 | [Curl Noise の速度場で、粒子を何 Hz で進めればよいか？](physics/curl-noise.md) |
+| 物理計算 | [Curl Noise の速度場で、粒子を何 Hz で進めればよいか？](physics/curl-noise.md)・[壁に沿って膜を流すときに厚さが増えるのはなぜか](physics/curl-noise.md#壁に沿って膜を流すときに厚さが増えるのはなぜか) |
 | 物理計算 | [竜巻のどこで凝結ノイズを省けるか？](physics/vortex-bounds.md) |
 | 物理計算 | [粒子の座標を半分の容量にすると、どれくらい位置がずれる？](physics/particle-storage.md)・[画面タイルの再計算](physics/particle-storage.md#画面タイルの範囲を粒子ごとに残すと得か) |
 | 物理計算 | [着地した火の粉の残熱で地面の燃料は燃える？](physics/ember-ground-heat.md) |
