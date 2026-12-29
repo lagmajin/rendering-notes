@@ -376,3 +376,5 @@
 [可視長の圧縮](transport/sampling.md#線光源の可視長が分かれば圧縮できるか)・[正の重みと開口](transport/sampling.md#正の求積重みで開口の見落としを防げるか)
 
 [座標の桁と分離](transport/sampling.md#二つの座標をどの順で並べるか)・[補正の標本予算](transport/sampling.md#補正のために何点を残すか)
+
+[環境光の表と残差の偏り](transport/sampling.md#環境光の表を平均してから残差を足してよいか)
