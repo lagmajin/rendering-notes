@@ -288,7 +288,7 @@
 |---|---|
 | 色管理 | [値の種類に合わせて色のランプを選ぶには？](color/field-maps.md) |
 | 色管理 | [SDR 動画の RGB を、どの信号へ変換する？](color/video-signals.md) |
-| 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md) |
+| 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md)・[3D LUTの棄却費用](color/color-management.md#棄却する3d-lutの全格子を変換する必要はあるか) |
 | 色管理 | [HDR の RGB を SDR の色域へ収めるとき、何を保つ？](color/output-gamut.md)・[狭帯域で負の成分を切ると](color/output-gamut.md#狭帯域の光は広色域でも負になる) |
 
 ### パーティクル
