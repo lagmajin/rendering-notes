@@ -136,7 +136,7 @@
 | 物理計算 | [着地した火の粉の残熱で地面の燃料は燃える？](physics/ember-ground-heat.md) |
 | 物理計算 | [円環状の発生源を外接矩形で走査する必要はある？](physics/source-annulus.md) |
 | 物理計算 | [再開ファイルの設定キーに何を含める？](physics/restart-key.md) |
-| 物理計算 | [凝結の潜熱で積乱雲の塔と傘はどこまで伸びる？](physics/convective-cloud.md)・[飽和調整の探索区間](physics/convective-cloud.md#飽和調整の二分探索をどこから始めるか) |
+| 物理計算 | [凝結の潜熱で積乱雲の塔と傘はどこまで伸びる？](physics/convective-cloud.md)・[液滴合体の質量と個数](physics/convective-cloud.md#液滴の合体で変わるのは質量か個数か)・[飽和調整の探索区間](physics/convective-cloud.md#飽和調整の二分探索をどこから始めるか) |
 | 物理計算 | [竜巻の風向を高さで回すと、与えた角度のどこまでが残る？](physics/tornado-veer.md) |
 | 物理計算 | [飛散物が地面や障害物に当たったとき何を残す？](physics/debris-interaction.md) |
 | 物理計算 | [竜巻の渦を他の現象に重ねると何が変わる？](physics/generic-vortex.md) |
