@@ -114,7 +114,7 @@
 | 物理計算 | [反る物体の伝熱と投影面積](physics/projected-contact.md)・[上面の折り返しの検査](physics/projected-contact.md#閉じた立体でも上面だけが折り返すか)・[束の方向と近接](physics/projected-contact.md#束が揃うことと密になることをどう分けるか)・[折り返しと自己接触](physics/projected-contact.md#折り返した一本のどこまでを隣とみなすか)・[鎖の長さと三重対角行列](physics/projected-contact.md#鎖の長さを戻すとき密行列は必要か)・[線分の端点による接触除外](physics/projected-contact.md#線分の端点だけで接触を除外できるか)・[接触反復の再利用](physics/projected-contact.md#接触反復で使い回せる量)・[回転の座標系](physics/projected-contact.md#角運動量が保存されても姿勢が間違う場合)・[角運動量とエネルギー](physics/projected-contact.md#角運動量が合ってもエネルギーは減るか)・[総括熱抵抗の二重計上と表面分割](physics/projected-contact.md#実測した熱伝達率をどこに入れるか) |
 | 物理計算 | [閉じた膜の体積が合っても、中身が詰まっているとは限らない](physics/closed-surface-moments.md)・[水中体積と切断面](physics/closed-surface-moments.md#水面で切った物体の体積にはふたが必要か) |
 | 物理計算 | [傾けても薄層が平行移動するのはなぜか](physics/thin-layer-drag.md) |
-| 物理計算 | [水彩のにじみが止まったとき、顔料はどこへ行ったか](physics/watercolor-transport.md)・[曲がる薄片の吸水位置](physics/watercolor-transport.md#曲がる薄片で濡れの境界をどこに置くか) |
+| 物理計算 | [水彩のにじみが止まったとき、顔料はどこへ行ったか](physics/watercolor-transport.md)・[乾燥縁への補給量](physics/watercolor-transport.md#縁への補給量を二領域で求める)・[曲がる薄片の吸水位置](physics/watercolor-transport.md#曲がる薄片で濡れの境界をどこに置くか) |
 | 物理計算 | [湿った砂で近似するのは水量か、流れやすさか](physics/wet-matter.md) |
 | 物理計算 | [レンズ上の水滴が合流すると半径は何倍になるか](physics/lens-droplet-merge.md) |
 | 物理計算 | [写真のシルエットで3Dメッシュを切り出せば形状を復元できるか](physics/mesh-view-mask.md) |
