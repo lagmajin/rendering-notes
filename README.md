@@ -392,3 +392,5 @@
 [動く影と再照明の範囲](transport/shadow-expiry.md#影が動くとき古い影のどこを消せばよいか)
 
 [透視画像の画素列と影の境界](transport/shadow-expiry.md#透視画像の横一列で影の境界を解くには)
+
+[曲面の影と投影順序](transport/shadow-expiry.md#曲面でも影の区間をまとめられるか)
