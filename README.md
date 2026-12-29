@@ -401,4 +401,4 @@
 
 [索引を待ってから作るときの残り寿命](transport/shadow-expiry.md#索引を作らずに待った後の残り寿命)
 
-[影の索引の費用予測と選択損失](transport/shadow-expiry.md#影の索引の費用予測でどの誤差が高くつくか)・[影の移動と照度保存](transport/shadow-expiry.md#影が動いても照度が同じになる条件)・[球の影の二等分](transport/shadow-expiry.md#球の中心が光源の端に来たら影は半分か)・[光源の角と二重控除](transport/shadow-expiry.md#光源の角で影を二重に引かないために)・[距離の異なる二球](transport/shadow-expiry.md#遠さの違う二球の影を片側だけで求める)・[鏡映の破れと分岐](transport/shadow-expiry.md#鏡映が崩れた件数と分岐するワープ数)
+[影の索引の費用予測と選択損失](transport/shadow-expiry.md#影の索引の費用予測でどの誤差が高くつくか)・[影の移動と照度保存](transport/shadow-expiry.md#影が動いても照度が同じになる条件)・[球の影の二等分](transport/shadow-expiry.md#球の中心が光源の端に来たら影は半分か)・[光源の角と二重控除](transport/shadow-expiry.md#光源の角で影を二重に引かないために)・[距離の異なる二球](transport/shadow-expiry.md#遠さの違う二球の影を片側だけで求める)・[鏡映の破れと分岐](transport/shadow-expiry.md#鏡映が崩れた件数と分岐するワープ数)・[配置と速度順位](transport/shadow-expiry.md#配置を当てても最速方式を外す条件)
