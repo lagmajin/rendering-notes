@@ -371,7 +371,7 @@
 
 [LED の波長別温度変化](optics/led-spectral-thermal-bands.md)・[整数の標本数に累積光量を合わせる](optics/led-spectral-thermal-bands.md#整数の標本数に累積光量を合わせる)
 
-[面群ごとの反射](transport/diffuse-cavity.md#面ごとの接続が違っても反射をまとめられるか)・[反射段ごとの範囲](transport/diffuse-cavity.md#反射を一段進めるたびに必要な面を減らす)・[遠方への一本](transport/diffuse-cavity.md#遠方への一本で反射の必要範囲はどう変わるか)・[発光変更の到達判定](transport/diffuse-cavity.md#発光の変更が画面に届かないとき)・[視点復帰と発光](transport/diffuse-cavity.md#視点が戻ったときに発光を補う)・[移動と反射計画](transport/diffuse-cavity.md#移動する視点で反射範囲を共有する)・[往復時の計画配置](transport/diffuse-cavity.md#視点が往復するときの計画の置き方)・[反対方向と影の分散](transport/sampling.md#反対方向を対にすると影のノイズは減るか)
+[面群ごとの反射](transport/diffuse-cavity.md#面ごとの接続が違っても反射をまとめられるか)・[反射段ごとの範囲](transport/diffuse-cavity.md#反射を一段進めるたびに必要な面を減らす)・[遠方への一本](transport/diffuse-cavity.md#遠方への一本で反射の必要範囲はどう変わるか)・[発光変更の到達判定](transport/diffuse-cavity.md#発光の変更が画面に届かないとき)・[視点復帰と発光](transport/diffuse-cavity.md#視点が戻ったときに発光を補う)・[移動と反射計画](transport/diffuse-cavity.md#移動する視点で反射範囲を共有する)・[往復時の計画配置](transport/diffuse-cavity.md#視点が往復するときの計画の置き方)・[三視点の巡回](transport/diffuse-cavity.md#三つの視点を二枠で巡回する)・[反対方向と影の分散](transport/sampling.md#反対方向を対にすると影のノイズは減るか)
 
 [可視長の圧縮](transport/sampling.md#線光源の可視長が分かれば圧縮できるか)・[正の重みと開口](transport/sampling.md#正の求積重みで開口の見落としを防げるか)
 
