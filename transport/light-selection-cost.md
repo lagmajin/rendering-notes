@@ -190,3 +190,5 @@ RTX 4070 Ti、フル HD、適応上限 12 spp の DXR で子番号保持だけ�
 [画素別の追試](https://github.com/lagmajin/raytracing-research/blob/d57ece0/docs/issue-126-light-tree-baseline.md)では、両方式の最大誤差が同じ高輝度画素に集中した。この1画素を除いたMSEは既存0.06765、学習版0.03417。除外は誤差の所在を調べるための集計で、全画面の誤差を小さく見せる評価には使わない。参照画像の輝度も有限標本による推定値である。
 
 [参照の収束を確認](https://github.com/lagmajin/raytracing-research/blob/719c029/docs/issue-126-light-tree-baseline.md)すると、問題画素の赤成分は64標本の単発16391から、16フレーム蓄積11258、64フレーム蓄積10859へ変わった。GPU時間は16フレーム365.89 ms、64フレーム1556.74 ms。標本を増やす費用を支払っても残差はあり、単発参照との差をそのまま候補の偏りとは解釈できない。
+
+[問題画素のGPU診断](https://github.com/lagmajin/raytracing-research/blob/6594f47/docs/issue-126-light-tree-baseline.md)では最大の二次直接光の寄与が赤15540、選択確率の逆数は1.1704で、光源上の有効標本と受光点の最短距離が0.00662だった。光源選択が極端に低確率だった例ではない。二次光源を1点から4点へ増やす試作は3条件中2条件でMSEを下げ、1条件で悪化し、GPU時間も増えた。面積一様サンプリングの近接領域は継続調査が必要。
