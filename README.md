@@ -378,3 +378,5 @@
 [座標の桁と分離](transport/sampling.md#二つの座標をどの順で並べるか)・[補正の標本予算](transport/sampling.md#補正のために何点を残すか)
 
 [環境光の表と残差の偏り](transport/sampling.md#環境光の表を平均してから残差を足してよいか)
+
+[環境光を分けた後の標本配分](transport/sampling.md#環境光の明るい部分を分けた後の標本配分)
