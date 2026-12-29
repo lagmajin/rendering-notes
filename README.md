@@ -401,4 +401,4 @@
 
 [索引を待ってから作るときの残り寿命](transport/shadow-expiry.md#索引を作らずに待った後の残り寿命)
 
-[影の索引の費用予測と選択損失](transport/shadow-expiry.md#影の索引の費用予測でどの誤差が高くつくか)・[影の移動と照度保存](transport/shadow-expiry.md#影が動いても照度が同じになる条件)
+[影の索引の費用予測と選択損失](transport/shadow-expiry.md#影の索引の費用予測でどの誤差が高くつくか)・[影の移動と照度保存](transport/shadow-expiry.md#影が動いても照度が同じになる条件)・[球の影の二等分](transport/shadow-expiry.md#球の中心が光源の端に来たら影は半分か)
