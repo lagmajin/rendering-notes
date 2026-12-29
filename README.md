@@ -396,3 +396,5 @@
 [曲面の影と投影順序](transport/shadow-expiry.md#曲面でも影の区間をまとめられるか)
 
 [遮蔽板の高さと光線の傾き順](transport/shadow-expiry.md#影を調べる平面の高さが変わると並べ直す必要があるか)
+
+[短い受光面の連続性と索引の寿命](transport/shadow-expiry.md#短い面をまとめるときは隙間も数える)
