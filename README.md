@@ -325,7 +325,7 @@
 | 画像処理 | [炎をアニメ調にするには？](image-processing/anime-look.md) |
 | 画像処理 | [5×5の膨張は何回の比較で済むか](image-processing/rectangular-morphology.md) |
 | 画像処理 | [4Kの10ビット映像をGPUで受け渡すと何バイト省けるか](image-processing/hdr-interop.md) |
-| 画像処理 | [DCTのために信号を2倍に伸ばす必要はあるか](image-processing/dct-permutation.md)・[320点DFTの分割](image-processing/dct-permutation.md#320点なら何点のfftに分けるか)・[FFTの段間転送](image-processing/dct-permutation.md#fftの段間転送はどこまで省けるか)・[4Kの分割](image-processing/dct-permutation.md#4kの1行が共有メモリに収まらない場合)・[列FFTの転置](image-processing/dct-permutation.md#列fftで転置を戻す費用) |
+| 画像処理 | [DCTのために信号を2倍に伸ばす必要はあるか](image-processing/dct-permutation.md)・[320点DFTの分割](image-processing/dct-permutation.md#320点なら何点のfftに分けるか)・[FFTの段間転送](image-processing/dct-permutation.md#fftの段間転送はどこまで省けるか)・[4Kの分割](image-processing/dct-permutation.md#4kの1行が共有メモリに収まらない場合)・[列FFTの転置](image-processing/dct-permutation.md#列fftで転置を戻す費用)・[基数4の回転因子](image-processing/dct-permutation.md#基数4で回転因子を共有すると何が減るか) |
 | 画像処理 | [発光する噴流の中心線を、画像からどう測る？](image-processing/plume-centerline.md) |
 | 画像処理 | [3×3の中央値は列ごとの順序を使い回せるか](image-processing/median-nine.md) |
 | 画像処理 | [動画マスクを4枚ごとに推論すると何枚省けるか](image-processing/sparse-mask.md) |
