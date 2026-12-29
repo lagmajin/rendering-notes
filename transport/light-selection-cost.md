@@ -186,3 +186,5 @@ RTX 4070 Ti、フル HD、適応上限 12 spp の DXR で子番号保持だけ�
 各光源の直接光項を個別にMIS重み付けし、その和を確率qᵢで1灯抽選して評価するなら、選択項を1/qᵢで補正する。期待値では抽選確率が相殺され、各光源のBSDF側の重みと対になる。[離散的な恒等式の検査](https://github.com/lagmajin/raytracing-research/blob/637b46d/tests/light_selection_mis_identity.py)では異なる正の選択確率で同じ和を得た。光源選択を含む混合PDF自体にMISを適用する実装では、直接光とBSDF側をその定義に合わせてそろえる必要がある。この検査はGPU実装や連続分布の正しさを証明しない。
 
 [KitchenのVulkan試作](https://github.com/lagmajin/raytracing-research/blob/589af78/docs/issue-126-light-tree-baseline.md)では、可視点から光源中心への寄与で学習した抽選を二次光に使用した。64標本の参照との差は既存方式のMSE 0.386に対して学習版918で、最大差7529の外れ値が現れた。各方式1回、参照自体にもノイズがある。GPU上で423603回の選択と逆PDFを照合し差は1e-6以下だったので、この結果だけで分散悪化と実装誤差のいずれかを確定できない。
+
+[画素別の追試](https://github.com/lagmajin/raytracing-research/blob/d57ece0/docs/issue-126-light-tree-baseline.md)では、両方式の最大誤差が同じ高輝度画素に集中した。この1画素を除いたMSEは既存0.06765、学習版0.03417。除外は誤差の所在を調べるための集計で、全画面の誤差を小さく見せる評価には使わない。参照画像の輝度も有限標本による推定値である。
