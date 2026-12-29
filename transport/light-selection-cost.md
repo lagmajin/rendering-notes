@@ -185,10 +185,13 @@ RTX 4070 Ti、フル HD、適応上限 12 spp の DXR で子番号保持だけ�
 
 各光源の直接光項を個別にMIS重み付けし、その和を確率qᵢで1灯抽選して評価するなら、選択項を1/qᵢで補正する。期待値では抽選確率が相殺され、各光源のBSDF側の重みと対になる。[離散的な恒等式の検査](https://github.com/lagmajin/raytracing-research/blob/637b46d/tests/light_selection_mis_identity.py)では異なる正の選択確率で同じ和を得た。光源選択を含む混合PDF自体にMISを適用する実装では、直接光とBSDF側をその定義に合わせてそろえる必要がある。この検査はGPU実装や連続分布の正しさを証明しない。
 
-[KitchenのVulkan試作](https://github.com/lagmajin/raytracing-research/blob/589af78/docs/issue-126-light-tree-baseline.md)では、可視点から光源中心への寄与で学習した抽選を二次光に使用した。64標本の参照との差は既存方式のMSE 0.386に対して学習版918で、最大差7529の外れ値が現れた。各方式1回、参照自体にもノイズがある。GPU上で423603回の選択と逆PDFを照合し差は1e-6以下だったので、この結果だけで分散悪化と実装誤差のいずれかを確定できない。
+**訂正。以下の測定は光源三角形番号の不具合を含むため無効。** [KitchenのVulkan試作](https://github.com/lagmajin/raytracing-research/blob/589af78/docs/issue-126-light-tree-baseline.md)では、可視点から光源中心への寄与で学習した抽選を二次光に使用した。64標本の参照との差は既存方式のMSE 0.386に対して学習版918で、最大差7529の外れ値が現れた。各方式1回、参照自体にもノイズがある。GPU上で423603回の選択と逆PDFを照合し差は1e-6以下だったので、この結果だけで分散悪化と実装誤差のいずれかを確定できない。
 
-[画素別の追試](https://github.com/lagmajin/raytracing-research/blob/d57ece0/docs/issue-126-light-tree-baseline.md)では、両方式の最大誤差が同じ高輝度画素に集中した。この1画素を除いたMSEは既存0.06765、学習版0.03417。除外は誤差の所在を調べるための集計で、全画面の誤差を小さく見せる評価には使わない。参照画像の輝度も有限標本による推定値である。
+**訂正。以下の測定は光源三角形番号の不具合を含むため無効。** [画素別の追試](https://github.com/lagmajin/raytracing-research/blob/d57ece0/docs/issue-126-light-tree-baseline.md)では、両方式の最大誤差が同じ高輝度画素に集中した。この1画素を除いたMSEは既存0.06765、学習版0.03417。除外は誤差の所在を調べるための集計で、全画面の誤差を小さく見せる評価には使わない。参照画像の輝度も有限標本による推定値である。
 
-[参照の収束を確認](https://github.com/lagmajin/raytracing-research/blob/719c029/docs/issue-126-light-tree-baseline.md)すると、問題画素の赤成分は64標本の単発16391から、16フレーム蓄積11258、64フレーム蓄積10859へ変わった。GPU時間は16フレーム365.89 ms、64フレーム1556.74 ms。標本を増やす費用を支払っても残差はあり、単発参照との差をそのまま候補の偏りとは解釈できない。
+**訂正。以下の測定は光源三角形番号の不具合を含むため無効。** [参照の収束を確認](https://github.com/lagmajin/raytracing-research/blob/719c029/docs/issue-126-light-tree-baseline.md)すると、問題画素の赤成分は64標本の単発16391から、16フレーム蓄積11258、64フレーム蓄積10859へ変わった。GPU時間は16フレーム365.89 ms、64フレーム1556.74 ms。標本を増やす費用を支払っても残差はあり、単発参照との差をそのまま候補の偏りとは解釈できない。
 
-[問題画素のGPU診断](https://github.com/lagmajin/raytracing-research/blob/6594f47/docs/issue-126-light-tree-baseline.md)では最大の二次直接光の寄与が赤15540、選択確率の逆数は1.1704で、光源上の有効標本と受光点の最短距離が0.00662だった。光源選択が極端に低確率だった例ではない。二次光源を1点から4点へ増やす試作は3条件中2条件でMSEを下げ、1条件で悪化し、GPU時間も増えた。面積一様サンプリングの近接領域は継続調査が必要。
+**訂正。以下の測定は光源三角形番号の不具合を含むため無効。** [問題画素のGPU診断](https://github.com/lagmajin/raytracing-research/blob/6594f47/docs/issue-126-light-tree-baseline.md)では最大の二次直接光の寄与が赤15540、選択確率の逆数は1.1704で、光源上の有効標本と受光点の最短距離が0.00662だった。光源選択が極端に低確率だった例ではない。二次光源を1点から4点へ増やす試作は3条件中2条件でMSEを下げ、1条件で悪化し、GPU時間も増えた。面積一様サンプリングの近接領域は継続調査が必要。
+
+
+[原因の修正と再測定](https://github.com/lagmajin/raytracing-research/blob/60195ae/docs/issue-126-light-tree-baseline.md)では、CPU側で光源データを早期コピーした後に三角形番号を更新し、古いコピーをGPUへ転送していた。光源選択PDFの整合検査では、光源形状が正しいかは検出できない。修正後は独立の四角形・三角形面光源テストに通り、Kitchen問題画素の参照赤成分は10858.69から0.000313へ変化した。旧値の大きな寄与や近接距離を物理的な現象として解釈しない。
