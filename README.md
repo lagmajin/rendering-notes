@@ -398,3 +398,5 @@
 [遮蔽板の高さと光線の傾き順](transport/shadow-expiry.md#影を調べる平面の高さが変わると並べ直す必要があるか)
 
 [短い受光面の連続性と索引の寿命](transport/shadow-expiry.md#短い面をまとめるときは隙間も数える)
+
+[索引を待ってから作るときの残り寿命](transport/shadow-expiry.md#索引を作らずに待った後の残り寿命)
