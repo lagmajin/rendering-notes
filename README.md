@@ -370,3 +370,5 @@
 
 
 [LED の波長別温度変化](optics/led-spectral-thermal-bands.md)・[整数の標本数に累積光量を合わせる](optics/led-spectral-thermal-bands.md#整数の標本数に累積光量を合わせる)
+
+[面群ごとの反射](transport/diffuse-cavity.md#面ごとの接続が違っても反射をまとめられるか)・[反対方向と影の分散](transport/sampling.md#反対方向を対にすると影のノイズは減るか)
