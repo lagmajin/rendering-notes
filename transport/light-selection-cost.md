@@ -178,3 +178,5 @@ RTX 4070 Ti、フル HD、適応上限 12 spp の DXR で子番号保持だけ�
 [追加の画質比較](https://github.com/lagmajin/raytracing-research/blob/fe9384a/docs/issue-126-light-tree-baseline.md)では、同じKitchenの32 sppを独立seedの256 spp画像と比べた。線形RGB MSEの3 seed中央値は一様選択0.08165、光源木0.05804で約29%小さかった。256 spp参照にもノイズが残り、収束誤差や等時間の優劣を示すものではない。
 
 [可視面から光源寄与を推定する試作](https://github.com/lagmajin/raytracing-research/blob/9257ce4/docs/issue-126-light-tree-baseline.md)では、Kitchenの32 sppで256 spp参照との差の中央値が既存光源木0.05804、学習した光源木0.07874となった。光源中心だけを調べる全画面共通の分布で、BRDFや部分遮蔽は学習していない。パイロットが実際の受光点を網羅しない場合、学習によって分散が増えることがある。参照のノイズも含み、厳密な真値との誤差ではない。
+
+[4灯のVulkan検算](https://github.com/lagmajin/raytracing-research/blob/dee2020/docs/issue-126-light-tree-baseline.md)では、重みが近い2灯を等確率でまとめる固定木で65536点を抽選し、逆PDFと頻度を照合した。Kitchenのパイロット値ではカットに到達した標本は4874点。カット回数は重みの均一さと上位枝の選択確率の両方に依存し、単独でレンダリングの高速化を示さない。
