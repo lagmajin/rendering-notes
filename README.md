@@ -35,6 +35,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 光輸送 | [散乱方向と自由行程は別々に誘導するか](transport/dwivedi.md) |
 | 光輸送 | [交差点を何件ずつ取り出すか](transport/multi-hit.md) |
 | 光輸送 | [同じ白の照明を2通り描くとき、レイは2倍必要か](transport/spectral-path-states.md)・[固体の出口で無散乱透過を先に積分できるか](transport/spectral-path-states.md#固体の出口で無散乱透過を先に積分できるか)・[光源のゼロ色成分と単位白基底](transport/spectral-path-states.md#消えている色成分は描画後に戻せるか)・[環境光の直接蓄積](transport/spectral-path-states.md#明るい光源を引けば残りの環境光を保存できるか)・[消灯レイヤーの読込](transport/spectral-path-states.md#消灯中の光源レイヤーは毎フレーム読む必要があるか)・[訪問回数の検索](transport/spectral-path-states.md#同じ訪問回数を辞書なしで見つける)・[深い反射の測定](transport/spectral-path-states.md#深い反射の小さな寄与を測る) |
 | 光輸送 | [非遮蔽の直接光を足して、影だけ補正できるか](transport/visibility-control-variate.md) |
