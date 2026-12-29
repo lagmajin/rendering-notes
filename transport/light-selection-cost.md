@@ -180,3 +180,7 @@ RTX 4070 Ti、フル HD、適応上限 12 spp の DXR で子番号保持だけ�
 [可視面から光源寄与を推定する試作](https://github.com/lagmajin/raytracing-research/blob/9257ce4/docs/issue-126-light-tree-baseline.md)では、Kitchenの32 sppで256 spp参照との差の中央値が既存光源木0.05804、学習した光源木0.07874となった。光源中心だけを調べる全画面共通の分布で、BRDFや部分遮蔽は学習していない。パイロットが実際の受光点を網羅しない場合、学習によって分散が増えることがある。参照のノイズも含み、厳密な真値との誤差ではない。
 
 [4灯のVulkan検算](https://github.com/lagmajin/raytracing-research/blob/dee2020/docs/issue-126-light-tree-baseline.md)では、重みが近い2灯を等確率でまとめる固定木で65536点を抽選し、逆PDFと頻度を照合した。Kitchenのパイロット値ではカットに到達した標本は4874点。カット回数は重みの均一さと上位枝の選択確率の両方に依存し、単独でレンダリングの高速化を示さない。
+
+## 光源ごとのMISと光源選択
+
+各光源の直接光項を個別にMIS重み付けし、その和を確率qᵢで1灯抽選して評価するなら、選択項を1/qᵢで補正する。期待値では抽選確率が相殺され、各光源のBSDF側の重みと対になる。[離散的な恒等式の検査](https://github.com/lagmajin/raytracing-research/blob/637b46d/tests/light_selection_mis_identity.py)では異なる正の選択確率で同じ和を得た。光源選択を含む混合PDF自体にMISを適用する実装では、直接光とBSDF側をその定義に合わせてそろえる必要がある。この検査はGPU実装や連続分布の正しさを証明しない。
