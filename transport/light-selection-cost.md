@@ -174,3 +174,5 @@ RTX 4070 Ti、フル HD、適応上限 12 spp の DXR で子番号保持だけ�
 ## 光源木の費用はシーンで変わる
 
 [KitchenのDXR実測](https://github.com/lagmajin/raytracing-research/blob/bb47cae/docs/issue-126-light-tree-baseline.md)では、320×180・32 sppの常駐dispatch中央値が一様選択10.3793 ms、既存Light Tree 10.9471 msだった。3 seedの交互順で、構築・転送を除く。選択の費用が増えても分散が減れば同じ画質までの時間は短くなり得る。画像誤差と多数光源の比較は未測定なので、この結果だけでは採否を決められない。
+
+[追加の画質比較](https://github.com/lagmajin/raytracing-research/blob/fe9384a/docs/issue-126-light-tree-baseline.md)では、同じKitchenの32 sppを独立seedの256 spp画像と比べた。線形RGB MSEの3 seed中央値は一様選択0.08165、光源木0.05804で約29%小さかった。256 spp参照にもノイズが残り、収束誤差や等時間の優劣を示すものではない。
