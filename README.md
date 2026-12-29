@@ -10,7 +10,7 @@
 
 [皮と切断面の領域番号](transport/sampling.md#皮と切断面の材質が違うとき光はどこで外に出るか)・[散乱板の透け方の検算](transport/sampling.md#散乱する板の透け方を直達光だけで検算できるか)・[RGBで自由行程を共有する条件](transport/sampling.md#rgbで自由行程を共有する条件)
 
-[円柱の分割数と幾何誤差・三角形数](transport/cylinder-polygon-error.md)・[拡散球の無限反射](transport/diffuse-cavity.md)・[円板の遮蔽区間](transport/diffuse-cavity.md#黒い円板で遮られる方位角)・[周波数別の反射解](transport/diffuse-cavity.md#方位ごとの無限反射を周波数で解く)
+[円柱の分割数と幾何誤差・三角形数](transport/cylinder-polygon-error.md)・[拡散球の無限反射](transport/diffuse-cavity.md)・[円板の遮蔽区間](transport/diffuse-cavity.md#黒い円板で遮られる方位角)・[周波数別の反射解](transport/diffuse-cavity.md#方位ごとの無限反射を周波数で解く)・[部分的な塗り替え](transport/diffuse-cavity.md#部分的な塗り替えと反射の更新)
 
 [カメラ側のガラスと粒子追跡の欠落経路](transport/specular-camera-paths.md)
 
