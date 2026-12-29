@@ -390,3 +390,5 @@
 [変更通知による積分方式の更新](transport/sampling.md#変更通知だけで積分方式を更新するには)
 
 [動く影と再照明の範囲](transport/shadow-expiry.md#影が動くとき古い影のどこを消せばよいか)
+
+[透視画像の画素列と影の境界](transport/shadow-expiry.md#透視画像の横一列で影の境界を解くには)
