@@ -188,3 +188,5 @@ RTX 4070 Ti、フル HD、適応上限 12 spp の DXR で子番号保持だけ�
 [KitchenのVulkan試作](https://github.com/lagmajin/raytracing-research/blob/589af78/docs/issue-126-light-tree-baseline.md)では、可視点から光源中心への寄与で学習した抽選を二次光に使用した。64標本の参照との差は既存方式のMSE 0.386に対して学習版918で、最大差7529の外れ値が現れた。各方式1回、参照自体にもノイズがある。GPU上で423603回の選択と逆PDFを照合し差は1e-6以下だったので、この結果だけで分散悪化と実装誤差のいずれかを確定できない。
 
 [画素別の追試](https://github.com/lagmajin/raytracing-research/blob/d57ece0/docs/issue-126-light-tree-baseline.md)では、両方式の最大誤差が同じ高輝度画素に集中した。この1画素を除いたMSEは既存0.06765、学習版0.03417。除外は誤差の所在を調べるための集計で、全画面の誤差を小さく見せる評価には使わない。参照画像の輝度も有限標本による推定値である。
+
+[参照の収束を確認](https://github.com/lagmajin/raytracing-research/blob/719c029/docs/issue-126-light-tree-baseline.md)すると、問題画素の赤成分は64標本の単発16391から、16フレーム蓄積11258、64フレーム蓄積10859へ変わった。GPU時間は16フレーム365.89 ms、64フレーム1556.74 ms。標本を増やす費用を支払っても残差はあり、単発参照との差をそのまま候補の偏りとは解釈できない。
