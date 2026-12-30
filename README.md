@@ -250,6 +250,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 音響 | [生活音の合成で、同じ音を左右に振っても強さを保つには](acoustics/household-events.md) |
 | 音響 | [中央パンを通すたびに音量が下がるのはなぜか](acoustics/routing-gain.md) |
 | 音響 | [岩場の波音に残響を足すとき、何を響かせる？](acoustics/rock-return.md)・[岩の形から反射経路を求めるには](acoustics/rock-return.md#岩の形から反射経路を求めるには) |
 | 音響 | [合成した波音の低音は強すぎるか？](acoustics/surf-spectrum.md)・[滝と波の音量とフレーム数](acoustics/surf-spectrum.md#滝と波で映像のフレーム数を変えても同じ強さで鳴らせるか) |
