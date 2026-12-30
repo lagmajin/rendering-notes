@@ -35,6 +35,7 @@
 
 | 分野 | ノート |
 |---|---|
+| 光輸送 | [照明器具の見た目と光源の抽選をどう分けるか](transport/fixture-visibility.md) |
 | 光輸送 | [直接光だけを比べるとき、深度はいくつか](transport/direct-depth.md) |
 | 光輸送 | [散乱方向と自由行程は別々に誘導するか](transport/dwivedi.md) |
 | 光輸送 | [交差点を何件ずつ取り出すか](transport/multi-hit.md) |
