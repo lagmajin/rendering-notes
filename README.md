@@ -259,6 +259,8 @@
 
 ### シェーディング
 
+[食材の断面で白い部分の広さをどう測るか](shading/food-section-mask.md)
+
 [実測BRDFを使えば同じ部屋の材質になるか](shading/measured-brdf-validation.md)
 
 | 分野 | ノート |
