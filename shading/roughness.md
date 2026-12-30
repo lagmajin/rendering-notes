@@ -80,6 +80,10 @@ GGXへ足す簡単な近似として、`alpha' = sqrt(min(1, alpha² + v))` を�
 
 [Kitchen の比較](https://github.com/lagmajin/raytracing-research/blob/main/docs/kitchen-interop.md) では DXR、1920×1080、深度 4、2 walks、固定 seed で従来の GGX と角度依存の金属反射を比較した。低粗さ用の抽選条件をそろえると、従来画像との RMSE は 0.481 から 0.0102 になった。これは一つの乱数列での差分であり、収束先への誤差や高速化率ではない。式の変更を調べるときは光源抽選・方向の生成・MIS の PDF を対にして確認し、収束の比較には別途複数 seed と各材質の高標本参照を用意する。
 
+### 金属だけならどの処理が省けるか
+
+全 GGX が金属で布・木材の仕上げがないと確認できれば、仕上げ用の接線参照や分岐を落とし、材質の種類から金属判定ができる。[Kitchen の追試](https://github.com/lagmajin/raytracing-research/blob/main/docs/kitchen-interop.md) では RTX 4070 Ti、Vulkan、フル HD、2 walks で GPU 時間の中央値を 2 回平均した。glslang は 9.318 → 9.022 ms（3.2%短縮）、Slang は 9.300 → 9.054 ms（2.6%短縮）。コンパイル費用は別。特殊化で線形 RGB の最大絶対差は約 0.00000191。不要な分岐を消しても有限精度の結果が完全に一致するとは限らない。布やコートが加われば前提が崩れるので、材質の変更時には判定をやり直す。
+
 ## GGX と拡散を抽選するときの重み
 
 単一散乱の GGX と Smith 遮蔽、Schlick Fresnel を使う。光沢を 25%、拡散を 75% で選ぶなら、選択した BRDF の `f cosθ` を分岐確率と方向 PDF で割る。GGX の法線分布をサンプルし反射方向に変換する PDF には `1/(4|ωo·h|)` が要る。裏面に向かった標本は寄与 0。両成分を別々に追う最大 2 本の次方向を 1 本へ減らせるが、PDF 評価と分散が変わる。時間短縮は測っていない。
