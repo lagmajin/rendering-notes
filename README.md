@@ -274,7 +274,7 @@
 | シェーディング | [水面の凹凸を作るのに、立体ノイズを6回読む必要はある？](shading/noise-gradient.md) |
 | シェーディング | [透明な三角形の細部を、レイごとの AnyHit なしで判定できる？](shading/opacity-micromap-first-probe.md) |
 | シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
-| シェーディング | [白色炉で粗い金属が暗くなるのはなぜか？](shading/ggx-furnace.md)・[視線角と脱出率](shading/ggx-furnace.md#視線角と脱出率)・[無効方向と探索数](shading/ggx-furnace.md#無効方向を減らせば探索も減るか) |
+| シェーディング | [白色炉で粗い金属が暗くなるのはなぜか？](shading/ggx-furnace.md)・[発光面への誘導](shading/ggx-furnace.md#発光面への誘導)・[視線角と脱出率](shading/ggx-furnace.md#視線角と脱出率)・[無効方向と探索数](shading/ggx-furnace.md#無効方向を減らせば探索も減るか) |
 | シェーディング | [一面で 4% 反射するガラス板は、二面で 8% になるか？](shading/dielectric-layers.md)・[窓の二重像と反射レイ](shading/dielectric-layers.md#平行板の二重像は反射レイ一本で描けるか) |
 | シェーディング | [縦糸と横糸の向き、斜入射の陰影](shading/yarn-shear.md)・[毛羽の立体化](shading/yarn-shear.md#毛羽をどこまで形状にするか)・[反射と面内移動](shading/yarn-shear.md#実測反射から布の中の移動距離は分かるか)・[裏面までの探索](shading/yarn-shear.md#隣の三角形と布の裏側をどう見分けるか)・[相対測定の利用](shading/yarn-shear.md#相対測定で移せる材質特性)・[複数辺の追跡](shading/yarn-shear.md#何枚の三角形を越えて布の中を進めるか)・[細分化と接触](shading/yarn-shear.md#布を細分化すると散乱が消えるのはなぜか)・[裏面の探索](shading/yarn-shear.md#裏面を探す前にレイを省けるか)・[折り重なった布の距離](shading/yarn-shear.md#折り重なった布でも裏面探索を省けるか)・[距離表の再利用](shading/yarn-shear.md#裏面までの距離表は全ての面に必要か)・[接続情報の再利用](shading/yarn-shear.md#布の接続情報をどう再利用するか)・[斜めの布](shading/yarn-shear.md#斜めの布の隙間をどう測るか) |
 | シェーディング | [波打ち際のどこに環境遮蔽を掛けるとよいか](shading/shore-ao.md)・[粒子深度と谷の遮蔽](shading/shore-ao.md#粒子の深度をならしたら谷だけ暗くなるか)・[視点間での影の比較](shading/shore-ao.md#視点を変えたとき影が一致するか) |
