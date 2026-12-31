@@ -37,7 +37,7 @@
 
 | 分野 | ノート |
 |---|---|
-| 光輸送 | [吸収熱だけなら方向別の格子は必要か](transport/absorption-sweep.md) |
+| 光輸送 | [吸収熱だけなら方向別の格子は必要か](transport/absorption-sweep.md)・[細分域で光を束ねる位置](transport/absorption-sweep.md#細かい格子の途中で光を束ねてよいか) |
 | 光輸送 | [照明器具の見た目と光源の抽選をどう分けるか](transport/fixture-visibility.md) |
 | 光輸送 | [直接光だけを比べるとき、深度はいくつか](transport/direct-depth.md) |
 | 光輸送 | [散乱方向と自由行程は別々に誘導するか](transport/dwivedi.md) |
