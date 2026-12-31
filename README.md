@@ -312,6 +312,7 @@
 | パーティクル | [球のすり抜けを時間刻みごとにどう数えるか](particles/swept-pairs.md) |
 | パーティクル | [クラドニ図形で砂が節に集まっても線が途切れる理由](particles/chladni-coverage.md) |
 | パーティクル | [粒子の回転属性でスプラットを伸ばすと何が変わる？](particles/anisotropic-splats.md) |
+| パーティクル | [発光粒子の同期を全組み合わせなしで計算できるか](particles/phase-windows.md) |
 | パーティクル | [時間方向のサンプル再利用で、窓平均とリザーバはどう違う？](particles/temporal-reservoirs.md) |
 | パーティクル | [PIC/FLIP を粒子と格子の両方で持つと、何がうれしい？](particles/pic-flip-grid-fluid.md) |
 | パーティクル | [粒子の密度場から閉じた表面を出すには？](particles/marching-tetrahedra.md) |
