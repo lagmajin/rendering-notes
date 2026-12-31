@@ -550,3 +550,9 @@ Vulkanの描画は平均234.98から32.59 msに短縮した。添付画像は176
 容量、転送量、描画時間は別々に測る必要がある。
 
 [段階別の時間と比較条件](https://github.com/lagmajin/raytracing-research/blob/e033a58/docs/studio-memory.md#offline-scene-placement)
+
+## 加速構造の作業領域を描画にも使えるか
+
+加速構造の本体は探索中も必要だが、構築の一時領域は構築完了後に解放できる。フェンス完了後に解放する方法のほか、描画キュー用バッファの容量・用途・アラインメントが合えば、構築中だけ借り、バリアで利用順を保証してから描画用に初期化できる。描画と次の構築を重ねる場合は同じ領域を同時に使えない。
+
+[RTX 4070 Tiでの実測](https://github.com/lagmajin/raytracing-research/blob/c9f88b4/docs/studio-memory.md#as-scratch-lifetime-and-offline-preparation)では、フルHD・4 sppで準備処理をまとめて変更し、KitchenとJunkshopのローカルメモリ観測値が順にDXRで58.25、28.19 MiB、Vulkanで29.13、63.56 MiB減った。各条件内で線形RGBの最大差はゼロ。観測点の間のピークは不明で、一時領域だけの効果も分離していない。VulkanのJunkshopでは描画中央値が約106から100 msに下がっても、最長は111から201 msに延びた。容量、準備時間、描画の安定性は別々に評価したい。
