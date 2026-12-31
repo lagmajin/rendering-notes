@@ -415,3 +415,5 @@
 [索引を待ってから作るときの残り寿命](transport/shadow-expiry.md#索引を作らずに待った後の残り寿命)
 
 [影の索引の費用予測と選択損失](transport/shadow-expiry.md#影の索引の費用予測でどの誤差が高くつくか)・[影の移動と照度保存](transport/shadow-expiry.md#影が動いても照度が同じになる条件)・[球の影の二等分](transport/shadow-expiry.md#球の中心が光源の端に来たら影は半分か)・[光源の角と二重控除](transport/shadow-expiry.md#光源の角で影を二重に引かないために)・[距離の異なる二球](transport/shadow-expiry.md#遠さの違う二球の影を片側だけで求める)・[鏡映の破れと分岐](transport/shadow-expiry.md#鏡映が崩れた件数と分岐するワープ数)・[配置と速度順位](transport/shadow-expiry.md#配置を当てても最速方式を外す条件)・[検査費の回収上限](transport/shadow-expiry.md#残り時間で元が取れない検査を省く)・[停止判断の保存量](transport/shadow-expiry.md#停止判断だけを保存するなら何ビットか)・[計測結果の再利用](transport/shadow-expiry.md#計測で得た描画結果を使い直せる条件)・[初回待ちと順序](transport/shadow-expiry.md#順番を反転しても初回だけの待ちは消えない)・[1回実行の比較](transport/shadow-expiry.md#描画を二度実行しない比較の条件)・[転送回数と公開遅延](transport/shadow-expiry.md#同期をまとめるときの転送回数と結果の待ち時間)
+
+[影の近似を作ると残差を調べる点が減る](transport/sampling.md#影の近似を作ると残差を調べる点が減る)
