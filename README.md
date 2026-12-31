@@ -78,7 +78,7 @@
 | 光輸送 | [大きなOBJを面の順序を保って並列に読む](transport/parallel-obj.md) |
 | 光輸送 | [小さな発光球を直接狙うと、何回の空振りを省けるか？](transport/sphere-light-mis.md) |
 | 光輸送 | [フォトンの射出範囲を絞ると何を節約できるか](transport/photon-footprint.md) |
-| 光輸送 | [多重散乱のオクターブ近似を足すと、見た目はどれだけ変わる？](transport/multiple-scattering.md)・[乳白球の分光輸送](transport/multiple-scattering.md#乳白球の分光輸送) |
+| 光輸送 | [多重散乱のオクターブ近似を足すと、見た目はどれだけ変わる？](transport/multiple-scattering.md)・[散乱次数の打ち切り](transport/multiple-scattering.md#収支が閉じても散乱次数は足りるか)・[乳白球の分光輸送](transport/multiple-scattering.md#乳白球の分光輸送) |
 | 光輸送 | [海辺の霞を描くとき、何を重ねると二重に数える？](transport/atmosphere.md) |
 | 光輸送 | [明るい方向にレイを増やすとき、なぜ学習値も確率で割るのか？](transport/path-guiding.md)・[塗膜の選択率を共有する](transport/path-guiding.md#塗膜を選ぶ確率は何回予測するか) |
 | 光輸送 | [間接光の経路を隣の画素につなぐと、なぜ距離の補正が要るのか？](transport/reconnect-gi.md)・[疎な履歴と残差の費用](transport/reconnect-gi.md#疎な履歴と残差の費用)・[4本目を省く費用](transport/reconnect-gi.md#4本目を省く費用)・[反射率と追跡済みの寄与](transport/reconnect-gi.md#反射率と追跡済みの寄与)・[画素の投影面積](transport/reconnect-gi.md#画素の投影面積で再接続を選べるか)・[鏡とガラスの経路](transport/reconnect-gi.md#鏡やガラスでも隣の経路をつなげるか)・[間接光の半精度化](transport/reconnect-gi.md#半精度にすると履歴全体も半分になるか)・[視点の移動方向と再利用](transport/reconnect-gi.md#視点を同じ距離だけ動かせば同じだけ再利用できるか) |
