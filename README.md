@@ -300,7 +300,7 @@
 |---|---|
 | 色管理 | [値の種類に合わせて色のランプを選ぶには？](color/field-maps.md) |
 | 色管理 | [SDR 動画の RGB を、どの信号へ変換する？](color/video-signals.md) |
-| 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md)・[バイト画像と反射率](color/color-management.md#バイト画像と反射率)・[表示誤差と光輸送](color/color-management.md#表示誤差が減れば光輸送も近いか)・[3D LUTの上端](color/color-management.md#3d-lutの上端で一つ前の色になる理由)・[3D LUTの棄却費用](color/color-management.md#棄却する3d-lutの全格子を変換する必要はあるか)・[格子候補間の応答共有](color/color-management.md#格子の候補を変えるたびに軸の応答を測り直す必要はあるか)・[ICC変換器の再利用](color/color-management.md#格子の大きさを変えるたびにicc変換器を作り直す必要はあるか) |
+| 色管理 | [エフェクトの RGB 値は、どの空間の色か？](color/color-management.md)・[総和を保つ平滑化](color/color-management.md#総和を保つ平滑化)・[バイト画像と反射率](color/color-management.md#バイト画像と反射率)・[表示誤差と光輸送](color/color-management.md#表示誤差が減れば光輸送も近いか)・[3D LUTの上端](color/color-management.md#3d-lutの上端で一つ前の色になる理由)・[3D LUTの棄却費用](color/color-management.md#棄却する3d-lutの全格子を変換する必要はあるか)・[格子候補間の応答共有](color/color-management.md#格子の候補を変えるたびに軸の応答を測り直す必要はあるか)・[ICC変換器の再利用](color/color-management.md#格子の大きさを変えるたびにicc変換器を作り直す必要はあるか) |
 | 色管理 | [HDR の RGB を SDR の色域へ収めるとき、何を保つ？](color/output-gamut.md)・[狭帯域で負の成分を切ると](color/output-gamut.md#狭帯域の光は広色域でも負になる) |
 
 ### パーティクル
