@@ -271,7 +271,7 @@
 | シェーディング | [透明な粒を建物で隠しつつ粒同士で隠さないには](shading/transparent-depth.md) |
 | シェーディング | [テクスチャを平均する前に陰影を計算すると何が変わるか](shading/stochastic-texture-filtering.md) |
 | シェーディング | [斜めの床ではレイの幅をそのまま mip に使えるか](shading/ray-cone-footprint.md)・[法線圧縮の中立値](shading/ray-cone-footprint.md#粗さと法線をまとめて圧縮するときの中立値)・[間接光の mip と参照数](shading/ray-cone-footprint.md#間接光だけ一段粗くすると読み出しは何割減るか) |
-| シェーディング | [水面の凹凸を作るのに、立体ノイズを6回読む必要はある？](shading/noise-gradient.md) |
+| シェーディング | [水面の凹凸を作るのに、立体ノイズを6回読む必要はある？](shading/noise-gradient.md)・[一定の高さと強度](shading/noise-gradient.md#高さが一定で強度だけが変わる場合) |
 | シェーディング | [透明な三角形の細部を、レイごとの AnyHit なしで判定できる？](shading/opacity-micromap-first-probe.md) |
 | シェーディング | [拡散反射で、なぜ π で割る？](shading/lambert.md) |
 | シェーディング | [白色炉で粗い金属が暗くなるのはなぜか？](shading/ggx-furnace.md)・[発光面への誘導](shading/ggx-furnace.md#発光面への誘導)・[視線角と脱出率](shading/ggx-furnace.md#視線角と脱出率)・[無効方向と探索数](shading/ggx-furnace.md#無効方向を減らせば探索も減るか) |
