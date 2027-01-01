@@ -16,6 +16,8 @@
 
 [カメラ側のガラスと粒子追跡の欠落経路](transport/specular-camera-paths.md)
 
+[細い鏡面反射に面光源が映らないとき](transport/specular-camera-paths.md#細い鏡面反射に面光源が映らないとき)
+
 [カメラ光路を共有した条件付き分割](transport/specular-camera-paths.md#共有したカメラ光路の先だけ複数回サンプリングする)
 
 [屈折越しの環境光を方向で狙う](transport/specular-camera-paths.md#屈折越しの環境光を方向で狙う)
