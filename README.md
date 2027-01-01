@@ -153,7 +153,7 @@
 | 物理計算 | [火の粉が気流へ運動量を返すと何が保存される？](physics/particle-momentum.md) |
 | 物理計算 | [入れ替える2つの格子で、境界の状態はどちらが持つ？](physics/swap-boundary.md) |
 | 物理計算 | [煙の格子状の筋は、転送の対称性でどこまで減らせる？](physics/smoke-sharpen-symmetry.md) |
-| 物理計算 | [高周波の速度ディテールを足すと煙の細部は増える？](physics/wavelet-turbulence.md) |
+| 物理計算 | [高周波の速度ディテールを足すと煙の細部は増える？](physics/wavelet-turbulence.md)・[模様が流れに乗るかの検査](physics/wavelet-turbulence.md#細部は流れに付いていくか) |
 | 物理計算 | [流体の計算と観測をどう分ける？](physics/shared-field.md) |
 | 物理計算 | [風が最も強い瞬間に、物体も最も大きく曲がる？](physics/wind-response.md) |
 | 物理計算 | [加速する水槽で、壁を動かさずに液面を揺らせる？](physics/accelerating-tank.md) |
