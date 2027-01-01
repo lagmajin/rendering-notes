@@ -235,7 +235,7 @@
 | 光学 | [両眼を平均すると雑音は必ず √2 分の1になるか](optics/binocular-correlated-noise.md) |
 | 光学 | [煙を通した光は、なぜ赤くなる？](optics/spectral-smoke.md) |
 | 光学 | [火の粉の色は何で決まる？](optics/ember-color.md) |
-| 光学 | [温度から炎の色を決めるとき、赤はどこで飽和する？](optics/blackbody-flame.md)・[炎の分光表と芯の遮蔽](optics/blackbody-flame.md#非等温の炎を三波長で保存できるか) |
+| 光学 | [温度から炎の色を決めるとき、赤はどこで飽和する？](optics/blackbody-flame.md)・[黒体の帯配分と表示色](optics/blackbody-flame.md#放射の配分表をそのまま炎の色に使えるか)・[炎の分光表と芯の遮蔽](optics/blackbody-flame.md#非等温の炎を三波長で保存できるか) |
 | 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md)・[油が浮く水面の二つの境界](optics/fresnel.md#油が浮いた水面を一つの境界で描けるか)・[鏡面反射の行き先が光源なら分岐を省けるか](optics/fresnel.md#鏡面反射の行き先が光源なら分岐を省けるか)・[少ない経路でガラスの弱い反射を残す](optics/fresnel.md#少ない経路でガラスの弱い反射を残せるか)・[気泡の探索と区画の余白](optics/fresnel.md#散乱媒質内の小気泡を探すとき隣の区画も読むか) |
 | 光学 | [水底の光の網目を描くとき、光の総量をどう確かめる？](optics/bed-caustics.md) |
 | 光学 | [光源を倍の距離に置くと何が 1/4 になる？](optics/radiometry.md) |
