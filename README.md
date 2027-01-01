@@ -233,7 +233,7 @@
 | 光学 | [雷光を画像の明部だけ明るくして近似してよいか？](optics/lightning-flash.md) |
 | 光学 | [瞳孔の面積を4倍にすると、応答も4倍になるか](optics/pupil-directional-sensitivity.md) |
 | 光学 | [両眼を平均すると雑音は必ず √2 分の1になるか](optics/binocular-correlated-noise.md) |
-| 光学 | [煙を通した光は、なぜ赤くなる？](optics/spectral-smoke.md) |
+| 光学 | [煙を通した光は、なぜ赤くなる？](optics/spectral-smoke.md)・[霧の密度の平方根と補間](optics/spectral-smoke.md#霧の密度を平方根で保存すると境界が薄くなるのはなぜか) |
 | 光学 | [火の粉の色は何で決まる？](optics/ember-color.md) |
 | 光学 | [温度から炎の色を決めるとき、赤はどこで飽和する？](optics/blackbody-flame.md)・[黒体の帯配分と表示色](optics/blackbody-flame.md#放射の配分表をそのまま炎の色に使えるか)・[炎の分光表と芯の遮蔽](optics/blackbody-flame.md#非等温の炎を三波長で保存できるか) |
 | 光学 | [水面を横から見ると、なぜ空が映る？](optics/fresnel.md)・[平行板と側面の全反射](optics/fresnel.md#全反射の検査に平行板だけで足りるか)・[平板の内部反射と追跡深さ](optics/fresnel.md#平板の内部反射を何往復まで検証できるか)・[油が浮く水面の二つの境界](optics/fresnel.md#油が浮いた水面を一つの境界で描けるか)・[鏡面反射の行き先が光源なら分岐を省けるか](optics/fresnel.md#鏡面反射の行き先が光源なら分岐を省けるか)・[少ない経路でガラスの弱い反射を残す](optics/fresnel.md#少ない経路でガラスの弱い反射を残せるか)・[気泡の探索と区画の余白](optics/fresnel.md#散乱媒質内の小気泡を探すとき隣の区画も読むか) |
